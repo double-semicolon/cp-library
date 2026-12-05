@@ -22,7 +22,7 @@ ABC・ARC 用。コード、その使い方、解法にたどり着くための�
 | words.md | 問題文の言い回しから典型へ | 未作成 |
 | [range_query.md](guide/range_query.md) | 区間クエリの道具選び | あり |
 | dp.md | DP の状態の決め方 | 未作成 |
-| graph.md | グラフへの言い換えと選び方 | 未作成 |
+| [graph.md](guide/graph.md) | グラフの道具選び（つながり方と最短路。木などは未作成） | あり |
 | counting.md | 数え上げの進め方 | 未作成 |
 | stuck.md | 詰まったときの手筋 | 未作成 |
 | check.md | 提出前と WA／TLE／RE のチェック | 未作成 |

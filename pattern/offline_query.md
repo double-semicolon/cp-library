@@ -50,3 +50,4 @@ rep(i, n)
 ## 例題
 
 - [ABC174 F Range Set Query](https://atcoder.jp/contests/abc174/tasks/abc174_f)：雛形そのまま
+- [ABC040 D 道路の老朽化対策について](https://atcoder.jp/contests/abc040/tasks/abc040_d)：しきい値で並べる形。足す先は BIT ではなく [Union-Find](../src/graph/uf.md)。道路を新しい順に、質問も年の大きい順に並べ、質問の年より新しい道路をつないでから `size` を答える
