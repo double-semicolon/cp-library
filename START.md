@@ -49,6 +49,7 @@
 | 桁、「N 以下の整数のうち〜なもの」 | [桁 DP](pattern/digit_dp.md) |
 | 答えが「もっと小さい値の答え」を使った式で決まっている（f(N) = f(N ÷ 2) + …） | [メモ化再帰](pattern/memo.md) |
 | 取り除くと行き来できなくなる辺・頂点 | [橋と関節点](src/graph/lowlink.md) |
+| 2つのグループの間で、できるだけ多くの組を作る。切り離すための最小のコスト | [最大流](src/graph/maxflow.md) |
 | 消す、切る、壊す | [削除は逆から読んで追加にする](pattern/uf_reverse.md) |
 | 「A は B より先に」 | [トポロジカルソート](src/graph/topo.md) |
 | 同じグループ、つながっている、行き来できる | [Union-Find](src/graph/uf.md) |
