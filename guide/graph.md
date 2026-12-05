@@ -46,6 +46,7 @@
 | 木で、全部の頂点について「そこを根にしたときの答え」 | [全方位木 DP](../src/graph/reroot.md) |
 | 次の行き先が1つに決まっていて、K 回進んだ先（K が大きい） | [ダブリング](../src/graph/doubling.md) |
 | どの頂点からも出る辺がちょうど1本（i → A_i）。閉路を取り出す、閉路の上か外かで分ける | [各頂点から辺が1本のグラフ](../pattern/functional_graph.md) |
+| 向きのあるグラフで、頂点 s を通る一番短い閉路 | s から [BFS](../src/graph/bfs.md) をして、s に入る辺 u → s について「s から u までの距離 + 1」の最小（[ABC376 D Cycle](https://atcoder.jp/contests/abc376/tasks/abc376_d)） |
 | 向きの無い連結なグラフで、頂点と辺が同じ数（N 頂点 N 辺） | [頂点と辺が同じ数の連結グラフ](../pattern/namori.md) |
 | 隣どうしが違う色になるように2色で塗れるか | [二部グラフ判定](../src/graph/bipartite.md) |
 | 取り除くとグラフが分かれてしまう辺・頂点を全部求める | [橋と関節点](../src/graph/lowlink.md) |

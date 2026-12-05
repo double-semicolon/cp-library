@@ -37,6 +37,7 @@ vll ord = topo_sort(g);
 - `ord`：条件を全部満たす頂点の並び。何通りもあるときは、辞書順で一番小さいものが返る。
 - 計算量は O((N + M) log N)。
 - 閉路があると、条件を満たす並びは作れない。そのとき `ord` の長さが n より短くなるので、`(ll)ord.size() < n` で判定する。
+- 条件を満たす並びが1通りしか無いのは、`ord` の隣どうし全部（`ord[i]` から `ord[i + 1]`）に辺があるとき、そのときに限る（[ABC291 E Find Permutation](https://atcoder.jp/contests/abc291/tasks/abc291_e)）。
 
 ## 並びの順に DP する
 
