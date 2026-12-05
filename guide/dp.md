@@ -37,6 +37,7 @@
 |---|---|---|
 | 直前に何を選んだかで、次に選べるものが変わる | 直前に選んだもの | [EDPC C Vacation](https://atcoder.jp/contests/dp/tasks/dp_c) |
 | 一度使った種類はもう使えない。使った種類によって、次に選べるものが変わる（種類が 20 以下） | 今までに使った種類の集合（ビットで持つ） | [bit DP](../pattern/bit_dp.md) |
+| 同じものを K 回以上続けてはいけない | 直前に選んだものと、それが今何回続いているか | K が 2 なら、上の行と同じ |
 | 選んだ個数に制限や指定がある | 今までに選んだ個数 | [ABC267 D Index × A(Not Continuous ver.)](https://atcoder.jp/contests/abc267/tasks/abc267_d) |
 | 合計が何かの倍数かどうかが条件 | 合計を割った余り | [EDPC S Digit Sum](https://atcoder.jp/contests/dp/tasks/dp_s) |
 | 輪になっていて、最後と最初が隣り合う | 最初に選んだものを状態に持つ（または最初を1つ固定する）。あとは列として DP し、最後に最初との関係を確かめる | [円形に並んだものは2周ぶん並べる](../pattern/circular.md) の2つ目の雛形 |
