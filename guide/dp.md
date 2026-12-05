@@ -18,6 +18,8 @@
 | 「N 以下の整数のうち」で、桁についての条件 | [桁 DP](../pattern/digit_dp.md) |
 | 隣り合う2つをまとめる。両端から取る | [区間 DP](../pattern/interval_dp.md) |
 | 期待値 | [期待値 DP](../pattern/expect_dp.md) |
+| N が 16 前後で、全体をいくつかのグループに分ける | [bit DP](../pattern/bit_dp.md) の3つ目の雛形 |
+| 値は大きいが、割り算で小さくなっていく。使う状態が飛び飛び | [メモ化再帰](../pattern/memo.md) |
 | だんだん大きくなるように選ぶ | [最長増加部分列](../src/dp/lis.md) |
 | 木の上。部分木ごとに答えを持つ | [木 DP](../pattern/tree_dp.md) |
 | 木の上。全部の頂点を根にしたときの答え | [全方位木 DP](../src/graph/reroot.md) |

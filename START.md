@@ -13,6 +13,7 @@
 | 操作をくり返して「〜にできるか」「最小で何回か」「作れるものは何通りか」 | [ARC の考察](guide/arc.md) |
 | 条件を満たすものを1つ出力する | [ARC の考察](guide/arc.md) の「条件を満たすものを1つ作れ」 |
 | 先手と後手のどちらが勝つか | [2人ゲームの勝敗](pattern/game.md) |
+| ジャッジに質問して、答えを当てる（インタラクティブ） | [質問して当てる](pattern/interactive.md) |
 | Q 個の問いに順に答える | 列の区間についてなら [区間クエリ](guide/range_query.md)。グラフに辺を足しながらなら [Union-Find](src/graph/uf.md)。順番を変えて答えてよいなら [クエリ先読み](pattern/offline_query.md) |
 | 全部の組 (i, j) や全部の区間についての合計 | [1つずつの寄与に分ける](pattern/contribution.md) |
 | 条件を満たす組 (i, j) の個数 | [並べ替えて個数を引く](pattern/sorted_count.md)、[値を添字にする](pattern/value_index.md) |
@@ -31,7 +32,7 @@
 | 連続する部分（区間）のうち、条件を満たすものの個数や最長 | [しゃくとり法](pattern/two_pointers.md)、[累積和](pattern/cumsum.md) |
 | 連続でなくてよい部分（部分列） | [DP](guide/dp.md)、[最長増加部分列](src/dp/lis.md)、[次にその文字が出る位置の表](pattern/next_char.md) |
 | 区間がたくさん（L_i と R_i の組） | 重なりの数なら [いもす法](pattern/imos.md)。重ならないように選ぶなら [区間を右端の早い順に取る](pattern/interval_greedy.md) |
-| 点の座標、距離 | [詰まったとき](guide/stuck.md) の 7（マンハッタン距離の行）。値が大きければ [座標圧縮](src/misc/compress.md) |
+| 点の座標、距離 | 一直線に並ぶか・どちら側か・面積なら [外積で向きを調べる](pattern/cross.md)。縦と横の差を足した距離なら [詰まったとき](guide/stuck.md) の 7。値が大きければ [座標圧縮](src/misc/compress.md) |
 | 整数が1つか2つだけ（N、または A と B） | [制約から絞る](guide/constraints.md) の N の大きさの表 |
 
 ## 3. 問題文に出てくる言葉
@@ -45,6 +46,8 @@
 | 「m で割った余りが〜になる」「何回目で元の場所に戻る」 | [拡張ユークリッド](src/math/extgcd.md) |
 | N ÷ i の切り捨て | [割り算の商が同じ範囲をまとめる](pattern/floor_block.md)。負の数の割り算なら [割り算の切り捨て・切り上げ](src/math/divs.md) |
 | 桁、「N 以下の整数のうち〜なもの」 | [桁 DP](pattern/digit_dp.md) |
+| 答えが「もっと小さい値の答え」を使った式で決まっている（f(N) = f(N ÷ 2) + …） | [メモ化再帰](pattern/memo.md) |
+| 取り除くと行き来できなくなる辺・頂点 | [橋と関節点](src/graph/lowlink.md) |
 | 消す、切る、壊す | [削除は逆から読んで追加にする](pattern/uf_reverse.md) |
 | 「A は B より先に」 | [トポロジカルソート](src/graph/topo.md) |
 | 同じグループ、つながっている、行き来できる | [Union-Find](src/graph/uf.md) |
@@ -71,6 +74,7 @@ K が大きくて1回ずつ追えないとき。操作の形で分ける。
 | 制約 | 意味 | 開くファイル |
 |---|---|---|
 | N が 20 以下 | 選び方 2^N 通りを全部見られる | [bit 全探索](pattern/bit_search.md)、[bit DP](pattern/bit_dp.md) |
+| N が 16 前後で、全体をグループに分ける | 「集合の中の部分集合」を全部見られる（3^N） | [bit DP](pattern/bit_dp.md) の3つ目の雛形 |
 | N が 40 以下 | 半分ずつなら全部見られる | [半分全列挙](pattern/half_enum.md) |
 | 種類の数が 10 から 20 以下（文字が 10 種類、色が 16 色） | 「使った種類の集合」を DP の状態にできる | [bit DP](pattern/bit_dp.md)、[DP](guide/dp.md) の「状態に何を足すか」 |
 | N が 300 から 500 | N^3 が間に合う | [区間 DP](pattern/interval_dp.md)、[ワーシャル・フロイド法](src/graph/warshall_floyd.md) |

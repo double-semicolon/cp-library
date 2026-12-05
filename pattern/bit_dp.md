@@ -22,6 +22,8 @@ words: [Nが16以下, 全部を1回ずつ回る, 順番を決める, 巡回セ�
 4. s を小さい順に回せばよい。配る先は必ず s より大きい数になるので、順番の問題は起きない。
 5. 計算量は 2^N × N^2。N = 17 で約 4 × 10^7。
 6. 「最後に使ったもの」が要らない問題（何番目に置くかだけで決まる）は、`dp[s]` だけにして 2^N × N に落とす。何番目かは `popcnt(s)` で分かる。
+7. N が大きくても、種類の数が 20 以下なら、s を「今までに使った種類の集合」にできる。列を前から見る DP の状態に s を足す。
+8. 全体をいくつかのグループに分ける問題は、「s のうち t を1つのグループにして、残りの s − t は別に分ける」と考える。s の部分集合 t を全部回す書き方は3つ目の雛形。全体で 3^N 回（N = 16 で約 4 × 10^7）。
 
 ## 雛形
 
@@ -67,8 +69,28 @@ rep(s, 1LL << n)
 ll ans = dp[(1LL << n) - 1];
 ```
 
+全体をグループに分ける形。`good[t]` が「集合 t を1つのグループにしてよいか」。分けるグループの数の最小。
+
+```cpp
+vll dp(1LL << n, INF);
+dp[0] = 0;
+rep(s, 1, 1LL << n)
+{
+    for (ll t = s; t > 0; t = (t - 1) & s)
+    {
+        if (good[t])
+            chmin(dp[s], dp[s ^ t] + 1);
+    }
+}
+ll ans = dp[(1LL << n) - 1];
+```
+
+- `for (ll t = s; t > 0; t = (t - 1) & s)` で、t が「s の部分集合で、空でないもの」を全部回る。
+- `s ^ t` は、s から t を取り除いた残り。
+
 ## 例題
 
 - [ABC180 E Traveling Salesman among Aerial Cities](https://atcoder.jp/contests/abc180/tasks/abc180_e)：1つ目の雛形そのまま
 - [EDPC O Matching](https://atcoder.jp/contests/dp/tasks/dp_o)：2つ目の雛形そのまま
 - [ABC301 E Pac-Takahashi](https://atcoder.jp/contests/abc301/tasks/abc301_e)：スタート・ゴール・お菓子のマスだけを頂点にして、先に [グリッドの BFS](grid_bfs.md) で互いの距離を出す
+- [ABC187 F Close Group](https://atcoder.jp/contests/abc187/tasks/abc187_f)：3つ目の雛形そのまま。`good[t]` は「t の中のどの2頂点も辺で結ばれている」
