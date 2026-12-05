@@ -1,0 +1,46 @@
+---
+title: Z アルゴリズム
+status: 検証済み
+level: F
+words: [先頭と一致する長さ, 文字列の中から探す, 接頭辞, 共通接頭辞, 周期, Z algorithm]
+---
+
+# Z アルゴリズム
+
+文字列 s の各位置 i について、「i 文字目から始まる部分」と「s 全体」が先頭から何文字一致するかを、全部まとめて O(N) で求める。
+
+コード: [zalgo.h](zalgo.h)
+
+## 使う兆候
+
+- 文字列 t が、文字列 s のどこに現れるかを全部調べる。
+- 「先頭の何文字かと同じものが、後ろにも出てくるか」。くり返しの周期。
+
+## 使い方
+
+```cpp
+#include "string/zalgo.h"
+
+vll z = z_algo(s);
+```
+
+- `z[i]`：s の i 文字目から始まる部分と、s 全体とで、先頭から一致する文字数。`z[0]` は s の長さ。
+- `s` は `string` でも `vll` でもよい。
+
+t が s のどこに現れるかを調べるときは、t と s を、どちらにも出てこない文字でつないで渡す。
+
+```cpp
+ll m = t.size();
+vll z = z_algo(t + "$" + s);
+vll pos;
+rep(i, s.size()) if (z[m + 1 + i] >= m) pos.pub(i);
+```
+
+`pos` に、s の中で t が始まる位置が全部入る。
+
+## 例題
+
+- [ABC141 E Who Says a Pun?](https://atcoder.jp/contests/abc141/tasks/abc141_e)：s の i 文字目以降を取り出して `z_algo` に渡すのを、全部の i でやる（N が 5000 なので N 回呼べる）。`min(z[j], j)` の最大が答え
+- [ABC257 G Prefix Concatenation](https://atcoder.jp/contests/abc257/tasks/abc257_g)：S と T をつないで、T の各位置から S の先頭と何文字一致するかを出す
+
+検証: [test/math/matrix_test.cpp](../../test/math/matrix_test.cpp)（1文字ずつ比べる愚直と突き合わせ）

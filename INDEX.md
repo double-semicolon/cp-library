@@ -6,10 +6,13 @@
 
 | カード | 難度 | 言い回し |
 |---|---|---|
+| [提出前と、WA・TLE・RE のとき](guide/check.md) |  |  |
 | [制約から絞る](guide/constraints.md) |  |  |
+| [数え上げ](guide/counting.md) |  |  |
 | [DP](guide/dp.md) |  |  |
 | [グラフ](guide/graph.md) |  |  |
 | [区間クエリ](guide/range_query.md) |  |  |
+| [詰まったとき](guide/stuck.md) |  |  |
 
 ## 典型カード
 
@@ -22,9 +25,11 @@
 | [累積和](pattern/cumsum.md) | C | 区間の和, 連続する部分列の和, 和がK, 長方形の和 |
 | [桁 DP](pattern/digit_dp.md) | E | N以下の整数のうち, 桁の和, 各桁, 10進法で表したとき, Nが10の18乗, Nが10000桁 |
 | [期待値 DP](pattern/expect_dp.md) | E | 期待値, 回数の期待値, サイコロ, 確率, すごろく, 998244353で割った余りで期待値 |
+| [2人ゲームの勝敗](pattern/game.md) | E | 交互に操作, 最善を尽くす, どちらが勝つか, 操作できなくなった方が負け, 石取りゲーム, Grundy数, Nim |
 | [グリッドの BFS](pattern/grid_bfs.md) | C | マス目, グリッド, 迷路, 上下左右, 壁, 最小の移動回数, 壁を壊す |
 | [半分全列挙](pattern/half_enum.md) | F | Nが40以下, 選び方を全部試せない, 合計がT以下で最大, 合計がちょうどX, 2つに分けて全列挙 |
 | [いもす法](pattern/imos.md) | C | 区間に加算, 重なりの最大, 同時に, 期間 |
+| [包除原理](pattern/inclusion_exclusion.md) | F | 少なくとも1つ, どれも〜でない, 全ての種類が1回以上現れる, 全ての i について A_i と B_i が異なる, 余事象, 包除 |
 | [区間 DP](pattern/interval_dp.md) | E | 隣り合う2つをまとめる, 両端から取る, 取り除くと残りがくっつく, 区間を分ける, Nが400以下 |
 | [ナップサック](pattern/knapsack.md) | D | 選ぶか選ばないか, 重さの合計がW以下, 価値の合計を最大, 合計をちょうどXにできるか, 部分和, 何個でも選べる |
 | [軽い辺から順につなぐ（最小全域木）](pattern/mst.md) | E | 全部をつなぐ最小コスト, 最小全域木, 連結を保ったまま辺を取り除く, クラスカル法, Kruskal, MST |
@@ -66,7 +71,10 @@
 | [重み付き Union-Find](src/graph/wuf.md) | E | 差, 矛盾, 相対的な位置, A_y - A_x = d, ポテンシャル, Weighted UnionFind |
 | [二項係数](src/math/comb.md) | D | nCk, 組合せ, 選び方は何通り, 998244353で割った余り, 階乗, 順列, 重複組合せ |
 | [割り算の切り捨て・切り上げ](src/math/divs.md) | C | 切り捨て, 切り上げ, 小数点以下, 負の数の割り算, floor, ceil |
+| [行列累乗](src/math/matrix.md) | F | Kが10の18乗, 同じ遷移をK回, 漸化式のK項目, 長さKの歩き方の数, 行列, フィボナッチ |
 | [累乗の余り](src/math/mpow.md) | C | aのb乗を割った余り, 累乗, 繰り返し二乗法, 逆元, 割り算の余り |
 | [素数まわり](src/math/prime.md) | C | 素数, 素因数分解, 約数, 約数の個数, 割り切れる, エラトステネスのふるい |
 | [座標圧縮](src/misc/compress.md) | D | 値が大きい, 10^9, 大小関係だけ, 座圧 |
 | [ランレングス圧縮](src/misc/rle.md) | C | 同じ文字が連続, 連続する区間, かたまり, ランレングス, RLE |
+| [ローリングハッシュ](src/string/rhash.md) | F | 部分文字列が等しいか, 同じ文字列が2回現れる, 回文かどうか, 文字列の比較を高速に, ハッシュ |
+| [Z アルゴリズム](src/string/zalgo.md) | F | 先頭と一致する長さ, 文字列の中から探す, 接頭辞, 共通接頭辞, 周期, Z algorithm |
