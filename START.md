@@ -134,4 +134,5 @@ K が大きくて1回ずつ追えないとき。操作の形で分ける。
 
 - 部品の書き方は、[INDEX.md](INDEX.md) の「部品カード」の表から探す。
 - `set`、`map`、`priority_queue`、並べ替え、二分探索の書き方は [STL の書き方早見](guide/stl.md)。
+- 余りを取る計算を自動にしたいときは、[ACL にある道具](guide/acl.md) の modint。
 - 提出する前に [提出前チェック](guide/check.md)。

@@ -56,6 +56,32 @@ vector<int> lcp = atcoder::lcp_array(s, sa);
 ll s = atcoder::floor_sum(n, m, a, b);
 ```
 
+## 余りを取り忘れない数（modint）
+
+足し算・引き算・掛け算・割り算のたびに、自動で 998244353 で割った余りになる数の型。`% P` の書き忘れや、引き算で負になる間違いが起きなくなる。
+
+```cpp
+#include <atcoder/modint>
+using mint = atcoder::modint998244353;
+
+mint x = 5;
+x += 3;
+x -= 10;
+x *= 7;
+x /= 2;
+mint y = x.pow(10);
+mint z = x.inv();
+vector<mint> dp(n);
+cout << x.val() << lf;
+```
+
+- 出力するときは `.val()` を付ける。`cout << x` とは書けない。
+- 割り算と `inv()` は O(log P)。ほかは O(1)。
+- `vector<mint>` の中身は、最初は 0。
+- 大小の比較（`<`）はできない。`==` と `!=` だけ使える。
+- 割る数が 10^9 + 7 なら `atcoder::modint1000000007`。入力で決まるなら、`using mint = atcoder::modint;` として、最初に `mint::set_mod(m);` を呼ぶ。
+- このライブラリの [二項係数](../src/math/comb.md) などは `ll` を返す。`mint` の式にそのまま混ぜてよい（`x * cb.C(n, k)`）。
+
 ## このライブラリにあるもの
 
 Union-Find、セグメント木、遅延セグメント木、BIT、強連結成分分解、2-SAT、最大流、畳み込み（[畳み込み](../pattern/convolution.md)）は、このライブラリのカードを見る。入口は [START.md](../START.md)。
