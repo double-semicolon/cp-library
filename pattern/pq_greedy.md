@@ -1,7 +1,7 @@
 ---
 title: 選べる候補から一番よいものを取る
 level: E
-words: [今選べるものの中で最大, 締切までに1日1つ, 候補が増えていく, 優先度付きキュー, priority_queue, 貪欲]
+words: [今選べるものの中で最大, 締切までに1日1つ, 候補が増えていく, 優先度付きキュー, priority_queue, 貪欲, 締め切りのある仕事を最大個数, いったん取ってあとで外す]
 ---
 
 # 選べる候補から一番よいものを取る
@@ -46,6 +46,34 @@ rep(d, 1, m + 1)
 - `by[d]`：残り d 日になって初めて選べるようになる仕事の報酬。
 - `priority_queue<ll>` は一番大きいものが先に出る。小さいものを先に出したいときは `priority_queue<ll, vll, greater<ll>>`。
 
+## いったん取って、入りきらなくなったら一番損なものを外す
+
+「どれを取るか」を先に決められないとき。順に全部取っていき、条件を破った時点で、取ったものの中から一番損なものを1つ外す。外す候補を優先度つきキューに持つ。
+
+n 個の仕事があり、仕事 i は t[i] の時間がかかり、時刻 d[i] までに終えないといけない。同時にできるのは1つ。終えられる仕事の最大個数。
+
+```cpp
+vll id(n);
+iota(all(id), 0);
+sort(all(id), [&](ll i, ll j) { return d[i] < d[j]; });
+priority_queue<ll> pq;
+ll tot = 0;
+for (ll i : id)
+{
+    pq.push(t[i]);
+    tot += t[i];
+    if (tot > d[i])
+    {
+        tot -= pq.top();
+        pq.pop();
+    }
+}
+ll ans = pq.size();
+```
+
+- 締め切りの早い順に見る。入りきらなくなったら、取った中で一番時間のかかる仕事を外す（今入れたものが外れることもある）。
+
 ## 例題
 
 - [ABC137 D Summer Vacation](https://atcoder.jp/contests/abc137/tasks/abc137_d)：雛形そのまま
+- [ABC249 F Ignore Operations](https://atcoder.jp/contests/abc249/tasks/abc249_f)：後ろから見る。無視する「足す操作」を、足す値の小さいものから決まった個数までキューに持ち、持てる個数が減ったら、一番損でないものを戻す
