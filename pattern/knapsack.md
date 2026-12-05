@@ -53,6 +53,25 @@ ll ans = 0;
 rep(j, V + 1) if (dp[j] <= W) ans = j;
 ```
 
+## 品物を取り消す（何通りかを数える DP のとき）
+
+`dp[j]` が「合計がちょうど j になる選び方の数」（P で割った余り）のとき、重さ w の品物を足すのも、取り消すのも O(X) でできる。X は合計の上限。
+
+```cpp
+auto add = [&](ll w)
+{
+    for (ll j = X; j >= w; j--) dp[j] = (dp[j] + dp[j - w]) % P;
+};
+auto del = [&](ll w)
+{
+    rep(j, w, X + 1) dp[j] = (dp[j] - dp[j - w] + P) % P;
+};
+```
+
+- 最初は `vll dp(X + 1, 0); dp[0] = 1;`。
+- `del` は `add` のちょうど逆。ループの向きも逆になる。
+- 最大値や「できるか」の DP は、この方法では取り消せない。
+
 ## 落とし穴
 
 - 内側のループの向きを逆にすると、「1個まで」のつもりが同じ品物を何回も使ってしまう（またはその逆）。大きいほうから回すと、`dp[j - w[i]]` はまだこの品物を使う前の値のまま。小さいほうから回すと、もうこの品物を使った後の値になっている。
@@ -63,3 +82,4 @@ rep(j, V + 1) if (dp[j] <= W) ans = j;
 - [EDPC E Knapsack 2](https://atcoder.jp/contests/dp/tasks/dp_e)：2つ目の雛形そのまま
 - [ABC153 E Crested Ibis vs Monster](https://atcoder.jp/contests/abc153/tasks/abc153_e)：何個でも選べる形。`dp[j]` は「体力を j 減らすのに要る魔力の最小」
 - [ABC204 D Cooking](https://atcoder.jp/contests/abc204/tasks/abc204_d)：合計をちょうど j にできるか。全体の半分以上で作れる最小の合計を探す
+- [ABC321 F #(subset sum = K) with Add and Erase](https://atcoder.jp/contests/abc321/tasks/abc321_f)：「品物を取り消す」の `add` と `del` そのまま

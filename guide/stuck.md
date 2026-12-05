@@ -53,6 +53,7 @@
 | 値が大きすぎて配列に入らないが、大小関係しか使わない | 小さい番号に付け替える | [座標圧縮](../src/misc/compress.md) |
 | マンハッタン距離（横の差 + 縦の差）の最大・最小 | 点 (x, y) を (x + y, x − y) に置き換える。距離が「2つの軸の差の大きいほう」になり、軸ごとに別々に考えられる | [ABC178 E Dist Max](https://atcoder.jp/contests/abc178/tasks/abc178_e) |
 | マス (i, j) や点 (x, y) がたくさんあり、同じ行・同じ列のものどうしが関係する | 行と列を頂点にして、マス (i, j) を「行 i と列 j を結ぶ辺」とみなす | [Union-Find](../src/graph/uf.md)、[ABC131 F Must Be Rectangular!](https://atcoder.jp/contests/abc131/tasks/abc131_f) |
+| 集合がたくさんあり、同じ要素を持つ集合どうしが関係する | 集合の頂点と要素の頂点を作り、「集合が要素を含む」を辺にする。集合どうしを直接結ぶと辺が多すぎる | [ABC302 F Merge Set](https://atcoder.jp/contests/abc302/tasks/abc302_f) |
 | 「x と A_i の差の絶対値」の合計を最小にする x | A を並べ替えたときの真ん中の値（中央値） | [ABC102 C Linear Approximation](https://atcoder.jp/contests/abc102/tasks/arc100_a) |
 | xor（⊕）が出てくる | 2回で消える、移項できる、ビットごとに分ける | [xor の性質を使う](../pattern/xor.md) |
 | 1人が1人を指名する。i から A_i に移る | i → A_i の辺を張る。閉路と、そこへ流れ込む道に分ける | [各頂点から辺が1本のグラフ](../pattern/functional_graph.md) |
