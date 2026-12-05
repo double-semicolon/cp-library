@@ -27,6 +27,7 @@ ABC・ARC 用。コード、その使い方、解法にたどり着くための�
 | [graph.md](guide/graph.md) | グラフの道具選び（つながり方、最短路、順序、木など） | あり |
 | [counting.md](guide/counting.md) | 数え上げの進め方 | あり |
 | [greedy.md](guide/greedy.md) | 貪欲の型選びと、貪欲でよいかの確かめ方 | あり |
+| [string.md](guide/string.md) | 文字列の道具選び | あり |
 | [stuck.md](guide/stuck.md) | 詰まったときの言い換えの一覧 | あり |
 | [check.md](guide/check.md) | 提出前と WA／TLE／RE のチェック | あり |
 | arc.md | ARC の考察の手筋と実験のやり方 | 未作成 |
