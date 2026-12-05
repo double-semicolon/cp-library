@@ -33,6 +33,7 @@
 | 1 から N の並べ替え（順列） | [順列を輪に分ける](pattern/perm_cycle.md)。大小の入れ替わりを数えるなら [値を添字にする](pattern/value_index.md) |
 | 1人につき1つの行き先（i から A_i へ、i は A_i を指名） | [各頂点から辺が1本のグラフ](pattern/functional_graph.md) |
 | 数列と、その区間 [L, R] への問いや書き換え | [区間クエリ](guide/range_query.md) |
+| 円形に並んだもの。N 番目の次は 1 番目 | [円形に並んだものは2周ぶん並べる](pattern/circular.md) |
 | 連続する部分（区間）のうち、条件を満たすものの個数や最長 | [しゃくとり法](pattern/two_pointers.md)、[累積和](pattern/cumsum.md) |
 | 連続でなくてよい部分（部分列） | [DP](guide/dp.md)、[最長増加部分列](src/dp/lis.md)、[次にその文字が出る位置の表](pattern/next_char.md) |
 | 区間がたくさん（L_i と R_i の組） | 重なりの数なら [いもす法](pattern/imos.md)。重ならないように選ぶなら [区間を右端の早い順に取る](pattern/interval_greedy.md) |
@@ -107,6 +108,7 @@ K が大きくて1回ずつ追えないとき。操作の形で分ける。
 | 種類の数が 10 から 20 以下（文字が 10 種類、色が 16 色） | 「使った種類の集合」を DP の状態にできる | [bit DP](pattern/bit_dp.md)、[DP](guide/dp.md) の「状態に何を足すか」 |
 | N が 300 から 500 | N^3 が間に合う | [区間 DP](pattern/interval_dp.md)、[ワーシャル・フロイド法](src/graph/warshall_floyd.md) |
 | N が 3000 から 5000 | N^2 が間に合う | 状態が2つの [DP](guide/dp.md) |
+| N が 2000 から 3000 なのに N^3 かかる。計算回数が 10^10 前後 | 0/1 の配列どうしの計算なら 64 倍速くできる | [bitset でまとめて計算する](pattern/bitset.md) |
 | N や K が 10^18 | 1つずつは追えない | 上の「同じ操作を K 回」、[桁 DP](pattern/digit_dp.md) |
 
 ここに無い大きさは [制約から絞る](guide/constraints.md)。
