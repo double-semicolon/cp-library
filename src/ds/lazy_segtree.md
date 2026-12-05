@@ -1,0 +1,102 @@
+---
+title: 遅延セグメント木
+status: 検証済み
+level: F
+words: [区間更新, 区間加算, 区間代入, 区間反転, 区間取得, 遅延評価]
+---
+
+# 遅延セグメント木
+
+区間をまとめて書き換え（加算・代入など）ながら、区間をまとめた値を O(log N) で取る。
+
+コード: [lazy_segtree.h](lazy_segtree.h)
+
+## 使う兆候
+
+- 区間への更新と、区間の質問の両方がある。
+
+## 使えないとき
+
+- 区間に加算して1点の値を見るだけなら、[BIT](bit.md) に差分を入れるほうが短い。
+- 更新が1点だけなら [SegTree](segtree.md)。区間への更新に見えても、1点の更新に言い換えられることがある（→ [区間クエリ](../../guide/range_query.md) の「まず確かめること」）。
+
+## 使い方
+
+区間に足して、区間の和を取る例。
+
+最初に1回書く。
+
+```cpp
+#include "ds/lazy_segtree.h"
+
+vector<SL> v(n);
+rep(i, n) v[i] = {a[i], 1};
+LazySegTree<L_AddSum> seg(v);
+```
+
+- `<L_AddSum>` で「区間に何をして、何を取るか」を選ぶ。選べるものは下の「種類の一覧」。
+- 和を取る種類は、この例のように `vector<SL>` に {値, 1} を入れて渡す。それ以外の種類は `vll` の a をそのまま渡す（`LazySegTree<L_AddMin> seg(a);`）。どちらかは一覧の「渡す vector の中身」に書いてある。
+
+クエリごとに、必要なものを呼ぶ。
+
+```cpp
+seg.apply(l, r, x);
+ll s = seg.prod(l, r).s;
+```
+
+- `seg.apply(l, r, x)`：a[l] から a[r - 1] までの全部に x を足す。3つ目に何を渡すかは種類ごとに決まっている（一覧の「apply の3つ目」）。
+- `seg.prod(l, r)`：a[l] から a[r - 1] までをまとめた値。和を取る種類は `.s` を付ける。
+- 問題文の「l 番目から r 番目まで」（1始まり）は `seg.apply(l - 1, r, x)`、`seg.prod(l - 1, r)`。
+
+ほかの呼び方は [SegTree](segtree.md) と同じ（`set`、`get`、`all_prod`、`max_right`、`min_left`）。`chop` は無い。どれも O(log N)。
+
+## 種類の一覧
+
+| `<>` に書くもの | apply の3つ目 | apply で起きること | prod で取れるもの | 渡す vector の中身 |
+|---|---|---|---|---|
+| `L_AddMin` | 足す数 | 全部に足す | 最小 | a[i] |
+| `L_AddMax` | 足す数 | 全部に足す | 最大 | a[i] |
+| `L_AddSum` | 足す数 | 全部に足す | 和（`.s`） | {a[i], 1} |
+| `L_UpdMin` | 入れる値 | 全部をその値にする | 最小 | a[i] |
+| `L_UpdMax` | 入れる値 | 全部をその値にする | 最大 | a[i] |
+| `L_UpdSum` | 入れる値 | 全部をその値にする | 和（`.s`） | {a[i], 1} |
+| `L_ChminMin` | 上限 x | x より大きいものを x にする | 最小 | a[i] |
+| `L_ChmaxMax` | 下限 x | x より小さいものを x にする | 最大 | a[i] |
+| `L_AffineSum<MOD>` | `pll` の {b, c} | 全部を b×a[i]+c にする | 和を MOD で割った余り（`.s`） | {a[i], 1} |
+| `L_FlipSum` | `true` | 0 と 1 を入れ替える | 1 の個数（`.s`） | {a[i], 1}。a[i] は 0 か 1 |
+| `L_AddMinCnt` | 足す数 | 全部に足す | `pll` の {最小, 最小の個数} | `vpll` で {a[i], 1} |
+
+## 自分で作るとき
+
+一覧に無い種類は、いちばん近いものを lazy_segtree.h から解答に写して書き換える。本体は触らない。`L_AddSum` の中身は次のとおり。
+
+```cpp
+struct L_AddSum
+{
+    using S = SL;
+    using F = ll;
+    static S op(S a, S b) { return {a.s + b.s, a.len + b.len}; }
+    static S e() { return {0, 0}; }
+    static S mapping(F f, S x) { return {x.s + f * x.len, x.len}; }
+    static F composition(F f, F g) { return f + g; }
+    static F id() { return 0; }
+};
+```
+
+| 書くもの | 意味 | `L_AddSum` では |
+|---|---|---|
+| `S` | 区間をまとめた値の型 | {和, 長さ} |
+| `F` | 更新の型。`apply` の3つ目に渡すもの | 足す数 |
+| `op(a, b)` | 左の区間の値 a と右の区間の値 b から、つなげた区間の値を作る | 和どうし、長さどうしを足す |
+| `e()` | 空の区間の値 | {0, 0} |
+| `mapping(f, x)` | 値が x の区間の全部に更新 f を当てたときの、新しい値 | 和に f×長さ を足す |
+| `composition(f, g)` | 「g を当ててから f を当てる」を1回の更新にしたもの | f + g |
+| `id()` | 何も変えない更新 | 0 |
+
+何を S と F にするかの考え方は [セグ木に載せるものを決める](../../pattern/seg_monoid.md)。
+
+## 落とし穴
+
+- `seg(n)` で作ると全要素が `e()` になる。和を取る種類は長さが 0 になるので、加算しても和が増えない。最小を取る種類は INF になり、加算しても INF のまま。0 から始めたいときも、`{0, 1}` や `0` を並べた vector を渡して作る。
+
+検証: [test/ds/lazy_segtree_test.cpp](../../test/ds/lazy_segtree_test.cpp)（一覧の全部を愚直と突き合わせ）

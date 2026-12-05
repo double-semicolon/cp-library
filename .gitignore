@@ -1,6 +1,4 @@
-/*
-!/.gitignore
-!/src/
-!/snippets/
-*.md
+/log/
+/test/bin/
 *.exe
+_submit.cpp
