@@ -275,10 +275,51 @@ void test_bipartite()
         fail("bipartite few");
 }
 
+void test_tree_jump()
+{
+    rep(it, 3000)
+    {
+        ll n = rnd(1, 10);
+        vvll g(n);
+        rep(v, 1, n)
+        {
+            ll p = rnd(0, v - 1);
+            g[p].push_back(v);
+            g[v].push_back(p);
+        }
+        ll root = rnd(0, n - 1);
+        Tree t(g, root);
+        rep(u, n) rep(v, n)
+        {
+            vll pu, pv;
+            for (ll x = u; x != -1; x = t.par[x]) pu.push_back(x);
+            for (ll x = v; x != -1; x = t.par[x]) pv.push_back(x);
+            while (pu.size() >= 2 && pv.size() >= 2 && pu[pu.size() - 2] == pv[pv.size() - 2])
+            {
+                pu.pop_back();
+                pv.pop_back();
+            }
+            pv.pop_back();
+            vll path = pu;
+            for (ll i = (ll)pv.size() - 1; i >= 0; i--) path.push_back(pv[i]);
+            rep(k, -1, (ll)path.size() + 2)
+            {
+                ll ex = 0 <= k && k < (ll)path.size() ? path[k] : -1;
+                if (t.jump(u, v, k) != ex)
+                {
+                    cout << "NG tree jump" << endl;
+                    exit(1);
+                }
+            }
+        }
+    }
+}
+
 int main()
 {
     test_topo();
     test_tree();
+    test_tree_jump();
     test_tree_part();
     test_doubling();
     test_bipartite();

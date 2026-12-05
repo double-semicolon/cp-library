@@ -41,6 +41,8 @@
 | 合計が何かの倍数かどうかが条件 | 合計を割った余り | [EDPC S Digit Sum](https://atcoder.jp/contests/dp/tasks/dp_s) |
 | 輪になっていて、最後と最初が隣り合う | 最初に選んだものを状態に持つ（または最初を1つ固定する）。あとは列として DP し、最後に最初との関係を確かめる | [円形に並んだものは2周ぶん並べる](../pattern/circular.md) の2つ目の雛形 |
 | 2つの列を同時に進める | それぞれ何番目まで見たか（`dp[i][j]`） | [EDPC F LCS](https://atcoder.jp/contests/dp/tasks/dp_f) |
+| 一方の列を、入れる・消す・書き換えるで、もう一方に合わせる最小回数 | 同じく `dp[i][j]`。「i を1つ進める」「j を1つ進める」「両方進める（違う文字なら +1）」の3通りの最小 | [ABC185 E Sequence Matching](https://atcoder.jp/contests/abc185/tasks/abc185_e) |
+| マス目を右か下にだけ進む道の数（通れないマスあり） | 今いるマス。`dp[i][j] = dp[i - 1][j] + dp[i][j - 1]` | [EDPC H Grid 1](https://atcoder.jp/contests/dp/tasks/dp_h) |
 | 決まった文字列を部分列として取り出す | 何文字目まで取れたか | [ABC211 C chokudai](https://atcoder.jp/contests/abc211/tasks/abc211_c) |
 | 今いる場所だけでは次の動きが決まらない | 残り回数、向き、スイッチ | [状態を頂点にする](../pattern/state_graph.md) |
 

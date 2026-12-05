@@ -84,6 +84,13 @@ struct Tree
     {
         return wdep[u] + wdep[v] - 2 * wdep[lca(u, v)];
     }
+    ll jump(ll u, ll v, ll k) const
+    {
+        ll c = lca(u, v), a = dep[u] - dep[c], b = dep[v] - dep[c];
+        if (k < 0 || k > a + b)
+            return -1;
+        return k <= a ? up(u, k) : up(v, a + b - k);
+    }
     bool in_sub(ll r, ll v) const
     {
         return in[r] <= in[v] && in[v] < out[r];
