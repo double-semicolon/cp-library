@@ -1,0 +1,6 @@
+/*
+!/.gitignore
+!/src/
+!/snippets/
+*.md
+*.exe
