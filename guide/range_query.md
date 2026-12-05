@@ -35,5 +35,9 @@
   → [座標圧縮](../src/misc/compress.md)
 - 「l から右に見て、条件を満たさなくなる最初の位置」  
   → [SegTree](../src/ds/segtree.md) の `max_right`
+- 「区間を全部 x にする」をくり返し、値ごとの個数や、同じ値が続く範囲を聞かれる  
+  → [区間のまとまりを set で持つ](../pattern/interval_set.md)
+- 連続する K 個の最小値・最大値を、全部の位置で（更新なし）  
+  → [幅 K の窓の最小値を全部の位置で](../pattern/slide_min.md)
 - クエリではなく DP で、遷移元が連続した範囲になっている  
   → [DP の遷移が区間](../pattern/range_dp.md)
