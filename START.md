@@ -11,6 +11,7 @@
 | 「何通りか」「個数を 998244353 で割った余り」 | [数え上げ](guide/counting.md) |
 | 期待値、確率 | [期待値 DP](pattern/expect_dp.md) |
 | 「最大値を最小に」「最小値を最大に」「〜できる最大の X」「K 番目に小さい値」「平均や中央値を最大に」 | [答えで二分探索](pattern/answer_bsearch.md) |
+| 候補が多すぎて全部は作れないが、小さい（大きい）ほうから K 個だけ欲しい。K は 10^5 くらい | [小さい順に K 個だけ取り出す](pattern/kth_enum.md) |
 | 辞書順で K 番目のもの（文字列や数そのもの）を求める | [辞書順で K 番目のものを求める](pattern/kth_lex.md) |
 | 選び方や並べ方を決めて、合計を最大・最小にする | [DP](guide/dp.md)。品物や順番が大きすぎて DP にならなければ [貪欲](guide/greedy.md) |
 | 操作をくり返して「〜にできるか」「最小で何回か」「作れるものは何通りか」 | [ARC の考察](guide/arc.md) |
@@ -40,7 +41,7 @@
 | 連続でなくてよい部分（部分列） | [DP](guide/dp.md)、[最長増加部分列](src/dp/lis.md)、[次にその文字が出る位置の表](pattern/next_char.md)。作れる列の種類数なら [部分列を、同じものは1回だけ数える](pattern/distinct_subseq.md) |
 | 区間がたくさん（L_i と R_i の組） | 重なりの数なら [いもす法](pattern/imos.md)。どれかに覆われている部分なら [重なる区間を1つにまとめる](pattern/interval_union.md)。重ならないように選ぶなら [区間を右端の早い順に取る](pattern/interval_greedy.md)。ある時点で有効なものの最大・最小が要るなら [できごとを座標の順に並べて処理する](pattern/event_sort.md) |
 | 1つのものに数が2つ付いていて、条件も2つ（幅も高さも〜以上、x も y も〜以下） | [できごとを座標の順に並べて処理する](pattern/event_sort.md) の手順 4 |
-| 点の座標、距離 | 一直線に並ぶか・どちら側か・面積・角度の順に並べるなら [外積で向きを調べる](pattern/cross.md)。縦と横の差を足した距離なら [詰まったとき](guide/stuck.md) の 7。値が大きければ [座標圧縮](src/misc/compress.md) |
+| 点の座標、距離 | 距離を比べる・点を回す・円が交わるかなら [点を回す・距離を比べる・円が交わるか](pattern/geometry_basic.md)。一直線に並ぶか・どちら側か・面積・角度の順に並べるなら [外積で向きを調べる](pattern/cross.md)。縦と横の差を足した距離なら [詰まったとき](guide/stuck.md) の 7。値が大きければ [座標圧縮](src/misc/compress.md) |
 | 整数が1つか2つだけ（N、または A と B） | [制約から絞る](guide/constraints.md) の N の大きさの表 |
 
 ## 3. 問題文に出てくる言葉
