@@ -15,6 +15,7 @@
 | [グラフ](guide/graph.md) |  |  |
 | [貪欲（選び方・並べ方を決める）](guide/greedy.md) |  |  |
 | [区間クエリ](guide/range_query.md) |  |  |
+| [STL の書き方早見](guide/stl.md) |  |  |
 | [文字列](guide/string.md) |  |  |
 | [詰まったとき](guide/stuck.md) |  |  |
 

@@ -31,6 +31,7 @@ ABC・ARC 用。コード、その使い方、解法にたどり着くための�
 | [check.md](guide/check.md) | 提出前と WA／TLE／RE のチェック | あり |
 | [arc.md](guide/arc.md) | 操作の問題の考察と、小さい入力での実験のやり方 | あり |
 | [acl.md](guide/acl.md) | ACL にしか無い道具（最小費用流、接尾辞配列など）の使い方 | あり |
+| [stl.md](guide/stl.md) | `set`、`map`、`priority_queue`、並べ替え、二分探索の書き方と計算量 | あり |
 
 ## フォルダ
 
