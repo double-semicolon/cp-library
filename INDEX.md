@@ -14,6 +14,7 @@
 | カード | 難度 | 言い回し |
 |---|---|---|
 | [答えで二分探索](pattern/answer_bsearch.md) | D | 最大値を最小に, 最小値を最大に, 〜できる最小の, 〜できる最大の, K番目に小さい, 決め打ち, めぐる式 |
+| [bit 全探索](pattern/bit_search.md) | C | 選ぶか選ばないか, 部分集合を全部試す, Nが20以下, 2のN乗通り, 組み合わせを全部 |
 | [累積和](pattern/cumsum.md) | C | 区間の和, 連続する部分列の和, 和がK, 長方形の和 |
 | [グリッドの BFS](pattern/grid_bfs.md) | C | マス目, グリッド, 迷路, 上下左右, 壁, 最小の移動回数, 壁を壊す |
 | [いもす法](pattern/imos.md) | C | 区間に加算, 重なりの最大, 同時に, 期間 |
@@ -23,6 +24,7 @@
 | [DP の遷移が区間](pattern/range_dp.md) | E | DPの高速化, 遷移元が区間, 差がK以下, 累積和DP, セグ木DP |
 | [セグ木に載せるものを決める](pattern/seg_monoid.md) | F | 括弧列, 連続する最長, 最大部分和, 2番目に大きい, 区間をつなげる, モノイド |
 | [最短経路を数える](pattern/shortest_count.md) | E | 最短経路は何通り, 最短経路の個数, 最短で行く方法のうち, 最短路DAG |
+| [並べ替えて個数を引く](pattern/sorted_count.md) | C | x以下の個数, x以上の個数, l以上r以下の個数, x以上で最小, lower_bound, upper_bound |
 | [状態を頂点にする](pattern/state_graph.md) | E | K回まで, ちょうど3回ずつ, 残り回数, スイッチ, 鍵を持っている, 拡張ダイクストラ, 頂点倍化 |
 | [両端から距離を出す](pattern/two_ends.md) | E | 必ず経由する, この辺を通る, 辺を1本追加, 行って帰る, 乗り換える, 逆向きのグラフ |
 | [削除は逆から読んで追加にする](pattern/uf_reverse.md) | E | 辺を取り除く, 橋が崩落, 頂点を削除, 通れなくなる, 逆順, 後ろから |
@@ -52,6 +54,7 @@
 | [ワーシャル・フロイド法](src/graph/warshall_floyd.md) | D | 全ての2点間, 全点対最短路, 辺を1本追加, Nが小さい, Warshall-Floyd |
 | [重み付き Union-Find](src/graph/wuf.md) | E | 差, 矛盾, 相対的な位置, A_y - A_x = d, ポテンシャル, Weighted UnionFind |
 | [二項係数](src/math/comb.md) | D | nCk, 組合せ, 選び方は何通り, 998244353で割った余り, 階乗, 順列, 重複組合せ |
+| [割り算の切り捨て・切り上げ](src/math/divs.md) | C | 切り捨て, 切り上げ, 小数点以下, 負の数の割り算, floor, ceil |
 | [累乗の余り](src/math/mpow.md) | C | aのb乗を割った余り, 累乗, 繰り返し二乗法, 逆元, 割り算の余り |
 | [素数まわり](src/math/prime.md) | C | 素数, 素因数分解, 約数, 約数の個数, 割り切れる, エラトステネスのふるい |
 | [座標圧縮](src/misc/compress.md) | D | 値が大きい, 10^9, 大小関係だけ, 座圧 |
