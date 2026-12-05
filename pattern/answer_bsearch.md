@@ -49,6 +49,32 @@ while (abs(ok - ng) > 1)
 
 どちらも、置き換えたあとは「合計を最大にする」普通の問題になる。
 
+## K 番目に小さい値を求めるとき
+
+「x 以下のものが K 個以上あるか」を `f(x)` にする。`f` が true になる最小の x が、K 番目に小さい値。個数は、片方を固定して、もう片方を二分探索で数える。
+
+a と b から1つずつ選んだ積 a[i] × b[j]（どれも正の数）のうち、k 番目に小さい値。
+
+```cpp
+sort(all(b));
+auto f = [&](ll x)
+{
+    ll c = 0;
+    for (ll v : a) c += upper_bound(all(b), x / v) - b.begin();
+    return c >= k;
+};
+ll ok = *maxel(a) * *maxel(b), ng = 0;
+while (ok - ng > 1)
+{
+    ll mid = (ok + ng) / 2;
+    (f(mid) ? ok : ng) = mid;
+}
+```
+
+- 終わったときの `ok` が答え。
+- 負の数が混ざると、「積が x 以下」になる相手の範囲が、符号によって逆向きになる。正・0・負に分けて数える。
+- K が 10^5 くらいまでなら、[小さい順に K 個だけ取り出す](kth_enum.md) でもよい。
+
 ## 答えが小数のとき
 
 `ok` と `ng` を `ld` にして、回数を決めてくり返す。100 回で幅は 2^100 分の 1 になるので、十分に細かい。
@@ -76,3 +102,5 @@ rep(t, 100)
 - [典型90 001 Yokan Party](https://atcoder.jp/contests/typical90/tasks/typical90_a)：最小値を最大に。「全部のピースを x 以上にして K + 1 個に切れるか」
 - [ABC236 E Average and Median](https://atcoder.jp/contests/abc236/tasks/abc236_e)：「平均・中央値を最大にするとき」の2つをそのまま使う。置き換えたあとは「隣り合う2つのどちらかは必ず選ぶ」DP
 - [ABC324 F Beautiful Path](https://atcoder.jp/contests/abc324/tasks/abc324_f)：比の最大。辺を b − x × c に置き換えて、合計が最大の道を DP で求める
+- [ARC037 C 億マス計算](https://atcoder.jp/contests/arc037/tasks/arc037_c)：「K 番目に小さい値を求めるとき」の雛形そのまま
+- [ABC155 D Pairs](https://atcoder.jp/contests/abc155/tasks/abc155_d)：同じ形で、負の数と 0 が混ざる。符号で分けて数える
