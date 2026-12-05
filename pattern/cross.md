@@ -1,7 +1,7 @@
 ---
 title: 外積で向きを調べる
 level: D
-words: [3点が同一直線上, 三角形になるか, 時計回り, 反時計回り, 凸かどうか, 点が直線のどちら側か, 三角形の面積, 座標]
+words: [3点が同一直線上, 三角形になるか, 時計回り, 反時計回り, 凸かどうか, 点が直線のどちら側か, 三角形の面積, 座標, 角度の順に並べる, 偏角ソート]
 ---
 
 # 外積で向きを調べる
@@ -35,7 +35,26 @@ auto cross = [&](pll a, pll b, pll c) -> ll
 - 多角形が凸かどうかは、頂点を順に p0、p1、p2、… として、連続する3点の `cross` が全部同じ符号かを見る。
 - 座標の絶対値が 10^9 までなら ll に収まる。それより大きいときは、掛ける前に `__int128` にする。
 
+向き（x, y）の列 `ps` を、角度の小さい順に並べる。x 軸の正の向きを 0 度として、反時計回りに 360 度の手前まで。小数を使わない。
+
+```cpp
+auto up = [&](const pll &p)
+{
+    return p.second > 0 || (p.second == 0 && p.first > 0);
+};
+sort(all(ps), [&](const pll &p, const pll &q)
+{
+    if (up(p) != up(q))
+        return up(p);
+    return p.first * q.second - p.second * q.first > 0;
+});
+```
+
+- `first` が x、`second` が y。(0, 0) は入れない。座標の絶対値は 10^9 まで。
+- `up` は、角度が 0 度以上 180 度未満かどうか。
+
 ## 例題
 
 - [ABC224 C Triangle?](https://atcoder.jp/contests/abc224/tasks/abc224_c)：3点の組を全部試し、`cross` が 0 でないものを数える
 - [ABC266 C Convex Quadrilateral](https://atcoder.jp/contests/abc266/tasks/abc266_c)：4つの角について、連続する3点の `cross` が全部正か
+- [ABC139 F Engines](https://atcoder.jp/contests/abc139/tasks/abc139_f)：向きを角度の順に並べる。答えになる選び方は、角度の順で連続した範囲（一周してつながってもよい）なので、範囲を全部試す
