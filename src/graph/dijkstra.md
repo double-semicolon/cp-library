@@ -65,6 +65,6 @@ vll path = restore_path(prev, s, t);
 ## 問題に合わせるとき
 
 - 頂点にも重みがある（頂点 v を通ると A_v かかる）。辺 a → b の重みを `c + A[b]` にして張り、最後に始点のぶん `A[s]` を足す（[ABC362 D Shortest Path 3](https://atcoder.jp/contests/abc362/tasks/abc362_d)）。
-- 辺の重みが出発する時刻で変わる（K の倍数の時刻にしか発車しない、など）。関数のままでは使えないので、[dijkstra.h](dijkstra.h) の中身を貼り、`d[u] + w` の2か所を「時刻 `d[u]` に u にいるとき、v に着く時刻」に書き換える。早く着いて損をすることが無い問題なら、それで正しい（[ABC192 E Train](https://atcoder.jp/contests/abc192/tasks/abc192_e)）。
+- 辺の重みが出発する時刻で変わる（K の倍数の時刻にしか発車しない、など）。関数のままでは使えないので、ループを自分で書く。雛形は [辺のコストが着いた時刻で変わる](../../pattern/dijkstra_custom.md)。
 
 検証: [test/graph/shortest_test.cpp](../../test/graph/shortest_test.cpp)（愚直と突き合わせ。経路は、辺をたどれて長さが最短距離に一致することを確認）

@@ -71,7 +71,7 @@
 
 | 言葉 | 開くファイル |
 |---|---|
-| 最短、最小の移動回数、最小のコストで行く | [グラフ](guide/graph.md) の最短路の表。今いる場所だけで次が決まらないなら [状態を頂点にする](pattern/state_graph.md) |
+| 最短、最小の移動回数、最小のコストで行く | [グラフ](guide/graph.md) の最短路の表。今いる場所だけで次が決まらないなら [状態を頂点にする](pattern/state_graph.md)。発車の時刻が決まっているなら [辺のコストが着いた時刻で変わる](pattern/dijkstra_custom.md) |
 | 同じグループ、つながっている、行き来できる | [Union-Find](src/graph/uf.md) |
 | 「A_x と A_y の差は d」のような、2つの差の情報がたくさん | [重み付き Union-Find](src/graph/wuf.md) |
 | 「A は B より先に」 | [トポロジカルソート](src/graph/topo.md) |
