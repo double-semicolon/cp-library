@@ -1,7 +1,8 @@
 ---
 title: 値を添字にする
 level: E
-words: [転倒数, 自分より大きい, 自分より小さい, k番目に小さい, 順位, 隣接スワップの最小回数]
+area: query
+words: [転倒数, 自分より大きい, 自分より小さい, k番目に小さい, 順位, 隣接スワップの最小回数, BIT, 座標圧縮, バブルソートの交換回数, 2つの条件を満たす組]
 ---
 
 # 値を添字にする
@@ -35,13 +36,34 @@ rep(i, n)
 }
 ```
 
+条件が2つの形。`a[i]` が `a[j]` 以上、かつ `b[i]` が `b[j]` 以下になる (i, j) の個数。i と j が同じものも、順番だけ違うものも数える。b は 0 以上 m 未満。
+
+```cpp
+vll id(n);
+iota(all(id), 0);
+sort(all(id), [&](ll i, ll j) { return a[i] < a[j]; });
+BIT bit(m);
+ll res = 0;
+for (ll i = 0; i < n;)
+{
+    ll j = i;
+    while (j < n && a[id[j]] == a[id[i]])
+        j++;
+    rep(k, i, j) bit.add(b[id[k]], 1);
+    rep(k, i, j) res += bit.prod(b[id[k]], m);
+    i = j;
+}
+```
+
+- a の小さい順に見る。a が同じものは、全部を BIT に足してから、まとめて数える（下の落とし穴）。
+
 ## 例題
 
 - [ABC190 F Shift and Inversions](https://atcoder.jp/contests/abc190/tasks/abc190_f)：転倒数
 - [ABC261 F Sorting Color Balls](https://atcoder.jp/contests/abc261/tasks/abc261_f)：転倒数を2種類数えて引く
 - [ABC221 E LEQ](https://atcoder.jp/contests/abc221/tasks/abc221_e)：個数の代わりに重みを足す
 - [ABC351 F Double Sum](https://atcoder.jp/contests/abc351/tasks/abc351_f)：個数と和の BIT を2本
-- [ABC231 F Jealous Two](https://atcoder.jp/contests/abc231/tasks/abc231_f)：条件が2つ
+- [ABC231 F Jealous Two](https://atcoder.jp/contests/abc231/tasks/abc231_f)：条件が2つの形そのまま
 - [ARC033 C データ構造](https://atcoder.jp/contests/arc033/tasks/arc033_3)：k 番目
 
 ## よくある変形

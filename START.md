@@ -21,7 +21,7 @@
 | ジャッジに質問して、答えを当てる（インタラクティブ） | [質問して当てる](pattern/interactive.md) |
 | Q 個の問いに順に答える | 列の区間についてなら [区間クエリ](guide/range_query.md)。グラフに辺を足しながらなら [Union-Find](src/graph/uf.md)。順番を変えて答えてよいなら [クエリ先読み](pattern/offline_query.md) |
 | 全部の組 (i, j) や全部の区間についての合計 | [1つずつの寄与に分ける](pattern/contribution.md) |
-| 条件を満たす組 (i, j) の個数 | [並べ替えて個数を引く](pattern/sorted_count.md)、[値を添字にする](pattern/value_index.md) |
+| 条件を満たす組 (i, j) の個数 | [並べ替えて二分探索で数える](pattern/sorted_count.md)、[値を添字にする](pattern/value_index.md) |
 | 全部の k について、「和が k になる組」の個数や合計 | [畳み込み](pattern/convolution.md) |
 
 ## 2. 何が与えられるか

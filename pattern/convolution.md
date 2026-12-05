@@ -1,6 +1,7 @@
 ---
 title: 畳み込み
 level: G
+area: count
 words: [和が k になる組の個数を全部の k で, i + j = k, 多項式の掛け算, 畳み込み, FFT, NTT, convolution]
 ---
 

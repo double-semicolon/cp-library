@@ -1,6 +1,7 @@
 ---
 title: 入っていない最小の数（mex）を保つ
 level: E
+area: query
 words: [mex, 含まれない最小の非負整数, 書き換えるたびに mex, 空いている最小の番号]
 ---
 

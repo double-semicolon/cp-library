@@ -1,6 +1,7 @@
 ---
 title: 上のビットから順に決める
 level: E
+area: math
 words: [AND の最大, OR の最大, xor の合計を最大, K 以下の X を選ぶ, ビットごとに決める, 上の桁から貪欲]
 ---
 

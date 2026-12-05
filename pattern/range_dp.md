@@ -1,7 +1,8 @@
 ---
 title: DP の遷移が区間
 level: E
-words: [DPの高速化, 遷移元が区間, 差がK以下, 累積和DP, セグ木DP]
+area: dp
+words: [DPの高速化, 遷移元が区間, 差がK以下, 累積和DP, セグ木DP, 累積和で高速化, 直前との差が D 以下]
 ---
 
 # DP の遷移が区間
@@ -30,10 +31,12 @@ vll dp(n + 1), s(n + 2);
 dp[0] = 1, s[1] = 1;
 rep(i, 1, n + 1)
 {
-    dp[i] = (s[i] - s[max(0LL, i - k)] + MOD) % MOD;
-    s[i + 1] = (s[i] + dp[i]) % MOD;
+    dp[i] = (s[i] - s[max(0LL, i - k)] + P) % P;
+    s[i + 1] = (s[i] + dp[i]) % P;
 }
 ```
+
+- `s[i]` は、`dp[0]` から `dp[i - 1]` までの和。
 
 セグ木。値を添字にして、直前の値との差が k 以下の最長。値は 0 以上 m 未満。
 
@@ -69,7 +72,7 @@ ll ans = cur;
 ## 例題
 
 - [ABC179 D Leaping Tak](https://atcoder.jp/contests/abc179/tasks/abc179_d)：累積和
-- [EDPC M Candies](https://atcoder.jp/contests/dp/tasks/dp_m)：累積和
+- [EDPC M Candies](https://atcoder.jp/contests/dp/tasks/dp_m)：累積和。dp が2次元なので、子ども1人ごとに、前の行の累積和 s を作り直す。配れる上限が a なら `dp[j] = s[j + 1] - s[max(0LL, j - a)]`
 - [ABL D Flat Subsequence](https://atcoder.jp/contests/abl/tasks/abl_d)：セグ木
 - [ABC339 E Smooth Subsequence](https://atcoder.jp/contests/abc339/tasks/abc339_e)：セグ木
 - [ABC370 E Avoid K Partition](https://atcoder.jp/contests/abc370/tasks/abc370_e)：3つ目の雛形そのまま

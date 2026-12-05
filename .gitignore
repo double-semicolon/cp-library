@@ -2,3 +2,5 @@
 /test/bin/
 *.exe
 _submit.cpp
+/test/.gen/
+__pycache__/

@@ -1,6 +1,7 @@
 ---
 title: いもす法
 level: C
+area: seq
 words: [区間に加算, 重なりの最大, 同時に, 期間]
 ---
 

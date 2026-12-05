@@ -1,6 +1,7 @@
 ---
 title: グリッドの BFS
 level: C
+area: grid
 words: [マス目, グリッド, 迷路, 上下左右, 壁, 最小の移動回数, 壁を壊す]
 ---
 

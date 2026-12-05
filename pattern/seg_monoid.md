@@ -1,7 +1,8 @@
 ---
 title: セグ木に載せるものを決める
 level: F
-words: [括弧列, 連続する最長, 最大部分和, 2番目に大きい, 区間をつなげる, モノイド]
+area: query
+words: [括弧列, 連続する最長, 最大部分和, 2番目に大きい, 区間をつなげる, モノイド, セグ木, セグメント木, 単位元]
 ---
 
 # セグ木に載せるものを決める
@@ -28,7 +29,7 @@ words: [括弧列, 連続する最長, 最大部分和, 2番目に大きい, 区
 
 ## 雛形
 
-括弧列が正しいか。S は {合計, 左から足していく途中の最小}。`(` は `{1, 0}`、`)` は `{-1, -1}`。区間が正しい括弧列なのは、合計が 0 で最小が 0 以上のとき。
+括弧列が正しいか。S は {合計, 左から足していく途中の最小}。`(` は `{1, 0}`、`)` は `{-1, -1}`。区間が正しい括弧列なのは、合計が 0 で最小が 0 以上のとき。「途中の最小」には、まだ何も足していないときの 0 も含める（だから `(` は `{1, 1}` ではなく `{1, 0}`）。`v` は `vpll`。
 
 ```cpp
 struct M_Par
@@ -47,7 +48,7 @@ SegTree<M_Par> seg(v);
 - [ABC223 F Parenthesis Checking](https://atcoder.jp/contests/abc223/tasks/abc223_f)：雛形の形
 - [ABC473 F A/AB Insertion](https://atcoder.jp/contests/abc473/tasks/abc473_f)：同じく {合計, 途中の最小}
 - [ABC343 F Second Largest Query](https://atcoder.jp/contests/abc343/tasks/abc343_f)：{最大, その個数, 2番目, その個数}
-- [ABC331 F Palindrome Query](https://atcoder.jp/contests/abc331/tasks/abc331_f)：前から読んだハッシュと後ろから読んだハッシュ
+- [ABC331 F Palindrome Query](https://atcoder.jp/contests/abc331/tasks/abc331_f)：前から読んだハッシュと、後ろから読んだハッシュ。つなげるときに「基数の（長さ）乗」を掛けるので、それも S に持つ
 - [ABC322 F Vacation Query](https://atcoder.jp/contests/abc322/tasks/abc322_f)：区間反転つき。0 と 1 の両方について、左端から・右端から・全体の連続長を持つ
 - [ABC357 F Two Sequence Queries](https://atcoder.jp/contests/abc357/tasks/abc357_f)：区間加算つき。{A の和, B の和, A×B の和, 長さ}
 

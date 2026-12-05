@@ -5,12 +5,13 @@
 pair<ll, vll> diameter(const vvpll &g)
 {
     ll n = g.size();
+    if (n == 0)
+        return {0, vll()};
     vll d(n), par(n);
     auto far = [&](ll s)
     {
-        d.assign(n, -1);
+        d.assign(n, 0);
         par.assign(n, -1);
-        d[s] = 0;
         vll st = {s};
         ll best = s;
         while (!st.empty())
@@ -21,7 +22,7 @@ pair<ll, vll> diameter(const vvpll &g)
                 best = u;
             for (auto [v, w] : g[u])
             {
-                if (d[v] != -1)
+                if (v == par[u])
                     continue;
                 d[v] = d[u] + w;
                 par[v] = u;
@@ -30,7 +31,10 @@ pair<ll, vll> diameter(const vvpll &g)
         }
         return best;
     };
-    ll a = far(0);
+    ll s = 0;
+    while (s + 1 < n && g[s].empty())
+        s++;
+    ll a = far(s);
     ll b = far(a);
     vll path;
     for (ll v = b; v != -1; v = par[v])

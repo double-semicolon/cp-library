@@ -8,7 +8,10 @@ vector<T> reroot(const vvpll &g, T e, M merge, L lift, F fin)
     ll n = g.size();
     if (n == 0)
         return vector<T>();
-    vll par(n, -1), pw(n, 0), ord, st = {0};
+    ll r = 0;
+    while (r + 1 < n && g[r].empty())
+        r++;
+    vll par(n, -1), pw(n, 0), ord, st = {r};
     while (!st.empty())
     {
         ll u = st.back();
@@ -24,7 +27,7 @@ vector<T> reroot(const vvpll &g, T e, M merge, L lift, F fin)
         }
     }
     vector<T> down(n, e), acc(n, e), up(n, e), ans(n, e);
-    for (ll i = n - 1; i >= 0; i--)
+    for (ll i = (ll)ord.size() - 1; i >= 0; i--)
     {
         ll v = ord[i];
         down[v] = fin(acc[v], v);

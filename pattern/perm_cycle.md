@@ -1,7 +1,8 @@
 ---
 title: 順列を輪に分ける
 level: E
-words: [順列, 並べ替え, i から P_i へ, 2つを入れ替えて昇順にする最小回数, サイクル, 巡回]
+area: graph
+words: [順列, 並べ替え, i から P_i へ, 2つを入れ替えて昇順にする最小回数, サイクル, 巡回, 置換, サイクル分解, スワップ, 逆順列, K 回操作したあと]
 ---
 
 # 順列を輪に分ける
@@ -12,6 +13,7 @@ words: [順列, 並べ替え, i から P_i へ, 2つを入れ替えて昇順に�
 
 - 入力が「1 から N の並べ替え」。
 - 「i 番目にあるものを P_i 番目に移す」をくり返す。「2つを入れ替える操作で昇順にする最小回数」。
+- 入れ替えられるのが隣どうしだけなら、輪ではなく転倒数（[値を添字にする](value_index.md)）。
 
 ## 考える手順
 
@@ -59,7 +61,23 @@ rep(i, n) r[i] = p[q[i]];
 - `inv`：p の逆。`inv[v]` は「p で v に移ってくるもの」。p を「位置 i にある値」と読むなら、`inv[v]` は「値 v がある位置」。
 - `r`：「先に q で移し、次に p で移す」を1回にまとめた順列。
 
+## K 回進んだ先
+
+`res[v]` が、v から k 回進んだ先。上の `cyc` を使う。k は 10^18 でもよい。
+
+```cpp
+vll res(n);
+for (auto &c : cyc)
+{
+    ll len = c.size();
+    rep(j, len) res[c[j]] = c[(j + k) % len];
+}
+```
+
+- 進む回数が 2^K のように大きすぎるときは、輪ごとに `ll st = mpow(2, K, len);` を求め、`(j + st) % len` にする。
+
 ## 例題
 
-- [ABC350 C Sort](https://atcoder.jp/contests/abc350/tasks/abc350_c)：入れ替えの手順を出力する。輪 c ごとに、位置 `c[0]` と `c[1]`、`c[0]` と `c[2]`、… の順に入れ替える
+- [ABC350 C Sort](https://atcoder.jp/contests/abc350/tasks/abc350_c)：入れ替えの手順を出力する。輪 c ごとに、位置 `c[0]` と `c[1]`、`c[0]` と `c[2]`、… の順に入れ替える。出力は小さいほうの位置を先に書く
 - [ABC175 D Moving Piece](https://atcoder.jp/contests/abc175/tasks/abc175_d)：始点と、端数の歩数（1 から輪の長さまで）を全部試す。1周の合計が正なら、残った歩数で回れるだけ回る
+- [ABC377 E Permute K times 2](https://atcoder.jp/contests/abc377/tasks/abc377_e)：1回の操作で、P_i は「元の P で i から進む歩数」が 2 倍になる。K 回で 2^K 歩

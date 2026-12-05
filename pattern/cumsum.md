@@ -1,6 +1,7 @@
 ---
 title: 累積和
 level: C
+area: seq
 words: [区間の和, 連続する部分列の和, 和がK, 長方形の和]
 ---
 

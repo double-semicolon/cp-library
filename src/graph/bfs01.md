@@ -2,7 +2,7 @@
 title: 01-BFS
 status: 検証済み
 level: E
-words: [コストが0か1, 壁を壊す回数, 向きを変える回数, ワープの回数, 01BFS]
+words: [コストが0か1, 壁を壊す回数, 向きを変える回数, ワープの回数, 01BFS, 0-1 BFS, deque, コストが 0 か 1]
 ---
 
 # 01-BFS
@@ -28,12 +28,12 @@ words: [コストが0か1, 壁を壊す回数, 向きを変える回数, ワー�
 #include "graph/bfs01.h"
 
 vvpll g(n);
-g[a].pub({b, 0});
-g[a].pub({c, 1});
+g[a].pub({b, w});
 
 vll d = bfs01(g, s);
 ```
 
 - `d[v]`：s から v までの重みの合計の最小。行けない頂点は INF（-1 ではない）。
+- `g[a].pub({b, w});` が、a から b へ重み w（0 か 1）の辺。両方向に通れるなら `g[b].pub({a, w});` も書く。
 
 検証: [test/graph/shortest_test.cpp](../../test/graph/shortest_test.cpp)（愚直と突き合わせ）

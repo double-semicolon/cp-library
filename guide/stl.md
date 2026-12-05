@@ -1,3 +1,8 @@
+---
+title: STL の書き方早見
+words: [STL, set, multiset, map, priority_queue, lower_bound, upper_bound, sort, deque, 小数の出力, __int128, lcm, 平方根]
+---
+
 # STL の書き方早見
 
 方針は決まったのに、書き方で手が止まるときに見る。N は入っている個数。

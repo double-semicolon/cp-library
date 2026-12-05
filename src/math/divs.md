@@ -22,12 +22,12 @@ words: [切り捨て, 切り上げ, 小数点以下, 負の数の割り算, floo
 ```cpp
 #include "math/divs.h"
 
-ll x = fdiv(a, b);
-ll y = cdiv(a, b);
+ll x = floor_div(a, b);
+ll y = ceil_div(a, b);
 ```
 
-- `fdiv(a, b)`：a ÷ b 以下の最大の整数（切り捨て）。`fdiv(-7, 2)` は -4。
-- `cdiv(a, b)`：a ÷ b 以上の最小の整数（切り上げ）。`cdiv(7, 2)` は 4、`cdiv(-7, 2)` は -3。
+- `floor_div(a, b)`：a ÷ b 以下の最大の整数（切り捨て）。`floor_div(-7, 2)` は -4。
+- `ceil_div(a, b)`：a ÷ b 以上の最小の整数（切り上げ）。`ceil_div(7, 2)` は 4、`ceil_div(-7, 2)` は -3。
 - a も b も、正でも負でもよい。b は 0 以外。
 - どちらも O(1)。
 

@@ -1,7 +1,8 @@
 ---
 title: しゃくとり法
 level: D
-words: [連続する部分列, 条件を満たす区間の個数, 条件を満たす最長の区間, 和がK以下, 種類がK以下, 尺取り]
+area: seq
+words: [連続する部分列, 条件を満たす区間の個数, 条件を満たす最長の区間, 和がK以下, 種類がK以下, 尺取り, 尺取り法, two pointers, スライディングウィンドウ, 和が K 以上の最短]
 ---
 
 # しゃくとり法
@@ -43,6 +44,29 @@ rep(l, n)
 
 - `while` を抜けた時点で、`[l, r)` が「左端が l で条件を満たす一番長い区間」。左端が l の区間は `r - l` 個ある。
 - 問題に合わせるのは、`s + a[r] <= k`（r 番目を足しても条件を満たすか）、`s += a[r]`（足す）、`s -= a[l]`（外す）の3か所。
+- 「ちょうど k」の個数は、（k 以下の個数）−（k − 1 以下の個数）。
+
+## 条件が逆向きのとき
+
+「区間を長くしても満たしたまま」の条件（和が k 以上など）で、最短の長さ `best` を求める。要素は全部 0 以上、k は 1 以上。
+
+```cpp
+ll r = 0, s = 0, best = INF;
+rep(l, n)
+{
+    while (r < n && s < k)
+    {
+        s += a[r];
+        r++;
+    }
+    if (s >= k)
+        chmin(best, r - l);
+    s -= a[l];
+}
+```
+
+- `while` を抜けた時点で `s >= k` なら、`[l, r)` が「左端が l で条件を満たす一番短い区間」。左端が l で条件を満たす区間は `n - r + 1` 個ある。
+- 最後まで `best` が INF なら、満たす区間は無い。
 
 ## 落とし穴
 
@@ -52,4 +76,4 @@ rep(l, n)
 
 - [ABC130 D Enough Array](https://atcoder.jp/contests/abc130/tasks/abc130_d)：和が K 以上の個数。全部の個数から、和が K − 1 以下の個数を引く
 - [ABC098 D Xor Sum 2](https://atcoder.jp/contests/abc098/tasks/arc098_b)：条件は「和と xor が等しい」。足す前に `(s & a[r]) == 0` を見る
-- [典型90 034 There are few types of elements](https://atcoder.jp/contests/typical90/tasks/typical90_ah)：種類数が K 以下の最長。値ごとの個数を `map` で持つ
+- [典型90 034 There are few types of elements](https://atcoder.jp/contests/typical90/tasks/typical90_ah)：種類数が K 以下の最長。値ごとの個数を `map` で持つ。外して 0 個になった値は `map` から消す（消さないと種類数がずれる）

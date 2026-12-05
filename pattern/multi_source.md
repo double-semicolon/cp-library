@@ -1,6 +1,7 @@
 ---
 title: 始点をまとめる
 level: D
+area: graph
 words: [最も近い, いずれかから, 最寄り, 複数の始点, 超頂点]
 ---
 

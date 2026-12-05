@@ -1,7 +1,8 @@
 ---
 title: 1つ除いた残りは、前からと後ろからの累積で
 level: D
-words: [1つだけ取り除く, 1つだけ書き換える, i 以外の全部, 残り全体の gcd, 残りの最大, 左右からの累積]
+area: seq
+words: [1つだけ取り除く, 1つだけ書き換える, i 以外の全部, 残り全体の gcd, 残りの最大, 左右からの累積, 累積 GCD, 累積 max, prefix, suffix]
 ---
 
 # 1つ除いた残りは、前からと後ろからの累積で
@@ -37,4 +38,4 @@ rep(i, n) ex[i] = gcd(lt[i], rt[i + 1]);
 ## 例題
 
 - [ABC125 C GCD on Blackboard](https://atcoder.jp/contests/abc125/tasks/abc125_c)：雛形の `ex` の最大
-- [ABC334 C Socks 2](https://atcoder.jp/contests/abc334/tasks/abc334_c)：奇数個のときは1つ余らせる。「前から2個ずつ組にしたときの合計」と「後ろから2個ずつ組にしたときの合計」を作り、余らせる位置を全部試す
+- [ABC334 C Socks 2](https://atcoder.jp/contests/abc334/tasks/abc334_c)：奇数個のときは1つ余らせる。「前から2個ずつ組にしたときの合計」と「後ろから2個ずつ組にしたときの合計」を作り、余らせる位置は、0 始まりで偶数番目だけを試す（奇数番目を余らせると、前にも後ろにも組になれないものが1つずつ残る）

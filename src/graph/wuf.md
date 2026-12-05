@@ -2,7 +2,7 @@
 title: 重み付き Union-Find
 status: 検証済み
 level: E
-words: [差, 矛盾, 相対的な位置, A_y - A_x = d, ポテンシャル, Weighted UnionFind]
+words: [差, 矛盾, 相対的な位置, A_y - A_x = d, ポテンシャル, Weighted UnionFind, 重み付きUF, ポテンシャル付き Union-Find, Weighted Union-Find, 差の制約]
 ---
 
 # 重み付き Union-Find
@@ -39,7 +39,7 @@ ll d = uf.diff(x, y);
 - `uf.same(x, y)`：x と y の差が決まっているか。
 - `uf.diff(x, y)`：y の値 − x の値。`same` が true のときだけ使える。
 - `uf.weight(v)`：v の値 − 「v のグループの代表の値」。条件を満たす値を1組出力する問題では、全部 `unite` したあとの `uf.weight(v)` をそのまま v の値として出せる（[ABC373 D Hidden Weights](https://atcoder.jp/contests/abc373/tasks/abc373_d)）。
-- `uf.size(v)` は [Union-Find](uf.md) と同じ。
+- `uf.size(v)` は [Union-Find](uf.md) と同じ。グループの個数（`cnt`）は持っていない。
 - 計算量は、作るのが O(N)、ほかはどれも1回ほぼ O(1)。
 
 検証: [test/graph/uf_test.cpp](../../test/graph/uf_test.cpp)（愚直と突き合わせ）

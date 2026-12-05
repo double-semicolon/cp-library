@@ -1,3 +1,8 @@
+---
+title: ACL にある道具
+words: [最小費用流, 割り当て, 接尾辞配列, suffix array, LCP, floor_sum, modint, mint, ACL, atcoder]
+---
+
 # ACL にある道具
 
 AtCoder が用意しているライブラリ（ACL）のうち、このライブラリに同じものが無い道具の使い方。`#include <atcoder/…>` はテンプレートの下に書いてよく、展開したあともそのまま提出できる。

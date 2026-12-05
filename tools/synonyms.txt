@@ -1,0 +1,91 @@
+# 検索で同じものとして扱う言葉。1行が1組で、カンマで区切る。
+# 空白・大文字小文字・全角半角・ひらがなカタカナの違いは、書かなくても同じに扱われる。
+セグ木, セグメント木, セグメントツリー, segtree, segment tree
+遅延セグ木, 遅延セグメント木, 遅延評価セグメント木, lazy segtree, lazysegtree, 区間更新
+BIT, フェニック木, fenwick, binary indexed tree
+UF, UnionFind, union find, ユニオンファインド, 素集合, DSU
+重み付きUF, 重み付きUnionFind, ポテンシャル付きUF, wuf
+累積和, cumsum, prefix sum
+2次元累積和, 二次元累積和, cumsum2d
+いもす, imos, 差分配列
+しゃくとり, 尺取り, 尺取, two pointers, 2ポインタ
+二分探索, にぶたん, 二分法, めぐる式, binary search, bsearch
+答えで二分探索, 決め打ち二分探索, 答えを決め打つ
+全探索, 総当たり, brute force
+bit全探索, ビット全探索, 部分集合を全部試す
+半分全列挙, meet in the middle
+座標圧縮, 座圧, compress
+ランレングス, 連長圧縮, RLE
+ダイクストラ, dijkstra
+ベルマンフォード, bellman ford, 負の辺, 負辺
+ワーシャルフロイド, warshall floyd, 全点対最短路, 全頂点間
+BFS, 幅優先探索
+DFS, 深さ優先探索
+01BFS, 0-1 BFS, コストが0か1
+トポロジカルソート, トポソ, topological sort, topo
+強連結成分, 強連結成分分解, SCC
+2-SAT, 2SAT, twosat, two sat
+橋, 関節点, lowlink
+最大流, maxflow, フロー, 最小カット, 二部マッチング
+最小費用流, mincostflow, min cost flow, mcf
+最小全域木, MST, クラスカル, kruskal
+ダブリング, doubling
+LCA, 最小共通祖先, 最近共通祖先, 共通の祖先
+全方位木DP, 全方位木dp, rerooting, reroot
+木の直径, 直径, diameter
+なもり, namori, 基環木, 閉路が1つ
+functional graph, ファンクショナルグラフ, 各頂点から辺が1本
+Zアルゴリズム, z algorithm, zalgo
+ローリングハッシュ, ロリハ, rolling hash, rhash
+トライ, trie, トライ木
+接尾辞配列, suffix array
+行列累乗, 行列のべき乗, matrix
+繰り返し二乗法, 累乗, べき乗, mpow, pow
+拡張ユークリッド, extgcd, 中国剰余定理, CRT
+エラトステネス, ふるい, 篩, sieve
+素因数分解, factorize
+約数列挙, 約数, divisors
+逆元, モジュラ逆数, inv
+二項係数, nCr, コンビネーション, 組合せ, 組み合わせ, comb
+重複組合せ, 重複組み合わせ, nHr
+包除原理, 包除, inclusion exclusion
+期待値, expected value
+主客転倒, 寄与, contribution
+畳み込み, convolution, FFT, NTT
+転倒数, 反転数, inversion
+LIS, 最長増加部分列
+LCS, 最長共通部分列
+ナップサック, knapsack
+桁DP, 桁dp, digit dp
+bitDP, 集合DP, 巡回セールスマン, TSP
+区間DP, interval dp
+木DP, tree dp
+メモ化再帰, メモ化, memo
+ゼータ変換, 高速ゼータ変換, SOS DP, 部分集合の和
+スライド最小値, スライド最大値, 単調キュー, sliding window minimum
+単調スタック, monotone stack, ヒストグラムの最大長方形
+マージテク, small to large, 小さいほうを大きいほうに
+クエリ先読み, オフライン, offline
+イベントソート, 平面走査, sweep
+貪欲, greedy
+区間スケジューリング, 区間を選ぶ
+優先度付きキュー, priority_queue, ヒープ, pq
+mex, 最小除外数
+xor, 排他的論理和, ⊕
+xor基底, 線形基底, 掃き出し法
+bitset, ビットセット
+インタラクティブ, interactive, 質問して当てる
+周期, ループ検出, 繰り返し
+外積, 偏角ソート, 凸包, ccw
+グリッド, マス目, grid
+回転, 90度回す, rotate
+連結リスト, linked list
+調和級数, 倍数を回す, harmonic
+商が同じ範囲, floor block, 商列挙
+辞書順, lexicographic
+順列, permutation, 置換
+余り, mod, あまり, 剰余
+最大公約数, gcd
+最小公倍数, lcm
+小数, 誤差, double, 浮動小数
+オーバーフロー, overflow, あふれる, __int128

@@ -1,6 +1,7 @@
 ---
 title: 各頂点から辺が1本のグラフ
 level: E
+area: graph
 words: [各頂点から出る辺はちょうど1本, i から A_i へ, N頂点N辺, 閉路, サイクル, 嫌いな人, 指名, なもりグラフ, functional graph]
 ---
 

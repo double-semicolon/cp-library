@@ -1,6 +1,7 @@
 ---
 title: 割り算の商が同じ範囲をまとめる
 level: E
+area: math
 words: [N を i で割った商の総和, floor(N/i), N が 10^12, 商の種類, 切り捨ての和]
 ---
 

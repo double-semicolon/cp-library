@@ -1,7 +1,8 @@
 ---
 title: 最短経路を数える
 level: E
-words: [最短経路は何通り, 最短経路の個数, 最短で行く方法のうち, 最短路DAG]
+area: graph
+words: [最短経路は何通り, 最短経路の個数, 最短で行く方法のうち, 最短路DAG, 最短経路数, 最短路の数え上げ]
 ---
 
 # 最短経路を数える
@@ -24,7 +25,6 @@ words: [最短経路は何通り, 最短経路の個数, 最短で行く方法�
 重み付きグラフ `g` で、s からの最短経路の個数を P で割った余り。
 
 ```cpp
-const ll P = 1000000007;
 vll d = dijkstra(g, s);
 vll ord(n), c(n, 0);
 iota(all(ord), 0);
@@ -40,7 +40,8 @@ for (ll u : ord)
 }
 ```
 
-- `c[v]`：s から v への最短経路の個数。P は問題に合わせる。
+- `c[v]`：s から v への最短経路の個数。
+- 最大値の形は、`vll mx(n, -INF);` として `mx[s]` に始点の値を入れ、配る所を `chmax(mx[v], mx[u] + 値);` にする。
 - 重みが無いグラフは、[BFS](../src/graph/bfs.md) で `d` を求め、`d[u] == -1` を飛ばし、条件を `d[u] + 1 == d[v]` にする。
 
 ## 落とし穴
@@ -49,4 +50,4 @@ for (ll u : ord)
 
 ## 例題
 
-- [ABC211 D Number of Shortest paths](https://atcoder.jp/contests/abc211/tasks/abc211_d)：重みが無い形
+- [ABC211 D Number of Shortest paths](https://atcoder.jp/contests/abc211/tasks/abc211_d)：重みが無い形。P は 10^9 + 7

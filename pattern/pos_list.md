@@ -1,7 +1,8 @@
 ---
 title: 値ごとに位置を並べて二分探索
 level: E
-words: [区間の中に X は何個, L番目からR番目に含まれる X の個数, 次に X が出る位置, 部分木の中で深さが D の頂点の個数, lower_bound]
+area: seq
+words: [区間の中に X は何個, L番目からR番目に含まれる X の個数, 次に X が出る位置, 部分木の中で深さが D の頂点の個数, lower_bound, 出現位置, 色ごとの位置]
 ---
 
 # 値ごとに位置を並べて二分探索
@@ -35,7 +36,7 @@ auto cnt = [&](ll x, ll l, ll r) -> ll
 
 - `cnt(x, l, r)`：a の `[l, r)` の中にある x の個数。
 - `-> ll` は消さない。消すと、手元ではコンパイルできるのに AtCoder ではコンパイルエラーになる書き方（`max(ans, cnt(x, l, r))` など）ができてしまう。
-- 位置 p 以降で最初に x が出る位置は、`auto it = lower_bound(all(pos[x]), p);` の `*it`。`it == pos[x].end()` なら、もう出てこない。
+- 位置 p 以降で最初に x が出る位置は、`auto it = lower_bound(all(pos[x]), p);` の `*it`。`it == pos[x].end()` なら、もう出てこない。位置 p より前で最後に x が出る位置は、`it != pos[x].begin()` のとき `*prev(it)`。
 - 値が大きいときは `map<ll, vll> pos;` にする。
 
 ## 例題

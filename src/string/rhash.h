@@ -20,7 +20,9 @@ struct RHash
     {
         rep(i, (ll)s.size())
         {
-            h[i + 1] = (mul(h[i], base()) + (ull)s[i] + 1) % MH;
+            ll x = s[i];
+            ull c = x < 0 ? MH - (ull)(-(x % (ll)MH)) : (ull)(x % (ll)MH) + 1;
+            h[i + 1] = (mul(h[i], base()) + c) % MH;
             pw[i + 1] = mul(pw[i], base());
         }
     }

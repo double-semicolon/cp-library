@@ -1,7 +1,8 @@
 ---
 title: いくつか選んだ xor で作れる値を調べる（基底）
 level: G
-words: [いくつか選んで xor, xor で作れる値の種類数, xor の最大, x を xor で作れるか, 線形基底, 掃き出し]
+area: math
+words: [いくつか選んで xor, xor で作れる値の種類数, xor の最大, x を xor で作れるか, 線形基底, 掃き出し, xor 基底, 線形独立, 掃き出し法, ランク]
 ---
 
 # いくつか選んだ xor で作れる値を調べる（基底）
@@ -40,9 +41,23 @@ auto add = [&](ll x)
 - 作れる値の種類数は、`1LL << bs.size()`。
 - x を作れるかは、`for (ll b : bs) x = min(x, x ^ b);` のあと、x が 0 かどうか。
 - 作れる値の最大は、`ll r = 0; for (ll b : bs) r = max(r, r ^ b);`
+- 元の数が n 個、基底が k 個なら、作れる値はどれも、ちょうど 2^(n − k) 通りの選び方で作れる。
+
+## 小さいほうから k 番目に作れる値
+
+全部の数を `add` したあとに書く。
+
+```cpp
+ll sz = bs.size();
+rep(i, sz) rep(j, i) bs[j] = min(bs[j], bs[j] ^ bs[i]);
+sort(all(bs));
+```
+
+- これで、作れる値のうち小さいほうから k 番目（1 始まり）は、k − 1 を2進法で書いて、ビット j が立っている所の `bs[j]` を全部 xor したものになる。
+- このあとは `add` を呼ばない。
 
 ## 例題
 
 - [ABC236 F Spices](https://atcoder.jp/contests/abc236/tasks/abc236_f)：手順 3 そのまま
 - [ABC141 F Xor Sum 3](https://atcoder.jp/contests/abc141/tasks/abc141_f)：全体で奇数個立っているビットは、どう分けても片方にだけ立つ。そのビットを全部の数から消してから、残りで作れる最大の 2 倍を足す
-- [ABC283 G Partial Xor Enumeration](https://atcoder.jp/contests/abc283/tasks/abc283_g)：基底を「ほかの基底のいちばん上のビットを含まない」形まで整えると、小さいほうから k 番目は、k − 1 のビットに対応する基底の xor になる
+- [ABC283 G Partial Xor Enumeration](https://atcoder.jp/contests/abc283/tasks/abc283_g)：「小さいほうから k 番目に作れる値」そのまま

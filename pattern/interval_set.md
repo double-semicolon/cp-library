@@ -1,6 +1,7 @@
 ---
 title: 区間のまとまりを set で持つ
 level: E
+area: query
 words: [区間を全部 x に塗る, 同じ色が続く範囲, 切る位置, x を含む区間, 区間を set で管理, 境目]
 ---
 
