@@ -59,6 +59,7 @@
 | [選べる候補から一番よいものを取る](pattern/pq_greedy.md) | E | 今選べるものの中で最大, 締切までに1日1つ, 候補が増えていく, 優先度付きキュー, priority_queue, 貪欲 |
 | [DP の遷移が区間](pattern/range_dp.md) | E | DPの高速化, 遷移元が区間, 差がK以下, 累積和DP, セグ木DP |
 | [セグ木に載せるものを決める](pattern/seg_monoid.md) | F | 括弧列, 連続する最長, 最大部分和, 2番目に大きい, 区間をつなげる, モノイド |
+| [集まりが等しいかをハッシュで比べる](pattern/set_hash.md) | F | 並べ替えると一致するか, 多重集合として等しい, 集合として等しい, 含まれる値の種類が同じ, 区間どうしを比べる, Zobrist hash |
 | [最短経路を数える](pattern/shortest_count.md) | E | 最短経路は何通り, 最短経路の個数, 最短で行く方法のうち, 最短路DAG |
 | [並べ替えて個数を引く](pattern/sorted_count.md) | C | x以下の個数, x以上の個数, l以上r以下の個数, x以上で最小, lower_bound, upper_bound |
 | [消すと前後がくっつく列はスタックで](pattern/stack_erase.md) | D | 取り除くと左右がつながる, ABC を消す, 括弧の対応, 同じものが K 個並んだら消える, 操作をできなくなるまでくり返す, スタック |
@@ -94,6 +95,7 @@
 | [強連結成分分解](src/graph/scc.md) | F | 互いに行き来できる, 閉路に入っている頂点, 有向グラフをまとめる, 強連結, SCC |
 | [トポロジカルソート](src/graph/topo.md) | D | AはBより先, 順序の条件, 閉路があるか, DAG, 有向グラフ, 辞書順最小の並び, 最長の道 |
 | [根付き木](src/graph/tree.md) | E | 木, N-1本の辺, 親, 深さ, 部分木, 共通の祖先, LCA, 2頂点間の距離, パス, オイラーツアー |
+| [2-SAT](src/graph/twosat.md) | G | 2択を全部決める, どちらか一方は必ず, 同時には選べない, 少なくとも一方, 充足可能, 旗をどちらかの位置に立てる |
 | [Union-Find](src/graph/uf.md) | C | 連結, つながっている, 同じグループ, 連結成分の個数, 辺を追加, 併合, 素集合, DSU, UnionFind |
 | [ワーシャル・フロイド法](src/graph/warshall_floyd.md) | D | 全ての2点間, 全点対最短路, 辺を1本追加, Nが小さい, Warshall-Floyd |
 | [重み付き Union-Find](src/graph/wuf.md) | E | 差, 矛盾, 相対的な位置, A_y - A_x = d, ポテンシャル, Weighted UnionFind |
