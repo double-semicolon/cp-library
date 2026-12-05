@@ -11,6 +11,7 @@
 | 「何通りか」「個数を 998244353 で割った余り」 | [数え上げ](guide/counting.md) |
 | 期待値、確率 | [期待値 DP](pattern/expect_dp.md) |
 | 「最大値を最小に」「最小値を最大に」「〜できる最大の X」「K 番目に小さい値」「平均や中央値を最大に」 | [答えで二分探索](pattern/answer_bsearch.md) |
+| 辞書順で K 番目のもの（文字列や数そのもの）を求める | [辞書順で K 番目のものを求める](pattern/kth_lex.md) |
 | 選び方や並べ方を決めて、合計を最大・最小にする | [DP](guide/dp.md)。品物や順番が大きすぎて DP にならなければ [貪欲](guide/greedy.md) |
 | 操作をくり返して「〜にできるか」「最小で何回か」「作れるものは何通りか」 | [ARC の考察](guide/arc.md) |
 | 条件を満たすものを1つ出力する | [ARC の考察](guide/arc.md) の「条件を満たすものを1つ作れ」 |
@@ -27,6 +28,7 @@
 | 問題文にあること | 開くファイル |
 |---|---|
 | 頂点と辺（グラフ）。街と道、人と友達関係 | [グラフ](guide/graph.md) |
+| N 頂点 N 辺の連結なグラフ | [頂点と辺が同じ数の連結グラフ（閉路が1つ）](pattern/namori.md) |
 | 木（N 頂点で辺が N − 1 本） | [根付き木](src/graph/tree.md)、[木 DP](pattern/tree_dp.md)、[全方位木 DP](src/graph/reroot.md) |
 | マス目 | 移動なら [グリッドの BFS](pattern/grid_bfs.md)。長方形の中の合計なら [2次元累積和](src/ds/cumsum2d.md) |
 | 文字列 | [文字列](guide/string.md) |
