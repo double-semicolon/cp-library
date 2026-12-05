@@ -71,6 +71,7 @@
 | 言葉 | 開くファイル |
 |---|---|
 | xor、⊕、排他的論理和 | [xor の性質を使う](pattern/xor.md)。「いくつか選んだ xor で作れる値」なら [基底](pattern/xor_basis.md) |
+| AND・OR・xor で作る値を最大にする。「K 以下の X を選ぶ」 | [上のビットから順に決める](pattern/bit_greedy.md) |
 | 最大公約数、倍数、約数、互いに素 | [倍数をまとめて回す](pattern/harmonic.md)、[素数まわり](src/math/prime.md) |
 | 素数、素因数分解 | [素数まわり](src/math/prime.md) |
 | 「m で割った余りが〜になる」「何回目で元の場所に戻る」 | [拡張ユークリッド](src/math/extgcd.md) |
