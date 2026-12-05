@@ -37,9 +37,36 @@ ll v = db.jump(s, k);
 
 - s から k 回進んだ頂点。途中で行き先が無くなったら -1。
 
+## 何回進めば届くか
+
+進むたびに番号が必ず大きくなる（戻らない）とき、「v から始めて、番号が t 以上になるまでの最小の回数」を、大きい歩幅から順に試して求める。「t の手前にとどまるなら進む」をくり返すと、t の1歩手前に着く。
+
+```cpp
+Doubling db(to, n);
+auto steps = [&](ll v, ll t) -> ll
+{
+    ll c = 0;
+    for (ll i = db.lg - 1; i >= 0; i--)
+    {
+        ll u = db.nx[i][v];
+        if (u != -1 && u < t)
+        {
+            v = u;
+            c += 1LL << i;
+        }
+    }
+    return db.nx[0][v] == -1 ? -1 : c + 1;
+};
+```
+
+- v は t より小さいこと。t 以上に届かないときは -1 が返る。
+- 回数は n 以下なので、`Doubling db(to, n)` と作って表を小さくする。
+- 1回あたり O(log N)。
+
 ## 例題
 
 - [ABC167 D Teleporter](https://atcoder.jp/contests/abc167/tasks/abc167_d)：`db.jump(0, k)`
 - [ABC367 E Permute K times](https://atcoder.jp/contests/abc367/tasks/abc367_e)：X を `to` にして、全部の i について `jump(i, k)` を引く
 
 検証: [test/graph/tree_test.cpp](../../test/graph/tree_test.cpp)（1回ずつ進める愚直と突き合わせ）
+- [ARC060 E Tak and Hotels](https://atcoder.jp/contests/arc060/tasks/arc060_c)：`to[i]` を「i から1日で行ける一番遠いホテル」にして、「何回進めば届くか」の雛形
