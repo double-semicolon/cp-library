@@ -30,8 +30,8 @@
 |---|---|
 | 頂点と辺（グラフ）。街と道、人と友達関係 | [グラフ](guide/graph.md) |
 | N 頂点 N 辺の連結なグラフ | [頂点と辺が同じ数の連結グラフ（閉路が1つ）](pattern/namori.md) |
-| 木（N 頂点で辺が N − 1 本） | [根付き木](src/graph/tree.md)、[木 DP](pattern/tree_dp.md)、[全方位木 DP](src/graph/reroot.md) |
-| マス目 | 移動なら [グリッドの BFS](pattern/grid_bfs.md)。長方形の中の合計なら [2次元累積和](src/ds/cumsum2d.md)。回転や平行移動で一致するかなら [マス目を回す・ずらして比べる](pattern/grid_rotate.md) |
+| 木（N 頂点で辺が N − 1 本） | [根付き木](src/graph/tree.md)、[木 DP](pattern/tree_dp.md)、[全方位木 DP](src/graph/reroot.md)。部分木ごとの種類数なら [小さいほうを大きいほうに移す](pattern/merge_small.md) の「木の上で使う」 |
+| マス目 | 移動なら [グリッドの BFS](pattern/grid_bfs.md)。長方形の中の合計なら [2次元累積和](src/ds/cumsum2d.md)。回転や平行移動で一致するかなら [マス目を回す・ずらして比べる](pattern/grid_rotate.md)。壁にぶつかるまで上下左右に見るなら [各マスから同じ向きに何マス続くか](pattern/grid_run.md) |
 | 文字列 | [文字列](guide/string.md) |
 | 1 から N の並べ替え（順列） | [順列を輪に分ける](pattern/perm_cycle.md)。大小の入れ替わりを数えるなら [値を添字にする](pattern/value_index.md) |
 | 1人につき1つの行き先（i から A_i へ、i は A_i を指名） | [各頂点から辺が1本のグラフ](pattern/functional_graph.md) |

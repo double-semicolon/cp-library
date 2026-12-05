@@ -1,7 +1,7 @@
 ---
 title: 小さいほうを大きいほうに移す
 level: E
-words: [箱の中身を全部別の箱に移す, 2つの集まりを1つにまとめる, 種類数を答える, マージテク, set を合併]
+words: [箱の中身を全部別の箱に移す, 2つの集まりを1つにまとめる, 種類数を答える, マージテク, set を合併, 部分木の中の種類数]
 ---
 
 # 小さいほうを大きいほうに移す
@@ -32,6 +32,31 @@ box[a].clear();
 
 - `box` は `vector<set<ll>>`。個数も要るなら `vector<map<ll, ll>>` にして、`box[b][x] += c;` で足す。
 - 入れ替えているので、「箱の番号」と「中身」の対応は保たれる（a が空、b が全部、になる）。
+
+## 木の上で使う：部分木ごとの集まり
+
+「頂点 v の部分木に、色は何種類あるか」を全部の頂点について求める。子の集まりを親の集まりへ、小さいほうを大きいほうに移しながらまとめていく。`t` は [根付き木](../src/graph/tree.md)、`c[v]` は頂点 v の色。
+
+```cpp
+vector<set<ll>> box(n);
+vll ans(n);
+for (ll i = (ll)t.ord.size() - 1; i >= 0; i--)
+{
+    ll v = t.ord[i], p = t.par[v];
+    box[v].insert(c[v]);
+    ans[v] = box[v].size();
+    if (p == -1)
+        continue;
+    if (box[v].size() > box[p].size())
+        swap(box[v], box[p]);
+    for (ll x : box[v]) box[p].insert(x);
+    box[v].clear();
+}
+```
+
+- `t.ord` を後ろから見ると、子が必ず親より先に出てくる。v を見る時点で、v の子孫は全部 `box[v]` に入っている。
+- 答えは、親へ移す前に記録する。移したあとの `box[v]` は空になる。
+- 全体で O(N log^2 N)。
 
 ## 例題
 
