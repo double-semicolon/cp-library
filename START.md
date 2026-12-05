@@ -1,0 +1,89 @@
+# 最初に開くファイル
+
+問題文を読んだら、このファイルだけを開く。下の表を上から見て、問題文に当てはまる行を全部ひろい、右の欄のファイルを開く。当てはまる行が2つ以上あるのが普通で、その組み合わせが方針になる。
+
+## 1. 何を答えるか
+
+| 問題文にあること | 開くファイル |
+|---|---|
+| 「何通りか」「個数を 998244353 で割った余り」 | [数え上げ](guide/counting.md) |
+| 期待値、確率 | [期待値 DP](pattern/expect_dp.md) |
+| 「最大値を最小に」「最小値を最大に」「〜できる最大の X」「K 番目に小さい値」 | [答えで二分探索](pattern/answer_bsearch.md) |
+| 選び方や並べ方を決めて、合計を最大・最小にする | [DP](guide/dp.md)。品物や順番が大きすぎて DP にならなければ [貪欲](guide/greedy.md) |
+| 操作をくり返して「〜にできるか」「最小で何回か」「作れるものは何通りか」 | [ARC の考察](guide/arc.md) |
+| 条件を満たすものを1つ出力する | [ARC の考察](guide/arc.md) の「条件を満たすものを1つ作れ」 |
+| 先手と後手のどちらが勝つか | [2人ゲームの勝敗](pattern/game.md) |
+| Q 個の問いに順に答える | 列の区間についてなら [区間クエリ](guide/range_query.md)。グラフに辺を足しながらなら [Union-Find](src/graph/uf.md)。順番を変えて答えてよいなら [クエリ先読み](pattern/offline_query.md) |
+| 全部の組 (i, j) や全部の区間についての合計 | [1つずつの寄与に分ける](pattern/contribution.md) |
+| 条件を満たす組 (i, j) の個数 | [並べ替えて個数を引く](pattern/sorted_count.md)、[値を添字にする](pattern/value_index.md) |
+
+## 2. 何が与えられるか
+
+| 問題文にあること | 開くファイル |
+|---|---|
+| 頂点と辺（グラフ）。街と道、人と友達関係 | [グラフ](guide/graph.md) |
+| 木（N 頂点で辺が N − 1 本） | [根付き木](src/graph/tree.md)、[木 DP](pattern/tree_dp.md)、[全方位木 DP](src/graph/reroot.md) |
+| マス目 | 移動なら [グリッドの BFS](pattern/grid_bfs.md)。長方形の中の合計なら [2次元累積和](src/ds/cumsum2d.md) |
+| 文字列 | [文字列](guide/string.md) |
+| 1 から N の並べ替え（順列） | [順列を輪に分ける](pattern/perm_cycle.md)。大小の入れ替わりを数えるなら [値を添字にする](pattern/value_index.md) |
+| 1人につき1つの行き先（i から A_i へ、i は A_i を指名） | [各頂点から辺が1本のグラフ](pattern/functional_graph.md) |
+| 数列と、その区間 [L, R] への問いや書き換え | [区間クエリ](guide/range_query.md) |
+| 連続する部分（区間）のうち、条件を満たすものの個数や最長 | [しゃくとり法](pattern/two_pointers.md)、[累積和](pattern/cumsum.md) |
+| 連続でなくてよい部分（部分列） | [DP](guide/dp.md)、[最長増加部分列](src/dp/lis.md)、[次にその文字が出る位置の表](pattern/next_char.md) |
+| 区間がたくさん（L_i と R_i の組） | 重なりの数なら [いもす法](pattern/imos.md)。重ならないように選ぶなら [区間を右端の早い順に取る](pattern/interval_greedy.md) |
+| 点の座標、距離 | [詰まったとき](guide/stuck.md) の 7（マンハッタン距離の行）。値が大きければ [座標圧縮](src/misc/compress.md) |
+| 整数が1つか2つだけ（N、または A と B） | [制約から絞る](guide/constraints.md) の N の大きさの表 |
+
+## 3. 問題文に出てくる言葉
+
+| 言葉 | 開くファイル |
+|---|---|
+| 同じ操作を K 回。K が 10^9 以上 | 下の「同じ操作を K 回」 |
+| xor、⊕、排他的論理和 | [xor の性質を使う](pattern/xor.md) |
+| 最大公約数、倍数、約数、互いに素 | [倍数をまとめて回す](pattern/harmonic.md)、[素数まわり](src/math/prime.md) |
+| 素数、素因数分解 | [素数まわり](src/math/prime.md) |
+| 「m で割った余りが〜になる」「何回目で元の場所に戻る」 | [拡張ユークリッド](src/math/extgcd.md) |
+| N ÷ i の切り捨て | [割り算の商が同じ範囲をまとめる](pattern/floor_block.md)。負の数の割り算なら [割り算の切り捨て・切り上げ](src/math/divs.md) |
+| 桁、「N 以下の整数のうち〜なもの」 | [桁 DP](pattern/digit_dp.md) |
+| 消す、切る、壊す | [削除は逆から読んで追加にする](pattern/uf_reverse.md) |
+| 「A は B より先に」 | [トポロジカルソート](src/graph/topo.md) |
+| 同じグループ、つながっている、行き来できる | [Union-Find](src/graph/uf.md) |
+| 2つのグループに分ける、隣どうしは違う | [二部グラフ判定](src/graph/bipartite.md) |
+| 大きいほうから K 個、小さいほうから K 個 | [上位 K 個の和](src/ds/topk.md) |
+| だんだん大きくなるように選ぶ | [最長増加部分列](src/dp/lis.md) |
+| 回文、同じ文字列かどうか | [ローリングハッシュ](src/string/rhash.md) |
+| 最短、最小の移動回数、最小のコストで行く | [グラフ](guide/graph.md) の最短路の表。今いる場所だけで次が決まらないなら [状態を頂点にする](pattern/state_graph.md) |
+
+### 同じ操作を K 回
+
+K が大きくて1回ずつ追えないとき。操作の形で分ける。
+
+| 操作の形 | 開くファイル |
+|---|---|
+| 各頂点・各位置の行き先が1つに決まっている | [ダブリング](src/graph/doubling.md) |
+| 順列を動かす、順列にしたがって動く | [順列を輪に分ける](pattern/perm_cycle.md) |
+| DP の移り方が毎回同じ | [行列累乗](src/math/matrix.md) |
+| 状態の種類が少ない（N 通り程度） | いつか同じ状態に戻る。戻るまでを1つずつ追い、残りの回数を周期で割る（[各頂点から辺が1本のグラフ](pattern/functional_graph.md)） |
+| どれでもない | 小さい K で実験して、K 回後の形を式にする（[ARC の考察](guide/arc.md) の実験の雛形） |
+
+## 4. 制約の数字
+
+| 制約 | 意味 | 開くファイル |
+|---|---|---|
+| N が 20 以下 | 選び方 2^N 通りを全部見られる | [bit 全探索](pattern/bit_search.md)、[bit DP](pattern/bit_dp.md) |
+| N が 40 以下 | 半分ずつなら全部見られる | [半分全列挙](pattern/half_enum.md) |
+| 種類の数が 10 から 20 以下（文字が 10 種類、色が 16 色） | 「使った種類の集合」を DP の状態にできる | [bit DP](pattern/bit_dp.md)、[DP](guide/dp.md) の「状態に何を足すか」 |
+| N が 300 から 500 | N^3 が間に合う | [区間 DP](pattern/interval_dp.md)、[ワーシャル・フロイド法](src/graph/warshall_floyd.md) |
+| N が 3000 から 5000 | N^2 が間に合う | 状態が2つの [DP](guide/dp.md) |
+| N や K が 10^18 | 1つずつは追えない | 上の「同じ操作を K 回」、[桁 DP](pattern/digit_dp.md) |
+
+ここに無い大きさは [制約から絞る](guide/constraints.md)。
+
+## 5. 開いても方針が立たないとき
+
+[詰まったとき](guide/stuck.md) を上から順に試す。
+
+## 6. 方針が決まったあと
+
+- 部品の書き方は、[INDEX.md](INDEX.md) の「部品カード」の表から探す。
+- 提出する前に [提出前チェック](guide/check.md)。

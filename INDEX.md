@@ -1,6 +1,6 @@
 # 索引
 
-`python tools/index.py` で作り直す。言い回しから探すときは、このページを検索する。
+`python tools/index.py` で作り直す。言い回しから探すときは、このページを検索する。問題を解くときに最初に開くのは [START.md](START.md)。
 
 ## 手順書
 

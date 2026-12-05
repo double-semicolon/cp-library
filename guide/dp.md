@@ -31,6 +31,7 @@
 | 足りないこと | 足す情報 | 例 |
 |---|---|---|
 | 直前に何を選んだかで、次に選べるものが変わる | 直前に選んだもの | [EDPC C Vacation](https://atcoder.jp/contests/dp/tasks/dp_c) |
+| 一度使った種類はもう使えない。使った種類によって、次に選べるものが変わる（種類が 20 以下） | 今までに使った種類の集合（ビットで持つ） | [bit DP](../pattern/bit_dp.md) |
 | 選んだ個数に制限や指定がある | 今までに選んだ個数 | [ABC267 D Index × A(Not Continuous ver.)](https://atcoder.jp/contests/abc267/tasks/abc267_d) |
 | 合計が何かの倍数かどうかが条件 | 合計を割った余り | [EDPC S Digit Sum](https://atcoder.jp/contests/dp/tasks/dp_s) |
 | 2つの列を同時に進める | それぞれ何番目まで見たか（`dp[i][j]`） | [EDPC F LCS](https://atcoder.jp/contests/dp/tasks/dp_f) |

@@ -34,7 +34,7 @@ def rows(pattern):
 def main():
     for s in (sys.stdout, sys.stderr):
         s.reconfigure(errors="replace")
-    lines = ["# 索引", "", "`python tools/index.py` で作り直す。言い回しから探すときは、このページを検索する。", ""]
+    lines = ["# 索引", "", "`python tools/index.py` で作り直す。言い回しから探すときは、このページを検索する。問題を解くときに最初に開くのは [START.md](START.md)。", ""]
     for name, pat in (("手順書", "guide/*.md"), ("典型カード", "pattern/*.md"), ("部品カード", "src/**/*.md")):
         lines += ["## " + name, "", "| カード | 難度 | 言い回し |", "|---|---|---|"] + rows(pat) + [""]
     with open(os.path.join(ROOT, "INDEX.md"), "w", encoding="utf-8", newline="\n") as f:
