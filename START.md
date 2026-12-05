@@ -37,7 +37,7 @@
 | 数列と、その区間 [L, R] への問いや書き換え | [区間クエリ](guide/range_query.md) |
 | 円形に並んだもの。N 番目の次は 1 番目 | [円形に並んだものは2周ぶん並べる](pattern/circular.md) |
 | 連続する部分（区間）のうち、条件を満たすものの個数や最長 | [しゃくとり法](pattern/two_pointers.md)、[累積和](pattern/cumsum.md) |
-| 連続でなくてよい部分（部分列） | [DP](guide/dp.md)、[最長増加部分列](src/dp/lis.md)、[次にその文字が出る位置の表](pattern/next_char.md) |
+| 連続でなくてよい部分（部分列） | [DP](guide/dp.md)、[最長増加部分列](src/dp/lis.md)、[次にその文字が出る位置の表](pattern/next_char.md)。作れる列の種類数なら [部分列を、同じものは1回だけ数える](pattern/distinct_subseq.md) |
 | 区間がたくさん（L_i と R_i の組） | 重なりの数なら [いもす法](pattern/imos.md)。重ならないように選ぶなら [区間を右端の早い順に取る](pattern/interval_greedy.md)。ある時点で有効なものの最大・最小が要るなら [できごとを座標の順に並べて処理する](pattern/event_sort.md) |
 | 1つのものに数が2つ付いていて、条件も2つ（幅も高さも〜以上、x も y も〜以下） | [できごとを座標の順に並べて処理する](pattern/event_sort.md) の手順 4 |
 | 点の座標、距離 | 一直線に並ぶか・どちら側か・面積なら [外積で向きを調べる](pattern/cross.md)。縦と横の差を足した距離なら [詰まったとき](guide/stuck.md) の 7。値が大きければ [座標圧縮](src/misc/compress.md) |
@@ -107,6 +107,7 @@ K が大きくて1回ずつ追えないとき。操作の形で分ける。
 | N が 20 以下 | 選び方 2^N 通りを全部見られる | [bit 全探索](pattern/bit_search.md)、[bit DP](pattern/bit_dp.md) |
 | N が 10 から 12 以下で、グループに分ける | 分け方を全部作れる | [グループ分けを全部試す](pattern/partition_enum.md) |
 | N が 16 前後で、全体をグループに分ける | 「集合の中の部分集合」を全部見られる（3^N） | [bit DP](pattern/bit_dp.md) の3つ目の雛形 |
+| N が 20 前後で、「s に含まれる集合全部」についての和や最大が、全部の s について要る | 3^N は間に合わないが、2^N × N でまとめられる | [全部の集合について、その部分集合の和を求める](pattern/subset_sum.md) |
 | N が 40 以下 | 半分ずつなら全部見られる | [半分全列挙](pattern/half_enum.md) |
 | 種類の数が 10 から 20 以下（文字が 10 種類、色が 16 色） | 「使った種類の集合」を DP の状態にできる | [bit DP](pattern/bit_dp.md)、[DP](guide/dp.md) の「状態に何を足すか」 |
 | N が 300 から 500 | N^3 が間に合う | [区間 DP](pattern/interval_dp.md)、[ワーシャル・フロイド法](src/graph/warshall_floyd.md) |
