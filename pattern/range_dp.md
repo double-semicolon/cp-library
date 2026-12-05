@@ -19,6 +19,7 @@ words: [DPの高速化, 遷移元が区間, 差がK以下, 累積和DP, セグ�
 2. 集計が和で、dp を添字の小さい順に埋める → dp の累積和を一緒に更新していく。
 3. 集計が最大・最小、または埋める順が添字順でない → `SegTree<M_Max>` などに dp を載せる。
 4. 集計が最大・最小で、範囲が「直前の K 個」のように幅が決まっていて、log も付けられない → [幅 K の窓の最小値](slide_min.md)。
+5. 移る元が連続した範囲ではなく、「ある値と等しいもの」か「それ以外の全部」→ dp の和を値ごとに `map` で持つ（3つ目の雛形）。
 
 ## 雛形
 
@@ -46,9 +47,29 @@ rep(i, n)
 ll ans = seg.all_prod();
 ```
 
+移る元が「ある値と等しいもの以外の全部」のとき。dp の和を、全体と、値ごと（`map`）の両方で持ち、全体から引く。下は、列 a をいくつかの連続した部分に切り分ける方法のうち、和がちょうど k になる部分が1つも無いものの個数。
+
+```cpp
+map<ll, ll> by;
+by[0] = 1;
+ll tot = 1, s = 0, cur = 1;
+rep(i, n)
+{
+    s += a[i];
+    ll bad = by.contains(s - k) ? by[s - k] : 0;
+    cur = (tot - bad + P) % P;
+    by[s] = (by[s] + cur) % P;
+    tot = (tot + cur) % P;
+}
+ll ans = cur;
+```
+
+- `by[x]` は、「そこまでの和が x になる切れ目」についての dp の和。`tot` は全部の切れ目についての和。
+
 ## 例題
 
 - [ABC179 D Leaping Tak](https://atcoder.jp/contests/abc179/tasks/abc179_d)：累積和
 - [EDPC M Candies](https://atcoder.jp/contests/dp/tasks/dp_m)：累積和
 - [ABL D Flat Subsequence](https://atcoder.jp/contests/abl/tasks/abl_d)：セグ木
 - [ABC339 E Smooth Subsequence](https://atcoder.jp/contests/abc339/tasks/abc339_e)：セグ木
+- [ABC370 E Avoid K Partition](https://atcoder.jp/contests/abc370/tasks/abc370_e)：3つ目の雛形そのまま
