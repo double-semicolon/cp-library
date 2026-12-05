@@ -2,7 +2,7 @@
 title: 頂点と辺が同じ数の連結グラフ（閉路が1つ）
 level: F
 area: graph
-words: [N 頂点 N 辺, 連結で辺が N 本, 閉路がちょうど1つ, なもりグラフ, 次数 1 の頂点を取り除く]
+words: [N 頂点 N 辺, 連結で辺が N 本, 閉路がちょうど1つ, なもりグラフ, 次数 1 の頂点を取り除く, 閉路上の頂点, サイクルが1つ, unicyclic, 閉路を順に取り出す]
 ---
 
 # 頂点と辺が同じ数の連結グラフ（閉路が1つ）
@@ -14,6 +14,8 @@ words: [N 頂点 N 辺, 連結で辺が N 本, 閉路がちょうど1つ, なも
 - 「N 頂点 N 辺の連結な無向グラフ」。
 
 向きがあって、各頂点から出る辺が1本のときは [各頂点から辺が1本のグラフ](functional_graph.md)。
+
+連結とは限らず、「成分ごとに頂点と辺が同じ数か」を確かめるだけなら、[Union-Find](../src/graph/uf.md) の「グループごとに集計するとき」（[ABC292 D Unicyclic Components](https://atcoder.jp/contests/abc292/tasks/abc292_d)）。
 
 ## 考える手順
 
@@ -59,7 +61,27 @@ rep(s, n) if (on[s])
 ```
 
 - 全体で O(N)。
-- 閉路の頂点を並んでいる順に取り出すなら、閉路の上の頂点を1つ選び、`on` が 1 の隣へ、来た頂点に戻らないように進む。
+
+閉路の頂点を、並んでいる順に `cyc` に入れる。`pos[v]` は、v が `cyc` の何番目か（閉路の上に無い頂点は -1）。上の雛形の続きに書く。同じ2頂点を結ぶ辺が2本ある入力では使えない。
+
+```cpp
+vll cyc, pos(n, -1);
+ll s = 0;
+while (!on[s]) s++;
+ll u = s, pre = -1;
+do
+{
+    pos[u] = cyc.size();
+    cyc.pub(u);
+    ll nxt = -1;
+    for (ll v : g[u])
+        if (on[v] && v != pre)
+            nxt = v;
+    pre = u, u = nxt;
+} while (u != s);
+```
+
+- 違う木にいる x と y の距離は、`dep[x] + dep[y] + min(k, len - k)`。`dep` は閉路からの深さ（`root` を付ける探索の中で、`dep[v] = dep[u] + 1` として一緒に求める）、`k = abs(pos[root[x]] - pos[root[y]])`、`len = cyc.size()`。
 
 ## 例題
 

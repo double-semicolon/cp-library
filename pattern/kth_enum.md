@@ -2,7 +2,7 @@
 title: 小さい順に K 個だけ取り出す
 level: F
 area: idea
-words: [K 番目に小さい和, K 番目に大きい値, 候補が多すぎて全部は作れない, 小さい順に列挙, 優先度付きキューで広げる]
+words: [K 番目に小さい和, K 番目に大きい値, 候補が多すぎて全部は作れない, 小さい順に列挙, 優先度付きキューで広げる, 上位 K 個, 大きい順に K 個, priority_queue]
 ---
 
 # 小さい順に K 個だけ取り出す
@@ -51,8 +51,9 @@ while ((ll)res.size() < k && !pq.empty())
 ```
 
 - 大きい順に取り出すなら、大きい順に並べ（`sort(rall(a));`）、キューを `priority_queue<array<ll, 3>>` にする。
-- 列が3つなら、添字を3つにして、`push` を3回呼ぶ。`seen` は `set<array<ll, 3>>` にする。
+- 列が3つなら、添字を3つにして、`push` を3回呼ぶ。キューの要素は `array<ll, 4>`（値と添字3つ）、`seen` は `set<array<ll, 3>>` にする。
 
 ## 例題
 
 - [ABC391 F K-th Largest Triplet](https://atcoder.jp/contests/abc391/tasks/abc391_f)：列が3つで、大きい順。3つとも大きい順に並べると、添字を進めるたびに値は大きくならない
+- [ABC123 D Cake 123](https://atcoder.jp/contests/abc123/tasks/abc123_d)：3つの列から1つずつ選んだ和を、大きい順に K 個

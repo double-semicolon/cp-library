@@ -98,6 +98,18 @@ def main():
             if not os.path.exists(os.path.join(ROOT, t)):
                 err(c, line, "リンク先が無い: " + url)
         tables(c, err)
+        for i in range(max(c.body, 1), len(c.lines)):
+            if i in c.code:
+                continue
+            s, up = c.lines[i], c.lines[i - 1]
+            if s.startswith("#") and up.strip() and i - 1 >= c.body:
+                err(c, i + 1, "見出しの前に空行が無い")
+            if up.startswith("#") and s.strip() and i - 1 not in c.code:
+                err(c, i + 1, "見出しの後に空行が無い")
+            if cells(s) is not None and up.strip() and cells(up) is None and i - 1 not in c.code:
+                err(c, i + 1, "表の前に空行が無い")
+            if s.startswith("```") and up.strip() and i - 1 not in c.code:
+                err(c, i + 1, "コードの前に空行が無い")
         for i in range(c.body, len(c.lines)):
             s = c.lines[i]
             for w in LOGWORDS if c.kind != "doc" else []:

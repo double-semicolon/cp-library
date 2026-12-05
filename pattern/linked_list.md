@@ -2,7 +2,7 @@
 title: 列の途中に入れる・途中から消す
 level: E
 area: query
-words: [x の直後に y を挿入, x を削除, 列の途中, 連結リスト, 前と次, つなぎ替える]
+words: [x の直後に y を挿入, x を削除, 列の途中, 連結リスト, 前と次, つなぎ替える, 双方向リスト, 直前に挿入, L なら左に R なら右に入れる]
 ---
 
 # 列の途中に入れる・途中から消す
@@ -46,12 +46,15 @@ auto del = [&](ll x)
 ```
 
 - `ins(x, y)`：x の直後に y を入れる。先頭に入れるなら `ins(H, y)`。
+- x の直前に y を入れるなら `ins(pv[x], y)`。
 - `del(x)`：x を取り除く。
 - 最初の列 a を作るときは、`ll last = H; for (ll x : a) { ins(last, x); last = x; }`
 - 今の列を前から順に見るときは、`for (ll x = nx[H]; x != T; x = nx[x])`
 - 値が 0 以上 M 未満と小さいときは、`map` の代わりに大きさ M + 2 の `vll` を使い、`H` を M、`T` を M + 1 にすると速い。
+- 同じ値が何度も出てくるなら、値ではなく「何番目に入れた要素か」を番号にして、値は別の配列に持つ。
 
 ## 例題
 
 - [ABC344 E Insert or Erase](https://atcoder.jp/contests/abc344/tasks/abc344_e)：雛形そのまま
+- [ABC237 D LR insertion](https://atcoder.jp/contests/abc237/tasks/abc237_d)：i を、i − 1 の直前（L）か直後（R）に入れる
 - [ABC225 D Play Train](https://atcoder.jp/contests/abc225/tasks/abc225_d)：目印は使わず、前や次が無いことを -1 で表す。つなぐ・切る・先頭まで戻ってから順に出力

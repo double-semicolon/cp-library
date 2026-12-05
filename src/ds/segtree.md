@@ -95,6 +95,7 @@ ll r = seg.max_right(l, [&](ll s) { return s < k; });
 - 返ってくる r は、「`[l, r)` の和は k 未満で、r 番目まで足すと k 以上になる」位置。最後まで足しても届かなければ n。
 - `SegTree<M_Min>` で、l 以降で最初に x 以下になる位置は `seg.max_right(l, [&](ll m) { return m > x; })`（無ければ n）。
 - `SegTree<M_Max>` で、r より前で最後に x 以上になる位置は `seg.min_left(r, [&](ll m) { return m < x; }) - 1`（無ければ -1）。
+
 ## 自分で作るとき
 
 一覧に無いまとめ方は、次の形の struct を解答に書いて `SegTree<M_Mul>` のように使う。セグ木の本体は触らない。下は「積を P で割った余り」。名前は、一覧にあるものと重ならないようにする。

@@ -2,7 +2,7 @@
 title: 入っていない最小の数（mex）を保つ
 level: E
 area: query
-words: [mex, 含まれない最小の非負整数, 書き換えるたびに mex, 空いている最小の番号, N 以下だけ見ればよい]
+words: [mex, 含まれない最小の非負整数, 書き換えるたびに mex, 空いている最小の番号, N 以下だけ見ればよい, 最小の非負整数, 窓の中の mex]
 ---
 
 # 入っていない最小の数（mex）を保つ
@@ -44,7 +44,10 @@ auto del = [&](ll x)
 - `add(x)`：x を1個入れる。`del(x)`：x を1個取り除く。どちらも O(log N)。
 - mex は `*out.begin()`。
 - 列の p 番目を y に書き換えるときは、`del(a[p]); add(y); a[p] = y;` の3つでひと組。
+- 入れるだけで取り除かないなら、`set` は要らない。`vll has(n + 2, 0);` に印を付け、`while (has[m]) m++;` で進める。m は戻らないので、全体で O(N)。
+- ゲームの Grundy 数に出てくる mex は、[2人ゲームの勝敗](game.md) の2つ目の雛形。
 
 ## 例題
 
 - [ABC330 E Mex and Update](https://atcoder.jp/contests/abc330/tasks/abc330_e)：最初に全部の要素を `add` してから、クエリごとに上の3つ
+- [ABC194 E Mex Min](https://atcoder.jp/contests/abc194/tasks/abc194_e)：幅 M の窓を右へ動かしながら、入る要素を `add`、出る要素を `del`。位置ごとの mex の最小を取る

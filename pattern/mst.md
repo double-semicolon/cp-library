@@ -17,6 +17,7 @@ words: [全部をつなぐ最小コスト, 最小全域木, 連結を保った�
 ## 使えないとき
 
 - 小さくしたいのが「選んだ辺の合計」ではなく、「ある頂点からの距離」やその合計。[ダイクストラ法](../src/graph/dijkstra.md) の `prev` で、残す辺を決める（[ABC252 E Road Reduction](https://atcoder.jp/contests/abc252/tasks/abc252_e)）。
+
 ## 考える手順
 
 1. 辺を重みの小さい順に並べる。
