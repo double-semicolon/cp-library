@@ -61,3 +61,33 @@ vll primes(ll n)
     }
     return res;
 }
+
+vll min_factor(ll n)
+{
+    vll mf(max(n, 1LL) + 1, 0);
+    rep(p, 2, n + 1)
+    {
+        if (mf[p])
+            continue;
+        for (ll x = p; x <= n; x += p)
+            if (!mf[x])
+                mf[x] = p;
+    }
+    return mf;
+}
+
+vpll factorize(ll n, const vll &mf)
+{
+    vpll res;
+    while (n > 1)
+    {
+        ll p = mf[n], c = 0;
+        while (n % p == 0)
+        {
+            n /= p;
+            c++;
+        }
+        res.push_back({p, c});
+    }
+    return res;
+}

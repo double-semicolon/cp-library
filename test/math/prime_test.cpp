@@ -8,6 +8,22 @@ void fail(const string &s)
 
 int main()
 {
+    {
+        vll mf = min_factor(20000);
+        rep(n, 0, 20001)
+        {
+            ll sp = 0;
+            for (ll d = 2; d <= n && !sp; d++)
+                if (n % d == 0)
+                    sp = d;
+            if (mf[n] != sp)
+                fail("min_factor");
+            if (n >= 1 && factorize(n, mf) != factorize(n))
+                fail("factorize with table");
+        }
+        if (min_factor(0).size() != 2 || min_factor(-5).size() != 2)
+            fail("min_factor small");
+    }
     vll ps;
     rep(n, -3, 3001)
     {

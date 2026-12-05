@@ -20,6 +20,8 @@ bool f = is_prime(n);
 vpll fs = factorize(n);
 vll ds = divisors(n);
 vll ps = primes(n);
+vll mf = min_factor(m);
+vpll gs = factorize(x, mf);
 ```
 
 | 書き方 | 返るもの | n の目安 | 計算量 |
@@ -28,8 +30,11 @@ vll ps = primes(n);
 | `factorize(n)` | {素数, その個数} を素数の小さい順に。360 なら {2, 3}, {3, 2}, {5, 1} | 10^12 程度まで | O(√n) |
 | `divisors(n)` | n の約数を小さい順に全部 | 10^12 程度まで | O(√n) |
 | `primes(n)` | n 以下の素数を小さい順に全部 | 10^7 程度まで | ほぼ O(n) |
+| `min_factor(m)` | 大きさ m + 1 の表。`mf[x]` は x を割り切る最小の素数（x が 0 と 1 のときは 0） | 10^7 程度まで | ほぼ O(m) |
+| `factorize(x, mf)` | `factorize(x)` と同じもの。x は 1 以上 m 以下 | | O(log x) |
 
 - 約数の個数は、`factorize` の結果の (個数 + 1) を全部掛けたもの。
-- たくさんの数（10^5 個以上）をそれぞれ素因数分解するときは、1個ずつ `factorize` を呼ぶと間に合わないことがある。
+- たくさんの数（10^5 個以上）をそれぞれ素因数分解するときは、1個ずつ `factorize(n)` を呼ぶと間に合わないことがある。値が 10^7 以下なら、最初に1回だけ `min_factor` で表を作り、`factorize(x, mf)` を使う。
+- `mf[x] == x` なら x は素数。
 
-検証: [test/math/prime_test.cpp](../../test/math/prime_test.cpp)（3000 以下の全部を愚直と突き合わせ）
+検証: [test/math/prime_test.cpp](../../test/math/prime_test.cpp)（3000 以下の全部を愚直と突き合わせ。最小の素因数の表は 20000 以下の全部）
