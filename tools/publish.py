@@ -17,6 +17,8 @@ def main():
     if subprocess.run([sys.executable, os.path.join(HERE, "test.py")]).returncode != 0:
         print("テストが通らないので公開をやめました。")
         sys.exit(1)
+    if subprocess.run([sys.executable, os.path.join(HERE, "index.py")]).returncode != 0:
+        sys.exit(1)
     git("add", "-A")
     if git("diff", "--cached", "--quiet").returncode == 0:
         print("変更はありません。公開先は最新です。")
