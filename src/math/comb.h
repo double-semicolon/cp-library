@@ -25,6 +25,14 @@ struct Comb
             return 0;
         return fact[n] * ifact[n - k] % mod;
     }
+    ll Cbig(ll n, ll k) const
+    {
+        if (k < 0 || n < k)
+            return 0;
+        ll r = 1;
+        rep(i, k) r = r * ((n - i) % mod) % mod;
+        return r * ifact[k] % mod;
+    }
     ll H(ll n, ll k) const
     {
         if (n < 0 || k < 0)

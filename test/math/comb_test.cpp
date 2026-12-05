@@ -30,6 +30,23 @@ int main()
             if (cb.P(i, j) != p)
                 fail("P");
         }
+        {
+            ll big = 300;
+            vvll pb(big + 1, vll(big + 1, 0));
+            rep(i, big + 1)
+            {
+                pb[i][0] = 1;
+                rep(j, 1, i + 1) pb[i][j] = (pb[i - 1][j - 1] + pb[i - 1][j]) % mod;
+            }
+            rep(i, -2, big + 1) rep(j, -2, n + 1)
+            {
+                ll c = (i < 0 || j < 0 || j > i) ? 0 : pb[i][j];
+                if (cb.Cbig(i, j) != c)
+                    fail("Cbig");
+            }
+            if (cb.Cbig(1000000000000000000LL, 2) != (1000000000000000000LL % mod) * ((1000000000000000000LL - 1) % mod) % mod * mpow(2, mod - 2, mod) % mod)
+                fail("Cbig huge");
+        }
         rep(i, 0, n / 2) rep(j, 0, n / 2)
         {
             ll h = j == 0 ? 1 : (i == 0 ? 0 : pas[i + j - 1][j]);

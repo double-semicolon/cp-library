@@ -19,11 +19,11 @@ ABC・ARC 用。コード、その使い方、解法にたどり着くための�
 
 | ファイル | 中身 | 状態 |
 |---|---|---|
-| constraints.md | 制約から計算量と候補を絞る | 未作成 |
+| [constraints.md](guide/constraints.md) | 制約から計算量と候補を絞る | あり |
 | matrix.md | 問いの型 × 対象 の表から典型へ | 未作成 |
 | words.md | 問題文の言い回しから典型へ | 未作成 |
 | [range_query.md](guide/range_query.md) | 区間クエリの道具選び | あり |
-| dp.md | DP の状態の決め方 | 未作成 |
+| [dp.md](guide/dp.md) | DP の型選びと状態の決め方 | あり |
 | [graph.md](guide/graph.md) | グラフの道具選び（つながり方、最短路、順序、木など） | あり |
 | counting.md | 数え上げの進め方 | 未作成 |
 | stuck.md | 詰まったときの手筋 | 未作成 |

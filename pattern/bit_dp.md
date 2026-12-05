@@ -1,0 +1,74 @@
+---
+title: bit DP
+level: E
+words: [Nが16以下, 全部を1回ずつ回る, 順番を決める, 巡回セールスマン, 並べ方の最適化, 集合を状態にする]
+---
+
+# bit DP
+
+「順番を決める」問題で、N! 通りを全部は試せないとき、「もう使ったものの集合」を状態にして 2^N 通りにまとめる。
+
+## 兆候
+
+- N が 16 から 20 程度。
+- 全部を1回ずつ回る順番、並べる順番を決めて、コストを最小に（または通り数を数える）。
+- 順番を全部試すと N! で間に合わない。
+
+## 考える手順
+
+1. 途中まで決めたとき、続きのコストに関係するのは「どれを使い終わったか」と「最後に使ったのはどれか」だけ、ということを確かめる。
+2. `dp[s][v]`：集合 s を使い終わり、最後が v のときの最小コスト。s はビットで持つ（i 番目のビットが 1 なら i を使用済み）。
+3. s に入っていない u を次に使う：`dp[s | 1LL << u][u]` を `dp[s][v] + (v から u のコスト)` で更新する。
+4. s を小さい順に回せばよい。配る先は必ず s より大きい数になるので、順番の問題は起きない。
+5. 計算量は 2^N × N^2。N = 17 で約 4 × 10^7。
+6. 「最後に使ったもの」が要らない問題（何番目に置くかだけで決まる）は、`dp[s]` だけにして 2^N × N に落とす。何番目かは `popcnt(s)` で分かる。
+
+## 雛形
+
+頂点 0 から出て、全部を1回ずつ回って 0 に戻る最小コスト。`d[v][u]` が v から u へのコスト。
+
+```cpp
+vvll dp(1LL << n, vll(n, INF));
+dp[1][0] = 0;
+rep(s, 1LL << n) rep(v, n)
+{
+    if (dp[s][v] == INF)
+        continue;
+    rep(u, n)
+    {
+        if (s >> u & 1)
+            continue;
+        chmin(dp[s | 1LL << u][u], dp[s][v] + d[v][u]);
+    }
+}
+ll full = (1LL << n) - 1, ans = INF;
+rep(v, n) if (dp[full][v] != INF) chmin(ans, dp[full][v] + d[v][0]);
+```
+
+- `dp[1][0] = 0;` が「0 だけ使い終わって、今 0 にいる」。
+- 戻らなくてよい問題は、最後の行の `+ d[v][0]` を消す。
+
+「i 番目の人に、まだ使っていない u を割り当てる」形。`ok[i][u]` が割り当ててよいか、`P` が割る数。
+
+```cpp
+vll dp(1LL << n, 0);
+dp[0] = 1;
+rep(s, 1LL << n)
+{
+    ll i = popcnt(s);
+    rep(u, n)
+    {
+        if (s >> u & 1)
+            continue;
+        if (ok[i][u])
+            dp[s | 1LL << u] = (dp[s | 1LL << u] + dp[s]) % P;
+    }
+}
+ll ans = dp[(1LL << n) - 1];
+```
+
+## 例題
+
+- [ABC180 E Traveling Salesman among Aerial Cities](https://atcoder.jp/contests/abc180/tasks/abc180_e)：1つ目の雛形そのまま
+- [EDPC O Matching](https://atcoder.jp/contests/dp/tasks/dp_o)：2つ目の雛形そのまま
+- [ABC301 E Pac-Takahashi](https://atcoder.jp/contests/abc301/tasks/abc301_e)：スタート・ゴール・お菓子のマスだけを頂点にして、先に [グリッドの BFS](grid_bfs.md) で互いの距離を出す
