@@ -14,7 +14,7 @@
 | 100 | N^4 | 4重ループ、状態が3つの DP |
 | 300 から 500 | N^3 | [ワーシャル・フロイド法](../src/graph/warshall_floyd.md)、[区間 DP](../pattern/interval_dp.md)、3重ループ |
 | 3000 から 5000 | N^2 | 2重ループの DP、全部の組を見る、始点を変えて N 回の BFS |
-| 2 × 10^5 | N log N | 並べ替え、[二分探索](../pattern/answer_bsearch.md)、[区間クエリ](range_query.md) の道具、[Union-Find](../src/graph/uf.md)、[ダイクストラ法](../src/graph/dijkstra.md) |
+| 2 × 10^5 | N log N | 並べ替え、[貪欲](greedy.md)、[二分探索](../pattern/answer_bsearch.md)、[区間クエリ](range_query.md) の道具、[Union-Find](../src/graph/uf.md)、[ダイクストラ法](../src/graph/dijkstra.md) |
 | 10^6 から 10^7 | N | [累積和](../pattern/cumsum.md)、[しゃくとり法](../pattern/two_pointers.md)、1重ループの DP、[素数の一覧](../src/math/prime.md) |
 | 10^9 から 10^12 | √N | [約数・素因数分解](../src/math/prime.md) |
 | 10^18 | log N | [答えで二分探索](../pattern/answer_bsearch.md)、[ダブリング](../src/graph/doubling.md)、[桁 DP](../pattern/digit_dp.md)、[累乗](../src/math/mpow.md)、式で直接求める、周期を見つける |
@@ -34,6 +34,8 @@
 | 「誤差は 10^-6 まで」 | 実数の答え。期待値、または実数での二分探索 |
 | クエリが Q 個（2 × 10^5） | 1回の答えを O(log N) 以下にする。前もって計算しておくか、[区間クエリ](range_query.md) の道具 |
 | 値の上限が 2^30 や 2^60 未満 | ビットごとに分けて考える（[1つずつの寄与に分ける](../pattern/contribution.md)） |
+| 値 A_i が 10^6 以下で、倍数・約数・gcd の話 | 値ごとに、その倍数を全部回す（[倍数をまとめて回す](../pattern/harmonic.md)） |
+| 入力が「1 から N の並べ替え」 | [順列を輪に分ける](../pattern/perm_cycle.md)。位置と値を入れ替えた表（`pos[値] = 位置`）も作っておく |
 
 ## 計算量が合う解法が思いつかないとき
 

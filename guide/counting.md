@@ -20,6 +20,7 @@
 | 条件を満たす組 (i, j) の個数 | j を固定して、条件に合う i の個数を引く（[並べ替えて個数を引く](../pattern/sorted_count.md)、[累積和](../pattern/cumsum.md)、`map` に個数を持つ） |
 | 連続する区間で、条件を満たすものの個数 | [しゃくとり法](../pattern/two_pointers.md)、[累積和](../pattern/cumsum.md) |
 | 同じ移り方を K 回くり返す。K が大きい | [行列累乗](../src/math/matrix.md) |
+| gcd がちょうど d になる組、互いに素な組 | [倍数をまとめて回す](../pattern/harmonic.md) |
 | N が小さい（20 以下、40 以下） | [bit 全探索](../pattern/bit_search.md)、[bit DP](../pattern/bit_dp.md)、[半分全列挙](../pattern/half_enum.md) |
 
 ## よく使う言い換え
