@@ -17,9 +17,19 @@ a の e 乗を mod で割った余りを O(log e) で求める。e が 10^18 で
 #include "math/mpow.h"
 
 ll x = mpow(a, e, mod);
+ll s = geom_sum(a, n, mod);
 ```
+
+| 書き方 | 意味 | 計算量 |
+|---|---|---|
+| `mpow(a, e, mod)` | a の e 乗を mod で割った余り | O(log e) |
+| `geom_sum(a, n, mod)` | 1 + a + a^2 + … + a^(n − 1)（n 個の和）を mod で割った余り。mod は素数でなくてよい | O(log n) |
 
 - a は負でも、mod より大きくてもよい。e は 0 以上。mod は 10^9 + 7 程度まで（それより大きいと途中の掛け算があふれる）。
 - 余りの世界で「b で割る」は、mod が素数なら `mpow(b, mod - 2, mod)` を掛けることに当たる。たとえば a ÷ b の余りは `a % mod * mpow(b, mod - 2, mod) % mod`。
 
-検証: [test/math/comb_test.cpp](../../test/math/comb_test.cpp)（1回ずつ掛ける愚直と突き合わせ）
+## 例題
+
+- [ABC293 E Geometric Progression](https://atcoder.jp/contests/abc293/tasks/abc293_e)：`geom_sum(a, x, m)`
+
+検証: [test/math/mpow_test.cpp](../../test/math/mpow_test.cpp)（1回ずつ掛けて足す愚直と突き合わせ）

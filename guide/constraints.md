@@ -8,7 +8,7 @@
 
 | N の上限 | 許される計算量 | 候補 |
 |---|---|---|
-| 8 から 10 | N! | 順列を全部試す（`do { } while (nexper(v));`） |
+| 8 から 10 | N! | 順列を全部試す（`do { } while (nexper(v));`）、[グループ分けを全部試す](../pattern/partition_enum.md) |
 | 16 から 20 | 2^N × N、2^N × N^2 | [bit 全探索](../pattern/bit_search.md)、[bit DP](../pattern/bit_dp.md) |
 | 30 から 40 | 2^(N/2) × N | [半分全列挙](../pattern/half_enum.md) |
 | 100 | N^4 | 4重ループ、状態が3つの DP |
