@@ -28,6 +28,7 @@ for (auto [c, len] : r)
 
 - `s` は `string` でも `vll` でもよい。
 - `r` は {値, 続く個数} を前から順に並べたもの。かたまりの個数は `r.size()`。
+- O(N)。
 - 波かっこの中で、c がそのかたまりの値、len が長さ。
 
 検証: [test/dp/lis_test.cpp](../../test/dp/lis_test.cpp)（元に戻して一致することを確認）

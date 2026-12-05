@@ -21,18 +21,20 @@ struct Tree
     {
         n = g.size();
         par.assign(n, -1);
-        dep.assign(n, 0);
+        dep.assign(n, -1);
         wdep.assign(n, 0);
-        sz.assign(n, 1);
-        in.assign(n, 0);
-        out.assign(n, 0);
+        sz.assign(n, 0);
+        in.assign(n, -1);
+        out.assign(n, -1);
         ord.clear();
+        dep[root] = 0;
         vll st = {root};
         while (!st.empty())
         {
             ll u = st.back();
             st.pop_back();
             in[u] = ord.size();
+            sz[u] = 1;
             ord.push_back(u);
             for (auto [v, w] : g[u])
             {
@@ -46,7 +48,7 @@ struct Tree
         }
         for (ll i = (ll)ord.size() - 1; i >= 1; i--)
             sz[par[ord[i]]] += sz[ord[i]];
-        rep(v, n) out[v] = in[v] + sz[v];
+        for (ll v : ord) out[v] = in[v] + sz[v];
         lg = 1;
         while ((1LL << lg) < n)
             lg++;

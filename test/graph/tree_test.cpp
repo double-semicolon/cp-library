@@ -157,6 +157,58 @@ void test_tree()
     }
 }
 
+void test_tree_part()
+{
+    rep(it, 2000)
+    {
+        ll n = rnd(1, 8), ex = rnd(1, 4), tot = n + ex;
+        vll lab(tot);
+        iota(lab.begin(), lab.end(), 0);
+        shuffle(lab.begin(), lab.end(), rng);
+        vvll g(tot), h(n);
+        rep(i, 1, n)
+        {
+            ll j = rnd(0, i - 1);
+            g[lab[i]].push_back(lab[j]);
+            g[lab[j]].push_back(lab[i]);
+            h[i].push_back(j);
+            h[j].push_back(i);
+        }
+        rep(i, n + 1, tot)
+        {
+            if (rnd(0, 1))
+                continue;
+            ll j = rnd(n, i - 1);
+            g[lab[i]].push_back(lab[j]);
+            g[lab[j]].push_back(lab[i]);
+        }
+        Tree t(g, lab[0]), s(h, 0);
+        if ((ll)t.ord.size() != n)
+            fail("part ord");
+        rep(i, n)
+        {
+            ll v = lab[i];
+            if (t.dep[v] != s.dep[i] || t.sz[v] != s.sz[i] || t.out[v] - t.in[v] != s.sz[i] || t.ord[t.in[v]] != v)
+                fail("part in tree");
+            if ((t.par[v] == -1) != (s.par[i] == -1) || (t.par[v] != -1 && t.par[v] != lab[s.par[i]]))
+                fail("part par");
+            rep(j, n)
+            {
+                if (t.lca(v, lab[j]) != lab[s.lca(i, j)] || t.dist(v, lab[j]) != s.dist(i, j) || t.in_sub(v, lab[j]) != s.in_sub(i, j))
+                    fail("part lca");
+            }
+        }
+        rep(i, n, tot)
+        {
+            ll v = lab[i];
+            if (t.dep[v] != -1 || t.sz[v] != 0 || t.in[v] != -1 || t.out[v] != -1 || t.par[v] != -1)
+                fail("part outside");
+            rep(j, tot) if (t.in_sub(lab[j], v) || t.in_sub(v, lab[j])) fail("part in_sub outside");
+            rep(k, 3) if (t.up(v, k) != -1) fail("part up outside");
+        }
+    }
+}
+
 void test_doubling()
 {
     rep(it, 3000)
@@ -227,6 +279,7 @@ int main()
 {
     test_topo();
     test_tree();
+    test_tree_part();
     test_doubling();
     test_bipartite();
     cout << "ok topo tree diameter doubling bipartite" << lf;

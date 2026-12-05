@@ -29,5 +29,6 @@ ll y = cdiv(a, b);
 - `fdiv(a, b)`：a ÷ b 以下の最大の整数（切り捨て）。`fdiv(-7, 2)` は -4。
 - `cdiv(a, b)`：a ÷ b 以上の最小の整数（切り上げ）。`cdiv(7, 2)` は 4、`cdiv(-7, 2)` は -3。
 - a も b も、正でも負でもよい。b は 0 以外。
+- どちらも O(1)。
 
 検証: [test/math/divs_test.cpp](../../test/math/divs_test.cpp)（小さい範囲の全部の組を確認）

@@ -19,7 +19,7 @@
 | 隣り合う2つをまとめる。両端から取る | [区間 DP](../pattern/interval_dp.md) |
 | 期待値 | [期待値 DP](../pattern/expect_dp.md) |
 | だんだん大きくなるように選ぶ | [最長増加部分列](../src/dp/lis.md) |
-| 木の上。部分木ごとに答えを持つ | [根付き木](../src/graph/tree.md) の「部分木から集める」 |
+| 木の上。部分木ごとに答えを持つ | [木 DP](../pattern/tree_dp.md) |
 | 木の上。全部の頂点を根にしたときの答え | [全方位木 DP](../src/graph/reroot.md) |
 | 向きのあるグラフの上（閉路なし） | [トポロジカルソート](../src/graph/topo.md) の「並びの順に DP する」 |
 | 最短経路の個数 | [最短経路を数える](../pattern/shortest_count.md) |
