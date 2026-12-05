@@ -48,6 +48,7 @@ N は大きいのに、比べる値の種類（余りなど）が少ないとき
 | 区間の和が K | 累積和の2か所の差が K | [累積和](../pattern/cumsum.md) |
 | 2種類のものの個数が等しい区間 | 片方を +1、もう片方を −1 に置き換えると、和が 0 の区間 | [累積和](../pattern/cumsum.md) |
 | 区間の平均が K 以上 | 全部の値から K を引くと、和が 0 以上の区間 | [累積和](../pattern/cumsum.md) |
+| 組 (i, j) の条件の式に、i と j の両方が入っている（j − i = A_i + A_j など） | i だけの項と j だけの項に移項して分ける（i + A_i = j − A_j）。「同じ値になる組を数える」になる | [ABC166 E This Message Will Self-Destruct in 5s](https://atcoder.jp/contests/abc166/tasks/abc166_e) |
 | 区間への操作で、隣どうしの関係を聞かれる | 関係の列では両端の2点だけが変わる | [区間クエリ](range_query.md) の 4 |
 | 「同じにしなければならない」ものがたくさん | 同じグループにまとめる | [Union-Find](../src/graph/uf.md) |
 | 「A は B より先」 | 向きのある辺 | [トポロジカルソート](../src/graph/topo.md) |
