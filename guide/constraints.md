@@ -16,7 +16,7 @@
 | 3000 から 5000 | N^2 | 2重ループの DP、全部の組を見る、始点を変えて N 回の BFS |
 | 2 × 10^5 | N log N | 並べ替え、[貪欲](greedy.md)、[二分探索](../pattern/answer_bsearch.md)、[区間クエリ](range_query.md) の道具、[Union-Find](../src/graph/uf.md)、[ダイクストラ法](../src/graph/dijkstra.md) |
 | 10^6 から 10^7 | N | [累積和](../pattern/cumsum.md)、[しゃくとり法](../pattern/two_pointers.md)、1重ループの DP、[素数の一覧](../src/math/prime.md) |
-| 10^9 から 10^12 | √N | [約数・素因数分解](../src/math/prime.md) |
+| 10^9 から 10^12 | √N | [約数・素因数分解](../src/math/prime.md)、[割り算の商が同じ範囲をまとめる](../pattern/floor_block.md) |
 | 10^18 | log N | [答えで二分探索](../pattern/answer_bsearch.md)、[ダブリング](../src/graph/doubling.md)、[桁 DP](../pattern/digit_dp.md)、[累乗](../src/math/mpow.md)、式で直接求める、周期を見つける |
 
 ## N 以外の制約から

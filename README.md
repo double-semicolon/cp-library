@@ -30,7 +30,7 @@ ABC・ARC 用。コード、その使い方、解法にたどり着くための�
 | [string.md](guide/string.md) | 文字列の道具選び | あり |
 | [stuck.md](guide/stuck.md) | 詰まったときの言い換えの一覧 | あり |
 | [check.md](guide/check.md) | 提出前と WA／TLE／RE のチェック | あり |
-| arc.md | ARC の考察の手筋と実験のやり方 | 未作成 |
+| [arc.md](guide/arc.md) | 操作の問題の考察と、小さい入力での実験のやり方 | あり |
 
 ## フォルダ
 

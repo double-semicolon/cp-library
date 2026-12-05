@@ -6,6 +6,7 @@
 
 | カード | 難度 | 言い回し |
 |---|---|---|
+| [ARC の考察](guide/arc.md) |  |  |
 | [提出前と、WA・TLE・RE のとき](guide/check.md) |  |  |
 | [制約から絞る](guide/constraints.md) |  |  |
 | [数え上げ](guide/counting.md) |  |  |
@@ -28,6 +29,7 @@
 | [桁 DP](pattern/digit_dp.md) | E | N以下の整数のうち, 桁の和, 各桁, 10進法で表したとき, Nが10の18乗, Nが10000桁 |
 | [並べる順を隣どうしの比較で決める](pattern/exchange_order.md) | F | 順番を自由に決める, 並べ替えて最大化, 締切が早い順, 隣接する2つを入れ替える, 比較関数でソート |
 | [期待値 DP](pattern/expect_dp.md) | E | 期待値, 回数の期待値, サイコロ, 確率, すごろく, 998244353で割った余りで期待値 |
+| [割り算の商が同じ範囲をまとめる](pattern/floor_block.md) | E | N を i で割った商の総和, floor(N/i), N が 10^12, 商の種類, 切り捨ての和 |
 | [各頂点から辺が1本のグラフ](pattern/functional_graph.md) | E | 各頂点から出る辺はちょうど1本, i から A_i へ, N頂点N辺, 閉路, サイクル, 嫌いな人, 指名, なもりグラフ, functional graph |
 | [2人ゲームの勝敗](pattern/game.md) | E | 交互に操作, 最善を尽くす, どちらが勝つか, 操作できなくなった方が負け, 石取りゲーム, Grundy数, Nim |
 | [グリッドの BFS](pattern/grid_bfs.md) | C | マス目, グリッド, 迷路, 上下左右, 壁, 最小の移動回数, 壁を壊す |
