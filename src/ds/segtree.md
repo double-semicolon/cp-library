@@ -2,7 +2,7 @@
 title: セグメント木
 status: 検証済み
 level: E
-words: [1点更新, 区間の最小, 区間の最大, 区間取得, 条件を満たす最初の位置, RMQ]
+words: [1点更新, 区間の最小, 区間の最大, 区間取得, 条件を満たす最初の位置, RMQ, セグ木, セグメントツリー, Segment Tree, 区間最小, 区間最大, セグ木上の二分探索]
 ---
 
 # セグメント木
@@ -78,19 +78,33 @@ ll m = seg.prod(l, r);
 | `M_Gcd` | 最大公約数 | a[i] |
 | `M_MinIdx` | 最小とその位置（同じ値なら左） | `vpll` で {a[i], i}。`prod` は {最小, 位置} |
 | `M_MaxIdx` | 最大とその位置（同じ値なら左） | `vpll` で {a[i], -i}。`prod` は {最大, -位置} |
-| `M_Affine<MOD>` | 一次関数 ax+b を左から順に当てたもの | `vpll` で {a, b}。x に当てた値は `M_Affine<MOD>::eval(seg.prod(l, r), x)` |
+| `M_Affine<998244353>` | 一次関数 ax+b を左から順に当てたもの | `vpll` で {a, b}。x に当てた値は `M_Affine<998244353>::eval(seg.prod(l, r), x)`。`<>` の中には割る数そのものを書く（`MOD` と書くと、テンプレートの 10^9 + 7 になる）。a と b は 0 以上・割る数未満にして渡す |
 | `M_MaxSubarray` | 空でない連続部分列の和の最大 | `vector<M_MaxSubarray::S>` で {a[i], a[i], a[i], a[i]}。答えは `seg.prod(l, r).best` |
 
-## 自分で作るとき
+- `M_MinIdx`・`M_MaxIdx`・`M_MaxSubarray` は、`set` も同じ形で渡す：`seg.set(p, {x, p})`、`seg.set(p, {x, -p})`、`seg.set(p, {x, x, x, x})`。
+- 元の列を1始まり（a[0] が空き）のまま渡すと、a[0] も要素として混ざる。0 始まりにして渡すか、a[0] に `e()` と同じ値（最小なら INF、和なら 0）を入れる。
 
-一覧に無いまとめ方は、次の形の struct を解答に書いて `SegTree<M_Or>` のように使う。セグ木の本体は触らない。
+## 条件を満たす端を探す
+
+`SegTree<M_Sum>` で、l から足していって、和が初めて k 以上になる位置。
 
 ```cpp
-struct M_Or
+ll r = seg.max_right(l, [&](ll s) { return s < k; });
+```
+
+- 返ってくる r は、「`[l, r)` の和は k 未満で、r 番目まで足すと k 以上になる」位置。最後まで足しても届かなければ n。
+- `SegTree<M_Min>` で、l 以降で最初に x 以下になる位置は `seg.max_right(l, [&](ll m) { return m > x; })`（無ければ n）。
+- `SegTree<M_Max>` で、r より前で最後に x 以上になる位置は `seg.min_left(r, [&](ll m) { return m < x; }) - 1`（無ければ -1）。
+## 自分で作るとき
+
+一覧に無いまとめ方は、次の形の struct を解答に書いて `SegTree<M_Mul>` のように使う。セグ木の本体は触らない。下は「積を P で割った余り」。名前は、一覧にあるものと重ならないようにする。
+
+```cpp
+struct M_Mul
 {
     using S = ll;
-    static S op(S a, S b) { return a | b; }
-    static S e() { return 0; }
+    static S op(S a, S b) { return a * b % P; }
+    static S e() { return 1; }
 };
 ```
 

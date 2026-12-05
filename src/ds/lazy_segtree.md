@@ -2,7 +2,7 @@
 title: 遅延セグメント木
 status: 検証済み
 level: F
-words: [区間更新, 区間加算, 区間代入, 区間反転, 区間取得, 遅延評価]
+words: [区間更新, 区間加算, 区間代入, 区間反転, 区間取得, 遅延評価, 遅延セグ木, 遅延セグメントツリー, 区間 chmin, 区間 chmax, 区間アフィン]
 ---
 
 # 遅延セグメント木
@@ -35,7 +35,7 @@ LazySegTree<L_AddSum> seg(v);
 ```
 
 - `<L_AddSum>` で「区間に何をして、何を取るか」を選ぶ。選べるものは下の「種類の一覧」。
-- 和を取る種類は、この例のように `vector<SL>` に {値, 1} を入れて渡す。それ以外の種類は `vll` の a をそのまま渡す（`LazySegTree<L_AddMin> seg(a);`）。どちらかは一覧の「渡す vector の中身」に書いてある。
+- 和を取る種類は、この例のように `vector<SL>` に {値, 1} を入れて渡す。それ以外の種類は `vll` の a をそのまま渡す（`LazySegTree<L_AddMin> seg(a);`）。どちらかは一覧の「渡す vector の中身」に書いてある。`L_AddMinCnt` だけは `vpll`。
 
 クエリごとに、必要なものを呼ぶ。
 
@@ -50,6 +50,9 @@ ll s = seg.prod(l, r).s;
 
 ほかの呼び方は [SegTree](segtree.md) と同じ（`set`、`get`、`all_prod`、`max_right`、`min_left`）。`chop` は無い。どれも O(log N)。
 
+- 和を取る種類では、`set` は `seg.set(p, {x, 1})`（長さの 1 を忘れると、そのあとの区間への足し算が効かなくなる）、`get` は `seg.get(p).s`、`max_right` に渡す関数は `[&](SL x) { return x.s < k; }`。
+- `seg.apply(p, f)` と2つだけ渡すと、位置 p の1点だけに当たる。`L_FlipSum` で `seg.apply(l, r)` と書くと、`true` を忘れたのにコンパイルが通り、l の1点だけが反転する。必ず `seg.apply(l, r, true)` と3つ書く。
+
 ## 種類の一覧
 
 | `<>` に書くもの | apply の3つ目 | apply で起きること | prod で取れるもの | 渡す vector の中身 |
@@ -62,13 +65,13 @@ ll s = seg.prod(l, r).s;
 | `L_UpdSum` | 入れる値 | 全部をその値にする | 和（`.s`） | {a[i], 1} |
 | `L_ChminMin` | 上限 x | x より大きいものを x にする | 最小 | a[i] |
 | `L_ChmaxMax` | 下限 x | x より小さいものを x にする | 最大 | a[i] |
-| `L_AffineSum<MOD>` | `pll` の {b, c} | 全部を b×a[i]+c にする | 和を MOD で割った余り（`.s`） | {a[i], 1} |
+| `L_AffineSum<998244353>` | `pll` の {b, c} | 全部を b×a[i]+c にする | 和を 998244353 で割った余り（`.s`） | {a[i], 1}。`<>` の中には割る数そのものを書く（`MOD` と書くと 10^9 + 7 になる）。b、c、a[i] は 0 以上・割る数未満（引くときは「割る数 − c」） |
 | `L_FlipSum` | `true` | 0 と 1 を入れ替える | 1 の個数（`.s`） | {a[i], 1}。a[i] は 0 か 1 |
 | `L_AddMinCnt` | 足す数 | 全部に足す | `pll` の {最小, 最小の個数} | `vpll` で {a[i], 1} |
 
 ## 自分で作るとき
 
-一覧に無い種類は、いちばん近いものを lazy_segtree.h から解答に写して書き換える。本体は触らない。`L_AddSum` の中身は次のとおり。
+一覧に無い種類は、いちばん近いものを lazy_segtree.h から解答に写して書き換える。本体は触らない。`L_AddSum` の中身は次のとおり。写すときは名前を変える（同じ名前のままだとコンパイルエラーになる）。
 
 ```cpp
 struct L_AddSum

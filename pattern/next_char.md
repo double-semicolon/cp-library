@@ -2,7 +2,7 @@
 title: 次にその文字が出る位置の表
 level: E
 area: string
-words: [部分列, 連続でなくてよい, 辞書順最小の部分列, 次に現れる位置, 文字列をくり返す]
+words: [部分列, 連続でなくてよい, 辞書順最小の部分列, 次に現れる位置, 文字列をくり返す, 部分列判定, 次の出現位置, subsequence]
 ---
 
 # 次にその文字が出る位置の表
@@ -18,7 +18,7 @@ words: [部分列, 連続でなくてよい, 辞書順最小の部分列, 次に
 
 1. 下の表を、後ろから前へ作る。O(26 N)。
 2. 部分列を取るときは、今の位置 i から `nx[i][c]` に飛び、その次の位置から続ける。
-3. 「あと K 文字取らないといけない」ときは、飛んだ先の後ろに K 文字以上残っているかを確かめてから飛ぶ。
+3. 「この文字を含めて、あと r 文字取らないといけない」ときは、`nx[i][c] < n` かつ `n - nx[i][c] >= r` のときだけ飛ぶ（飛んだ先から最後までに r 文字以上残っている）。
 
 ## 雛形
 
@@ -38,5 +38,5 @@ for (ll i = n - 1; i >= 0; i--)
 
 ## 例題
 
-- [ABC138 E Strings of Impurity](https://atcoder.jp/contests/abc138/tasks/abc138_e)：s をくり返した文字列から t を取る。`nx` が n なら次の周の先頭に戻る
+- [ABC138 E Strings of Impurity](https://atcoder.jp/contests/abc138/tasks/abc138_e)：s をくり返した文字列から t を取る。`nx` が n なら次の周の先頭に戻る。t の文字が s に1つも無ければ（`nx[0][c]` が n）-1
 - [典型90 006 Smallest Subsequence](https://atcoder.jp/contests/typical90/tasks/typical90_f)：手順 3 の形。小さい文字から順に、取っても残りが足りるかを見る

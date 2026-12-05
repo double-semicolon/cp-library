@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ライブラリ検索</title>
+<style>
+:root { --bg: #ffffff; --fg: #1f2328; --sub: #59636e; --line: #d1d9e0; --hit: #fff3b0; --code: #f6f8fa; --link: #0969da; --sel: #ddf4ff; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0d1117; --fg: #e6edf3; --sub: #9198a1; --line: #3d444d; --hit: #5c4a00; --code: #161b22; --link: #4493f8; --sel: #172b45; }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.7 system-ui, "Yu Gothic UI", "Hiragino Sans", "Noto Sans JP", sans-serif; display: flex; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+#side { width: 420px; min-width: 280px; border-right: 1px solid var(--line); display: flex; flex-direction: column; height: 100%; }
+#q { margin: 12px 12px 6px; padding: 8px 10px; font-size: 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+#note { margin: 0 14px 6px; color: var(--sub); font-size: 12px; line-height: 1.5; }
+#list { overflow: auto; flex: 1; padding: 0 6px 16px; }
+.grp { margin: 12px 8px 2px; font-size: 12px; color: var(--sub); font-weight: 600; }
+.item { padding: 5px 8px; border-radius: 6px; cursor: pointer; }
+.item:hover, .item.cur { background: var(--sel); }
+.item .tt { font-weight: 600; }
+.item .tag { color: var(--sub); font-size: 12px; margin-left: 6px; font-weight: 400; }
+.item .ln { color: var(--sub); font-size: 12.5px; line-height: 1.45; margin: 1px 0 0 2px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.item .ln:hover { color: var(--fg); }
+#main { flex: 1; overflow: auto; padding: 0 30px 120px; }
+#bar { position: sticky; top: 0; z-index: 2; background: var(--bg); color: var(--sub); font-size: 12.5px; display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding: 10px 0 6px; margin-bottom: 6px; }
+#bar .path { font-family: Consolas, "Cascadia Mono", monospace; }
+#card { max-width: 1000px; }
+#card h1 { font-size: 24px; margin: 14px 0 8px; }
+#card h2 { font-size: 18px; margin: 26px 0 8px; padding-bottom: 3px; border-bottom: 1px solid var(--line); }
+#card h3 { font-size: 15.5px; margin: 20px 0 6px; }
+#card p { margin: 8px 0; }
+#card ul, #card ol { margin: 6px 0; padding-left: 26px; }
+#card li { margin: 3px 0; }
+table { border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 4px 10px; vertical-align: top; text-align: left; }
+th { background: var(--code); }
+pre { background: var(--code); padding: 10px 12px; border-radius: 6px; overflow: auto; font: 13px/1.5 Consolas, "Cascadia Mono", monospace; position: relative; }
+code { background: var(--code); padding: 1px 4px; border-radius: 4px; font: 13px Consolas, "Cascadia Mono", monospace; }
+pre code { background: none; padding: 0; }
+.cp { position: absolute; top: 6px; right: 6px; font-size: 12px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); color: var(--sub); cursor: pointer; }
+.cp:hover { color: var(--fg); }
+.flash { background: var(--hit); }
+@media (max-width: 800px) { body { flex-direction: column; } #side { width: 100%; height: 45%; border-right: none; border-bottom: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<div id="side">
+<input id="q" type="search" placeholder="言葉で探す（空白で区切ると、全部を含むカード）" autocomplete="off" autofocus>
+<div id="note"></div>
+<div id="list"></div>
+</div>
+<div id="main">
+<div id="bar"></div>
+<div id="card"></div>
+</div>
+<script>
+const CARDS = [
+/*CARDS*/
+];
+const SYN = /*SYN*/;
+const AREAS = /*AREAS*/;
+const REPO = /*REPO*/;
+const KIND = { start: "入口", guide: "手順書", pattern: "典型", part: "部品" };
+const DROP = /[\s・･,、。.\-_ー‐−–—~〜()（）\[\]「」『』`'"*:：;|\/\\]/g;
+const BY = {};
+
+function norm(s) {
+  s = s.normalize("NFKC").toLowerCase();
+  let o = "";
+  for (const ch of s) {
+    const c = ch.codePointAt(0);
+    o += c >= 0x30a1 && c <= 0x30f6 ? String.fromCodePoint(c - 0x60) : ch;
+  }
+  return o.replace(DROP, "");
+}
+const SYNN = SYN.map(g => g.map(norm).filter(x => x)).filter(g => g.length >= 2);
+function alts(term) {
+  const t = norm(term);
+  const out = [t];
+  for (const g of SYNN) if (g.includes(t)) for (const x of g) if (!out.includes(x)) out.push(x);
+  return out;
+}
+function plain(s) {
+  s = s.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replaceAll("`", "").replaceAll("**", "");
+  return s.trim().replace(/^\|+|\|+$/g, "").trim();
+}
+function prep(c) {
+  const lines = c.x.split("\n");
+  let body = 0;
+  if (lines[0] === "---") for (let i = 1; i < lines.length; i++) if (lines[i] === "---") { body = i + 1; break; }
+  const fs = [[100, 0, norm(c.t), c.t]];
+  for (const w of c.w) fs.push([80, 0, norm(w), w]);
+  fs.push([60, 0, norm(c.s), c.s]);
+  let code = false;
+  for (let i = body; i < lines.length; i++) {
+    const s = lines[i];
+    if (s.startsWith("```")) { code = !code; continue; }
+    if (!s.trim() || s.startsWith("# ") || /^[|\-: ]+$/.test(s)) continue;
+    const w = code ? 8 : s.startsWith("#") ? 50 : s.trimStart().startsWith("|") ? 30 : 20;
+    fs.push([w, i + 1, norm(s), plain(s)]);
+  }
+  c.lines = lines;
+  c.body = body;
+  c.fs = fs;
+  BY[c.p] = c;
+}
+CARDS.forEach(prep);
+
+function search(q, partial) {
+  const terms = q.trim().split(/[\s　]+/).filter(t => norm(t)).map(alts);
+  const res = [];
+  for (const c of CARDS) {
+    let score = 0, got = 0;
+    const hit = new Map();
+    for (const al of terms) {
+      let best = 0;
+      for (const [w, line, text, raw] of c.fs) {
+        if (al.some(a => text.includes(a))) {
+          let g = w;
+          if (line === 0 && al.some(a => a === text)) g += 20;
+          if (g > best) best = g;
+          if (line) hit.set(line, [Math.max(hit.has(line) ? hit.get(line)[0] : 0, w) + (hit.has(line) ? 10 : 0), raw]);
+        }
+      }
+      if (best) { got++; score += best; }
+    }
+    if (terms.length && (got === terms.length || (partial && got))) {
+      if (c.k === "start") score -= 40;
+      const lines = [...hit.entries()].sort((a, b) => b[1][0] - a[1][0] || a[0] - b[0]);
+      res.push([got, score, c, lines]);
+    }
+  }
+  res.sort((a, b) => b[0] - a[0] || b[1] - a[1] || (a[2].p < b[2].p ? -1 : a[2].p > b[2].p ? 1 : 0));
+  return res;
+}
+
+function esc(s) {
+  return s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+}
+function resolve(from, url) {
+  const parts = from.split("/").slice(0, -1);
+  for (const seg of url.split("#")[0].split("/")) {
+    if (seg === "..") parts.pop();
+    else if (seg !== "." && seg !== "") parts.push(seg);
+  }
+  return parts.join("/");
+}
+function inline(s, from) {
+  const keep = [];
+  const hold = h => { keep.push(h); return "\u0001" + (keep.length - 1) + "\u0002"; };
+  s = s.replace(/`([^`]*)`/g, (m, a) => hold("<code>" + esc(a.replace(/\\\|/g, "|")) + "</code>"));
+  s = s.replace(/\\\|/g, "|");
+  s = s.replace(/\[([^\]]*)\]\(([^)\s]+)\)/g, (m, t, u) => {
+    let href, ext = "";
+    if (/^[a-z]+:/.test(u)) { href = u; ext = ' target="_blank" rel="noopener"'; }
+    else {
+      const p = resolve(from, u);
+      if (BY[p]) href = "#" + p;
+      else { href = p; ext = ' target="_blank"'; }
+    }
+    return hold('<a href="' + esc(href) + '"' + ext + ">") + t + hold("</a>");
+  });
+  s = esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  let prev;
+  do { prev = s; s = s.replace(/\u0001(\d+)\u0002/g, (m, i) => keep[+i]); } while (s !== prev);
+  return s;
+}
+function cells(line) {
+  let s = line.trim();
+  if (s.startsWith("|")) s = s.slice(1);
+  if (s.endsWith("|") && !s.endsWith("\\|")) s = s.slice(0, -1);
+  const out = [];
+  let cur = "", code = false;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === "`") code = !code;
+    if (ch === "\\" && s[i + 1] === "|") { cur += "\\|"; i++; continue; }
+    if (ch === "|" && !code) { out.push(cur.trim()); cur = ""; continue; }
+    cur += ch;
+  }
+  out.push(cur.trim());
+  return out;
+}
+function render(c) {
+  const L = c.lines, from = c.p;
+  const out = [];
+  let i = c.body;
+  const isItem = s => /^(\s*)([-*]|\d+\.)\s+(.*)$/.exec(s);
+  while (i < L.length) {
+    const s = L[i];
+    if (!s.trim()) { i++; continue; }
+    if (s.startsWith("```")) {
+      let j = i + 1;
+      const buf = [];
+      while (j < L.length && !L[j].startsWith("```")) buf.push(L[j++]);
+      out.push('<pre data-line="' + (i + 1) + '"><button class="cp">コピー</button><code>' + esc(buf.join("\n")) + "</code></pre>");
+      i = j + 1;
+      continue;
+    }
+    const h = /^(#+) (.+)$/.exec(s);
+    if (h) {
+      const n = Math.min(h[1].length, 4);
+      out.push("<h" + n + ' data-line="' + (i + 1) + '">' + inline(h[2], from) + "</h" + n + ">");
+      i++;
+      continue;
+    }
+    if (s.trimStart().startsWith("|")) {
+      const rows = [];
+      let j = i;
+      while (j < L.length && L[j].trimStart().startsWith("|")) { rows.push([j + 1, L[j]]); j++; }
+      let t = "<table>";
+      let head = rows.length > 1 && /^[|\-: ]+$/.test(rows[1][1]);
+      rows.forEach(([ln, r], k) => {
+        if (head && k === 1) return;
+        const tag = head && k === 0 ? "th" : "td";
+        t += '<tr data-line="' + ln + '">' + cells(r).map(x => "<" + tag + ">" + inline(x, from) + "</" + tag + ">").join("") + "</tr>";
+      });
+      out.push(t + "</table>");
+      i = j;
+      continue;
+    }
+    if (isItem(s)) {
+      const stack = [];
+      let htmlBuf = "";
+      let j = i;
+      let open = false;
+      while (j < L.length) {
+        const m = isItem(L[j]);
+        if (m) {
+          const ind = m[1].length, tag = /\d/.test(m[2]) ? "ol" : "ul";
+          while (stack.length && stack[stack.length - 1][0] > ind) { htmlBuf += "</li></" + stack.pop()[1] + ">"; }
+          if (!stack.length || stack[stack.length - 1][0] < ind) {
+            const st = tag === "ol" ? ' start="' + parseInt(m[2]) + '"' : "";
+            htmlBuf += "<" + tag + st + ">";
+            stack.push([ind, tag]);
+          } else htmlBuf += "</li>";
+          htmlBuf += '<li data-line="' + (j + 1) + '">' + inline(m[3].replace(/\s+$/, ""), from);
+          open = /  $/.test(L[j]);
+          j++;
+        } else if (L[j].trim() && /^\s+/.test(L[j]) && !L[j].startsWith("```")) {
+          htmlBuf += (open ? "<br>" : " ") + inline(L[j].trim(), from);
+          open = /  $/.test(L[j]);
+          j++;
+        } else if (!L[j].trim() && j + 1 < L.length && isItem(L[j + 1])) {
+          j++;
+        } else break;
+      }
+      while (stack.length) htmlBuf += "</li></" + stack.pop()[1] + ">";
+      out.push(htmlBuf);
+      i = j;
+      continue;
+    }
+    let j = i;
+    let para = "";
+    while (j < L.length && L[j].trim() && !L[j].startsWith("```") && !/^#+ /.test(L[j]) && !L[j].trimStart().startsWith("|") && !isItem(L[j])) {
+      para += (para ? (/  $/.test(L[j - 1]) ? "<br>" : " ") : "") + inline(L[j].trim(), from);
+      j++;
+    }
+    out.push('<p data-line="' + (i + 1) + '">' + para + "</p>");
+    i = j;
+  }
+  return out.join("\n");
+}
+
+const $q = document.getElementById("q"), $list = document.getElementById("list"), $note = document.getElementById("note");
+const $card = document.getElementById("card"), $bar = document.getElementById("bar"), $main = document.getElementById("main");
+let items = [], cur = -1;
+
+function tagOf(c) {
+  return [KIND[c.k] || "", c.l, c.a].filter(x => x).join("・");
+}
+function localBase() {
+  if (location.protocol !== "file:") return "";
+  let p = decodeURIComponent(location.pathname);
+  p = p.slice(0, p.lastIndexOf("/") + 1);
+  if (/^\/[A-Za-z]:/.test(p)) p = p.slice(1);
+  return p;
+}
+function show(path, line) {
+  const c = BY[path];
+  if (!c) return;
+  const base = localBase();
+  let bar = '<span class="path">' + esc(c.p) + "</span>";
+  if (base) bar += '<a href="vscode://file/' + encodeURI(base + c.p) + (line ? ":" + line : "") + '">VSCode で開く</a>';
+  if (REPO) bar += '<a href="' + esc(REPO + "/blob/master/" + c.p) + '" target="_blank" rel="noopener">GitHub で開く</a>';
+  $bar.innerHTML = bar;
+  $card.innerHTML = render(c);
+  document.title = c.t + " - ライブラリ検索";
+  let target = null;
+  if (line) {
+    for (const el of $card.querySelectorAll("[data-line]")) {
+      if (+el.dataset.line <= line) target = el;
+      else break;
+    }
+  }
+  if (target) {
+    target.scrollIntoView({ block: "center" });
+    target.classList.add("flash");
+  } else $main.scrollTop = 0;
+}
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const m = /^(.*?\.md)(?::(\d+))?$/.exec(h);
+  if (m && BY[m[1]]) show(m[1], m[2] ? +m[2] : 0);
+  else show("START.md", 0);
+}
+function go(path, line) {
+  const h = "#" + path + (line ? ":" + line : "");
+  if (location.hash === h) route();
+  else location.hash = h;
+}
+function mark() {
+  items.forEach((el, k) => el.classList.toggle("cur", k === cur));
+  if (cur >= 0 && items[cur]) items[cur].scrollIntoView({ block: "nearest" });
+}
+function addItem(c, lines) {
+  const el = document.createElement("div");
+  el.className = "item";
+  el.dataset.path = c.p;
+  let h = '<div class="tt">' + esc(c.t) + '<span class="tag">' + esc(tagOf(c)) + "</span></div>";
+  for (const [ln, [w, raw]] of lines) h += '<div class="ln" data-line="' + ln + '">' + esc(raw) + "</div>";
+  el.innerHTML = h;
+  el.addEventListener("click", ev => {
+    const ln = ev.target.closest(".ln");
+    cur = items.indexOf(el);
+    mark();
+    go(c.p, ln ? +ln.dataset.line : 0);
+  });
+  $list.appendChild(el);
+  items.push(el);
+}
+function update() {
+  const q = $q.value;
+  $list.innerHTML = "";
+  items = [];
+  cur = -1;
+  if (!q.trim()) {
+    $note.textContent = "何も入れないときは一覧。/ で入力欄へ、↑↓ と Enter で選ぶ。";
+    const groups = [["入口・手順書", CARDS.filter(c => c.k === "start" || c.k === "guide")]];
+    for (const a of AREAS) groups.push([a, CARDS.filter(c => c.k !== "start" && c.k !== "guide" && c.a === a)]);
+    for (const [name, cs] of groups) {
+      if (!cs.length) continue;
+      const g = document.createElement("div");
+      g.className = "grp";
+      g.textContent = name + "（" + cs.length + "）";
+      $list.appendChild(g);
+      for (const c of cs) addItem(c, []);
+    }
+    return;
+  }
+  let res = search(q, false), part = false;
+  if (!res.length) { res = search(q, true); part = res.length > 0; }
+  if (!res.length) { $note.textContent = "見つかりません。言葉を短くするか、別の言い方で。別名は tools/synonyms.txt に足せます。"; return; }
+  $note.textContent = (part ? "全部の言葉を含むカードは無いので、どれかを含むカード。" : "") + res.length + " 枚";
+  for (const [got, score, c, lines] of res.slice(0, 40)) addItem(c, lines.slice(0, 3).sort((a, b) => a[0] - b[0]));
+  cur = 0;
+  mark();
+}
+$q.addEventListener("input", update);
+$q.addEventListener("keydown", ev => {
+  if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+    ev.preventDefault();
+    if (!items.length) return;
+    cur = Math.max(0, Math.min(items.length - 1, cur + (ev.key === "ArrowDown" ? 1 : -1)));
+    mark();
+  } else if (ev.key === "Enter") {
+    if (cur >= 0 && items[cur]) {
+      const ln = items[cur].querySelector(".ln");
+      go(items[cur].dataset.path, ln ? +ln.dataset.line : 0);
+    }
+  } else if (ev.key === "Escape") {
+    $q.value = "";
+    update();
+  }
+});
+document.addEventListener("keydown", ev => {
+  if (ev.key === "/" && document.activeElement !== $q) { ev.preventDefault(); $q.focus(); $q.select(); }
+});
+$card.addEventListener("click", ev => {
+  const b = ev.target.closest(".cp");
+  if (!b) return;
+  const text = b.parentElement.querySelector("code").textContent;
+  navigator.clipboard.writeText(text).then(() => { b.textContent = "コピーした"; setTimeout(() => { b.textContent = "コピー"; }, 1200); });
+});
+window.addEventListener("hashchange", route);
+const q0 = new URLSearchParams(location.search).get("q");
+if (q0) $q.value = q0;
+update();
+route();
+if (window.SELFTEST) window.SELFTEST();
+</script>
+</body>
+</html>

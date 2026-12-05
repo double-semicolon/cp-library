@@ -2,7 +2,7 @@
 title: BIT
 status: 検証済み
 level: D
-words: [1点加算, 区間の和, 転倒数, k番目, フェニック木, Fenwick Tree]
+words: [1点加算, 区間の和, 転倒数, k番目, フェニック木, Fenwick Tree, Binary Indexed Tree, 一点加算, 区間和, k 番目に小さい値]
 ---
 
 # BIT
@@ -76,6 +76,8 @@ ll v = a[p] + bit.pre(p + 1);
 | `bit.pre(r)` | 先頭 r 個（a[0] から a[r - 1] まで）の和 | O(log N) |
 | `bit.get(p)` | a[p]。代入したいときは `bit.add(p, x - bit.get(p))` | O(log N) |
 | `bit.lower_bound(w)` | 先頭から足していって、和が初めて w 以上になる位置。届かなければ n。全要素が 0 以上のときだけ使える | O(log N) |
+
+- 個数を入れた BIT なら、小さいほうから k 番目（1 始まり）の値が `bit.lower_bound(k)`。大きいほうから k 番目は `bit.lower_bound(全体の個数 - k + 1)`。
 
 `add` と `prod` も O(log N)。
 

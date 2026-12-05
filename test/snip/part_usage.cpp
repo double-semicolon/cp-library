@@ -125,14 +125,40 @@ void t_seg()
             }
         }
         {
-#include "src/ds/segtree_2.inc"
-            SegTree<M_Or> seg(a);
+            const ll P = 998244353;
+#include "src/ds/segtree_3.inc"
+            SegTree<M_Mul> sm(a);
             rep(q, 10)
             {
-                ll l = rnd(0, n), r = rnd(l, n), w = 0;
-                rep(i, l, r) w |= a[i];
-                if (seg.prod(l, r) != w)
-                    fail("seg or");
+                ll l = rnd(0, n), r = rnd(l, n), w = 1;
+                rep(i, l, r) w = w * a[i] % P;
+                if (sm.prod(l, r) != w)
+                    fail("seg mul");
+            }
+            SegTree<M_Sum> seg(a);
+            rep(q, 10)
+            {
+                ll l = rnd(0, n), k = rnd(1, 40);
+#include "src/ds/segtree_2.inc"
+                ll b = l, s = 0;
+                while (b < n && s + a[b] < k) s += a[b], b++;
+                if (r != b)
+                    fail("seg max_right");
+            }
+            SegTree<M_Min> smin(a);
+            SegTree<M_Max> smax(a);
+            rep(q, 10)
+            {
+                ll l = rnd(0, n), r = rnd(0, n), x = rnd(0, 15);
+                ll b1 = n, b2 = -1;
+                for (ll i = n - 1; i >= l; i--)
+                    if (a[i] <= x)
+                        b1 = i;
+                rep(i, r) if (a[i] >= x) b2 = i;
+                if (smin.max_right(l, [&](ll m) { return m > x; }) != b1)
+                    fail("seg first le");
+                if (smax.min_left(r, [&](ll m) { return m < x; }) - 1 != b2)
+                    fail("seg last ge");
             }
         }
     }
@@ -223,7 +249,7 @@ void t_graph()
 void t_math()
 {
     {
-        ll n = 10;
+        ll mx = 10;
 #include "src/math/comb_0.inc"
         if (cb.C(5, 2) != 10 || cb.C(10, 3) != 120)
             fail("comb");

@@ -2,7 +2,7 @@
 title: ナップサック
 level: D
 area: dp
-words: [選ぶか選ばないか, 重さの合計がW以下, 価値の合計を最大, 合計をちょうどXにできるか, 部分和, 何個でも選べる]
+words: [選ぶか選ばないか, 重さの合計がW以下, 価値の合計を最大, 合計をちょうどXにできるか, 部分和, 何個でも選べる, ナップザック, knapsack, 部分和問題, ちょうど払う, 戻す DP]
 ---
 
 # ナップサック
@@ -26,6 +26,7 @@ words: [選ぶか選ばないか, 重さの合計がW以下, 価値の合計を�
 | 重さの上限が大きく（10^9）、価値の合計が小さい | `dp[j]`：価値の合計をちょうど j にする重さの最小 | j を大きいほうから |
 | 合計をちょうど X にできるか・何通りか | `dp[j]`：合計がちょうど j の作り方（できるか、通り数） | j を大きいほうから |
 
+「重さの合計がちょうど j」での最大にしたいときは、最初を `dp[0] = 0`、ほかを `-INF` にする（`-INF` のままの j は作れない）。
 ## 雛形
 
 各品物は1個まで。`w[i]` が重さ、`v[i]` が価値、`W` が重さの上限。
@@ -81,6 +82,6 @@ auto del = [&](ll w)
 
 - [EDPC D Knapsack 1](https://atcoder.jp/contests/dp/tasks/dp_d)：1つ目の雛形そのまま
 - [EDPC E Knapsack 2](https://atcoder.jp/contests/dp/tasks/dp_e)：2つ目の雛形そのまま
-- [ABC153 E Crested Ibis vs Monster](https://atcoder.jp/contests/abc153/tasks/abc153_e)：何個でも選べる形。`dp[j]` は「体力を j 減らすのに要る魔力の最小」
+- [ABC153 E Crested Ibis vs Monster](https://atcoder.jp/contests/abc153/tasks/abc153_e)：何個でも選べる形。体力は H を超えて減らしてよいので、`dp[j]` を「体力を j 以上減らすのに要る魔力の最小」にする。`dp[0] = 0`、ほかは INF から始めて、`rep(i, n) rep(j, 1, H + 1) chmin(dp[j], dp[max(j - a[i], 0LL)] + b[i]);`
 - [ABC204 D Cooking](https://atcoder.jp/contests/abc204/tasks/abc204_d)：合計をちょうど j にできるか。全体の半分以上で作れる最小の合計を探す
 - [ABC321 F #(subset sum = K) with Add and Erase](https://atcoder.jp/contests/abc321/tasks/abc321_f)：「品物を取り消す」の `add` と `del` そのまま

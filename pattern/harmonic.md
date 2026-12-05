@@ -2,7 +2,7 @@
 title: 倍数をまとめて回す
 level: E
 area: math
-words: [gcdの総和, gcdがちょうどd, 倍数, 約数の個数の総和, 値が10の6乗以下, 互いに素な組, 調和級数]
+words: [gcdの総和, gcdがちょうどd, 倍数, 約数の個数の総和, 値が10の6乗以下, 互いに素な組, 調和級数, 最大公約数, 公約数, 割り切る, A_i が A_j の倍数, ふるい, 約数を全部]
 ---
 
 # 倍数をまとめて回す
@@ -46,9 +46,10 @@ for (ll d = M; d >= 1; d--)
 
 - `mul[d] * (mul[d] - 1) / 2` が「2つとも d の倍数である組の個数」。ここを問題に合わせる。
 - 互いに素な組の個数は `f[1]`。
+- M 以下の全部の数について約数の一覧が要るときは、`vvll dv(M + 1); rep(d, 1, M + 1) for (ll k = d; k <= M; k += d) dv[k].pub(d);`。1つの数の約数だけなら [素数まわり](../src/math/prime.md) の `divisors`。
 
 ## 例題
 
-- [ABC162 E Sum of gcd of Tuples (Hard)](https://atcoder.jp/contests/abc162/tasks/abc162_e)：「N 個とも d の倍数」の個数は (K を d で割った商) の N 乗。2つ目の雛形の1行目をこれに変える
+- [ABC162 E Sum of gcd of Tuples (Hard)](https://atcoder.jp/contests/abc162/tasks/abc162_e)：「N 個とも d の倍数」の個数は (K を d で割った商) の N 乗。2つ目の雛形の1行目をこれに変える。余りで計算するので、引き算は `f[d] = (f[d] - f[k] + P) % P` にする
 - [ABC172 D Sum of Divisors](https://atcoder.jp/contests/abc172/tasks/abc172_d)：d の倍数を回して、その数の約数の個数に 1 ずつ足す
-- [ABC170 D Not Divisible](https://atcoder.jp/contests/abc170/tasks/abc170_d)：列にある値 x ごとに、x の倍数に印を付ける
+- [ABC170 D Not Divisible](https://atcoder.jp/contests/abc170/tasks/abc170_d)：値の種類ごとに1回だけ、2x、3x、… に印を付ける。印が付いておらず、同じ値がほかに無い（`cnt[x]` が 1）要素を数える

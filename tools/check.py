@@ -3,6 +3,8 @@ import os
 import re
 import sys
 
+import find
+import index
 import lib
 
 ROOT = lib.ROOT
@@ -15,6 +17,7 @@ SECT = {"pattern": ["兆候", "考える手順"], "part": ["使い方"]}
 LOGWORDS = ["解いた", "解けた", "解けなかった", "自力", "使用済", "初見", "本番で", "コンテスト中に", "復習"]
 TYPES = r"(?:ll|int|bool|char|double|string|auto|vll|vvll|pll|vpll|vs|ull|ld|size_t|const auto|auto &|auto &&)"
 START_MAX = 260
+CARD_MAX = 180
 
 
 def cells(line):
@@ -143,7 +146,23 @@ def main():
     new = [n for n in miss if n not in skip]
     for n in sorted(new):
         c, b = snips[n]
-        warns.append(c.path + ":" + str(b[1]) + " このコード片はテストに入っていない（" + n + "）")
+        errs.append(c.path + ":" + str(b[1]) + " このコード片はテストに入っていない（" + n + "）。test/snip/ のどれかで #include する")
+    whole = " ".join(find.norm(c.text) for c in cs)
+    for g in find.synonyms():
+        if not any(x in whole for x in g):
+            warns.append("tools/synonyms.txt:1 どのカードにも出てこない組: " + ", ".join(g))
+    seen = {}
+    for c in cs:
+        for w in c.words:
+            seen.setdefault(find.norm(w), []).append(c)
+    for w, lst in sorted(seen.items()):
+        if len(lst) >= 4:
+            warns.append(lst[0].path + ":1 words の「" + lst[0].words[[find.norm(x) for x in lst[0].words].index(w)] + "」が " + str(len(lst)) + " 枚にある（探すときに絞れない）")
+    for c in cs:
+        if c.kind in ("pattern", "part") and len(c.lines) > CARD_MAX:
+            warns.append(c.path + ":1 " + str(len(c.lines)) + " 行ある（" + str(CARD_MAX) + " 行を超えたら、分けることを考える）")
+    for name in index.stale():
+        warns.append(name + ":1 カードの変更が入っていない（python tools/index.py で作り直す）")
     for x in errs:
         print("NG    " + x)
     for x in warns:
@@ -151,6 +170,13 @@ def main():
     print()
     nk = {k: sum(1 for c in cs if c.kind == k) for k in ("guide", "pattern", "part")}
     print("手順書 " + str(nk["guide"]) + "・典型 " + str(nk["pattern"]) + "・部品 " + str(nk["part"]) + "、コード片 " + str(len(snips)) + " 個のうちテスト済み " + str(len(snips) - len(miss)) + " 個（対象外として登録 " + str(len(miss) - len(new)) + " 個）")
+    per = []
+    for key, name in lib.AREAS:
+        k = sum(1 for c in cs if c.kind in ("pattern", "part") and c.area == key)
+        if k:
+            per.append(name + " " + str(k))
+    print("分野ごと: " + "、".join(per))
+    print("START.md " + str(len(start.lines)) + " 行（目安 " + str(START_MAX) + " 行まで）")
     print("NG " + str(len(errs)) + " 件、注意 " + str(len(warns)) + " 件")
     if errs:
         sys.exit(1)

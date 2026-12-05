@@ -2,7 +2,7 @@
 title: 軽い辺から順につなぐ（最小全域木）
 level: E
 area: graph
-words: [全部をつなぐ最小コスト, 最小全域木, 連結を保ったまま辺を取り除く, クラスカル法, Kruskal, MST]
+words: [全部をつなぐ最小コスト, 最小全域木, 連結を保ったまま辺を取り除く, クラスカル法, Kruskal, MST, 連結のまま取り除く, 道の上の最大の辺, 最大全域木]
 ---
 
 # 軽い辺から順につなぐ（最小全域木）
@@ -14,6 +14,9 @@ words: [全部をつなぐ最小コスト, 最小全域木, 連結を保った�
 - 「全部の頂点を行き来できるようにする最小コスト」。
 - 「連結を保ったまま辺を取り除く。取り除いて得られる合計を最大にする」（残す辺の合計を最小にする、と読む）。
 
+## 使えないとき
+
+- 小さくしたいのが「選んだ辺の合計」ではなく、「ある頂点からの距離」やその合計。[ダイクストラ法](../src/graph/dijkstra.md) の `prev` で、残す辺を決める（[ABC252 E Road Reduction](https://atcoder.jp/contests/abc252/tasks/abc252_e)）。
 ## 考える手順
 
 1. 辺を重みの小さい順に並べる。
@@ -46,6 +49,7 @@ for (auto [c, a, b] : es)
 - 捨てた辺に意味がある。[ABC218 E Destruction](https://atcoder.jp/contests/abc218/tasks/abc218_e) は取り除く辺の合計を最大にする問題で、雛形で `unite` が false だった辺のうち、重みが正のものの合計が答え。
 - 「この辺を足したら、最小全域木に入るか」をたくさん聞かれる。[ABC235 E MST + 1](https://atcoder.jp/contests/abc235/tasks/abc235_e) は、質問の辺も元の辺と一緒に重み順に並べ、質問の辺は `same` を見るだけでつながない。
 - 辺が多すぎる。[ABC065 D Built?](https://atcoder.jp/contests/abc065/tasks/arc076_b) は、x の順で隣り合う2点と、y の順で隣り合う2点の辺だけを候補にすれば足りる。
+- 木の全部の2頂点について、道の上の辺の重みの最大を合計する。辺を軽い順に Union-Find でつなぐと、重み w の辺をつなぐ瞬間に初めてつながる組は、どれも最大が w。つなぐ直前の `uf.size(u) * uf.size(v) * w` を足していく（[ABC214 D Sum of Maximum Weights](https://atcoder.jp/contests/abc214/tasks/abc214_d)）。
 
 ## 例題
 

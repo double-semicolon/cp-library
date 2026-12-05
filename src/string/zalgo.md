@@ -2,7 +2,7 @@
 title: Z アルゴリズム
 status: 検証済み
 level: F
-words: [先頭と一致する長さ, 文字列の中から探す, 接頭辞, 共通接頭辞, 周期, Z algorithm]
+words: [先頭と一致する長さ, 文字列の中から探す, 接頭辞, 共通接頭辞, 周期, Z algorithm, Z配列, 文字列検索, KMP, 最小の周期, くり返しでできている]
 ---
 
 # Z アルゴリズム
@@ -38,9 +38,11 @@ rep(i, s.size()) if (z[m + 1 + i] >= m) pos.pub(i);
 
 `pos` に、s の中で t が始まる位置が全部入る。
 
+- くり返しの周期：`p + z[p] == n` となる p（1 以上 n 未満）が、「p 文字ずらすと重なる」ずれ幅。その最小が最小の周期（無ければ n）。同じものをぴったり並べて作れるのは、さらに `n % p == 0` のとき。
+- `vll` で探すときは、`"$"` の代わりに、どちらにも出てこない数（-1 など）を1個はさむ。
 ## 例題
 
 - [ABC141 E Who Says a Pun?](https://atcoder.jp/contests/abc141/tasks/abc141_e)：s の i 文字目以降を取り出して `z_algo` に渡すのを、全部の i でやる（N が 5000 なので N 回呼べる）。`min(z[j], j)` の最大が答え
-- [ABC257 G Prefix Concatenation](https://atcoder.jp/contests/abc257/tasks/abc257_g)：S と T をつないで、T の各位置から S の先頭と何文字一致するかを出す
+- [ABC257 G Prefix Concatenation](https://atcoder.jp/contests/abc257/tasks/abc257_g)：雛形と同じく `S + "$" + T` を渡して、T の各位置から S の先頭と何文字一致するかを出す（区切りを入れないと、S の長さを超えた値が出る）
 
 検証: [test/math/matrix_test.cpp](../../test/math/matrix_test.cpp)（1文字ずつ比べる愚直と突き合わせ）

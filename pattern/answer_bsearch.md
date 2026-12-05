@@ -2,7 +2,7 @@
 title: 答えで二分探索
 level: D
 area: idea
-words: [最大値を最小に, 最小値を最大に, 〜できる最小の, 〜できる最大の, K番目に小さい, 決め打ち, めぐる式]
+words: [最大値を最小に, 最小値を最大に, 〜できる最小の, 〜できる最大の, K番目に小さい, 決め打ち, めぐる式, にぶたん, 二分法, binary search, 平均を最大, 中央値を最大]
 ---
 
 # 答えで二分探索
@@ -65,7 +65,7 @@ auto f = [&](ll x)
     return c >= k;
 };
 ll ok = *maxel(a) * *maxel(b), ng = 0;
-while (ok - ng > 1)
+while (abs(ok - ng) > 1)
 {
     ll mid = (ok + ng) / 2;
     (f(mid) ? ok : ng) = mid;

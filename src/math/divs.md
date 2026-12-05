@@ -2,7 +2,7 @@
 title: 割り算の切り捨て・切り上げ
 status: 検証済み
 level: C
-words: [切り捨て, 切り上げ, 小数点以下, 負の数の割り算, floor, ceil]
+words: [切り捨て, 切り上げ, 小数点以下, 負の数の割り算, floor, ceil, 切り下げ, 負の余り, 床関数, 天井関数, floor_div, ceil_div]
 ---
 
 # 割り算の切り捨て・切り上げ
