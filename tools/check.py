@@ -130,10 +130,14 @@ def main():
         if not os.path.exists(h[:-2] + ".md"):
             errs.append(r + ":1 カード（.md）が無い")
     inc = used()
+    allh = os.path.join(ROOT, "test", "misc", "all_headers_test.cpp")
+    together = set(re.findall(r'#include "([^"]+)"', open(allh, encoding="utf-8").read())) if os.path.exists(allh) else set()
     for h in sorted(glob.glob(os.path.join(ROOT, "src", "*", "*.h"))):
         key = lib.rel(h)[len("src/"):]
-        if key not in inc:
+        if not [t for t in inc.get(key, []) if not t.endswith("all_headers_test.cpp")]:
             warns.append(lib.rel(h) + ":1 この部品を直接 include しているテストが無い")
+        if key not in together:
+            errs.append(lib.rel(h) + ":1 test/misc/all_headers_test.cpp に include が無い（全部の部品を同時に使えるかの確認）")
     dist = reach(cs)
     for c in cs:
         if c.path not in dist:
