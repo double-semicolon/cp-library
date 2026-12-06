@@ -17,6 +17,7 @@ QUERIES = [
     "最短 経路 個数", "mex", "期待値", "辞書順 最小", "区間 塗る", "上書き", "木 直径", "二項係数 nCr", "約数 列挙", "しゃくとり",
     "尺取り 区間 個数", "floor_div", "円形", "マンハッタン", "行列 累乗", "ゼータ変換", "全方位", "閉路 1つ", "K 番目", "締め切り",
     "存在しない言葉あいうえお", "セグ木 存在しない言葉あいうえお", "priority_queue", "lower_bound", "インタラクティブ", "xor 基底", "部分和", "最小費用流", "Union-Find", "スライド 最小",
+    "最大値を最小化したい", "隣り合う文字がすべて異なる", "塗るたびに答えよ", "連結かどうか判定", "ぬ",
 ]
 BROWSERS = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
@@ -31,6 +32,7 @@ window.SELFTEST = function () {
   for (const q of QS) {
     let r = search(q, false);
     if (!r.length) r = search(q, true);
+    if (!r.length) r = near(q);
     out.q[q] = r.slice(0, 8).map(([got, score, c, lines]) => [c.p, score, lines.slice(0, 3).map(x => x[0]).sort((a, b) => a - b)]);
   }
   for (const c of CARDS) {
@@ -65,6 +67,8 @@ def expect():
         r = find.search(q, cs, syn)
         if not r:
             r = find.search(q, cs, syn, partial=True)
+        if not r:
+            r = find.near(q, cs)
         out[q] = [[c.path, s, sorted(x[0] for x in lines[:3])] for s, c, lines in r[:8]]
     return out
 

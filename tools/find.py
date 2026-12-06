@@ -98,6 +98,36 @@ def search(query, cs=None, syn=None, partial=False):
     return [(s, c, lines) for g, s, c, lines in res]
 
 
+def near(query, cs=None):
+    cs = cs if cs is not None else lib.cards(with_start=True)
+    qs = []
+    for t in re.split(r"[\s　]+", query.strip()):
+        t = norm(t)
+        for i in range(len(t) - 1):
+            if t[i:i + 2] not in qs:
+                qs.append(t[i:i + 2])
+    need = max(2, (len(qs) + 1) // 2)
+    res = []
+    for c in cs:
+        best = {}
+        hit = {}
+        for w, line, text, raw in fields(c):
+            n = 0
+            for g in qs:
+                if g in text:
+                    n += 1
+                    if w > best.get(g, 0):
+                        best[g] = w
+            if line and n >= 2:
+                hit[line] = (n * w, raw)
+        if qs and len(best) >= need:
+            score = sum(best.values()) - (40 if c.kind == "start" else 0)
+            lines = sorted(hit.items(), key=lambda x: (-x[1][0], x[0]))
+            res.append((len(best), score, c, lines))
+    res.sort(key=lambda x: (-x[0], -x[1], x[2].path))
+    return [(s, c, lines) for g, s, c, lines in res]
+
+
 def show(res, top, per):
     base = os.path.relpath(lib.ROOT, os.getcwd()).replace("\\", "/")
     pre = "" if base == "." else base + "/"
@@ -139,6 +169,10 @@ def main():
         res = search(q, partial=True)
         if res:
             print("全部の言葉を含むカードは無いので、どれかを含むカードを出します。")
+    if not res:
+        res = near(q)
+        if res:
+            print("その言葉そのものは無いので、近い言い回しを含むカードを出します。")
     if not res:
         print("見つかりません。言葉を短くするか、別の言い方で試してください。別名は tools/synonyms.txt に足せます。")
         return

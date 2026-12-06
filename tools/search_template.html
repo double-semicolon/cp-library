@@ -110,6 +110,36 @@ function prep(c) {
 }
 CARDS.forEach(prep);
 
+function near(q) {
+  const qs = [];
+  for (const t0 of q.trim().split(/[\s　]+/)) {
+    const t = Array.from(norm(t0));
+    for (let i = 0; i + 1 < t.length; i++) {
+      const g = t[i] + t[i + 1];
+      if (!qs.includes(g)) qs.push(g);
+    }
+  }
+  const need = Math.max(2, Math.floor((qs.length + 1) / 2));
+  const res = [];
+  for (const c of CARDS) {
+    const best = new Map(), hit = new Map();
+    for (const [w, line, text, raw] of c.fs) {
+      let n = 0;
+      for (const g of qs) if (text.includes(g)) { n++; if (w > (best.get(g) || 0)) best.set(g, w); }
+      if (line && n >= 2) hit.set(line, [n * w, raw]);
+    }
+    if (qs.length && best.size >= need) {
+      let score = 0;
+      for (const v of best.values()) score += v;
+      if (c.k === "start") score -= 40;
+      const lines = [...hit.entries()].sort((a, b) => b[1][0] - a[1][0] || a[0] - b[0]);
+      res.push([best.size, score, c, lines]);
+    }
+  }
+  res.sort((a, b) => b[0] - a[0] || b[1] - a[1] || (a[2].p < b[2].p ? -1 : a[2].p > b[2].p ? 1 : 0));
+  return res;
+}
+
 function search(q, partial) {
   const terms = q.trim().split(/[\s　]+/).filter(t => norm(t)).map(alts);
   const res = [];
@@ -352,10 +382,11 @@ function update() {
     }
     return;
   }
-  let res = search(q, false), part = false;
+  let res = search(q, false), part = false, fuzzy = false;
   if (!res.length) { res = search(q, true); part = res.length > 0; }
+  if (!res.length) { res = near(q); fuzzy = res.length > 0; }
   if (!res.length) { $note.textContent = "見つかりません。言葉を短くするか、別の言い方で。別名は tools/synonyms.txt に足せます。"; return; }
-  $note.textContent = (part ? "全部の言葉を含むカードは無いので、どれかを含むカード。" : "") + res.length + " 枚";
+  $note.textContent = (part ? "全部の言葉を含むカードは無いので、どれかを含むカード。" : fuzzy ? "その言葉そのものは無いので、近い言い回しを含むカード。" : "") + res.length + " 枚";
   for (const [got, score, c, lines] of res.slice(0, 40)) addItem(c, lines.slice(0, 3).sort((a, b) => a[0] - b[0]));
   cur = 0;
   mark();

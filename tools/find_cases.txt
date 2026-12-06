@@ -87,3 +87,6 @@ popcount => pattern/bit_search.md
 符号 反転 => pattern/prefix_suffix.md
 デック => guide/stl.md
 彩色 => src/graph/bipartite.md
+テストケース => guide/constraints.md
+二進表記 => pattern/base_conv.md
+壁 破壊 => pattern/grid_bfs.md
