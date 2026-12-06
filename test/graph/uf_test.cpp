@@ -102,10 +102,63 @@ void test_wuf()
     }
 }
 
+void test_xuf()
+{
+    rep(it, 4000)
+    {
+        ll n = rnd(1, 5), q = rnd(1, 14), B = rnd(1, 2), M = (1LL << B) - 1;
+        XUF uf(n);
+        ll tot = 1LL << (B * n);
+        vll alive(tot);
+        rep(s, tot) alive[s] = s;
+        auto at = [&](ll s, ll i) { return s >> (B * i) & M; };
+        vector<array<ll, 3>> cs;
+        rep(k, q)
+        {
+            ll x = rnd(0, n - 1), y = rnd(0, n - 1), w = rnd(0, M);
+            vll nx;
+            for (ll s : alive)
+                if ((at(s, x) ^ at(s, y)) == w)
+                    nx.push_back(s);
+            bool ok = !nx.empty();
+            if (uf.unite(x, y, w) != ok)
+                fail("xuf unite");
+            if (ok)
+            {
+                alive = nx;
+                cs.push_back({x, y, w});
+            }
+            ll a = rnd(0, n - 1);
+            ll c = 0;
+            rep(b, n)
+            {
+                ll d0 = at(alive[0], a) ^ at(alive[0], b);
+                bool fixed = true;
+                for (ll s : alive)
+                    if ((at(s, a) ^ at(s, b)) != d0)
+                        fixed = false;
+                c += fixed;
+                if (uf.same(a, b) != fixed)
+                    fail("xuf same");
+                if (fixed && uf.diff(a, b) != d0)
+                    fail("xuf diff");
+                if (fixed && (uf.weight(a) ^ uf.weight(b)) != d0)
+                    fail("xuf weight");
+            }
+            if (uf.size(a) != c)
+                fail("xuf size");
+        }
+        for (auto [x, y, w] : cs)
+            if ((uf.weight(x) ^ uf.weight(y)) != w)
+                fail("xuf weight as answer");
+    }
+}
+
 int main()
 {
     test_uf();
     test_wuf();
-    cout << "ok UF WUF" << lf;
+    test_xuf();
+    cout << "ok UF WUF XUF" << lf;
     return 0;
 }

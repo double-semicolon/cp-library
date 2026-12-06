@@ -45,8 +45,18 @@ LowLink lk(g);
 - 同じ2頂点の間に辺が2本以上あれば、その辺は橋にならない。
 - グラフ全体がつながっていなくてもよい。
 
+辺 a − b が橋かどうかを引くときは、`set` に入れておく。
+
+```cpp
+set<pll> bs(all(lk.bridges));
+bool f = bs.count({min(a, b), max(a, b)});
+```
+
+- 橋でない辺だけを [Union-Find](uf.md) で `unite` すると、同じグループが「辺をどれか1本消されても行き来できる頂点どうし」になる（二重辺連結成分）。
+
 ## 例題
 
 - [ABC075 C Bridge](https://atcoder.jp/contests/abc075/tasks/abc075_c)：`lk.bridges.size()`
+- [ABC334 G Christmas Color Grid 2](https://atcoder.jp/contests/abc334/tasks/abc334_g)：緑のマスを頂点、隣り合う緑どうしを辺にする。マス v を赤にしたあとのかたまりの数は、(今のかたまりの数) + `lk.cut[v]`
 
 検証: [test/graph/lowlink_test.cpp](../../test/graph/lowlink_test.cpp)（辺や頂点を1つずつ取り除いて数え直す愚直と突き合わせ。多重辺・自己ループを含む）

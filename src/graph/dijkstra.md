@@ -62,9 +62,28 @@ vll path = restore_path(prev, s, t);
 - `path`：s から t までに通る頂点を順に並べたもの（s と t を含む）。行けなければ空。
 - 「各頂点へ最短で行けるように辺を N − 1 本だけ残す」は、各 v について `prev[v]` と v を結ぶ辺を残せばよい（[ABC252 E Road Reduction](https://atcoder.jp/contests/abc252/tasks/abc252_e)）。
 
+残す辺の番号が要るときは、入力の辺を `a[i]`、`b[i]`、`c[i]`（頂点は 0 始まり）に取っておき、次の形で引く。
+
+```cpp
+vll eid(n, -1);
+rep(i, m)
+{
+    if (prev[b[i]] == a[i] && d[a[i]] + c[i] == d[b[i]] && eid[b[i]] == -1)
+        eid[b[i]] = i;
+    else if (prev[a[i]] == b[i] && d[b[i]] + c[i] == d[a[i]] && eid[a[i]] == -1)
+        eid[a[i]] = i;
+}
+```
+
+- `eid[v]`：最短経路で v に入る辺の番号（0 始まり）。始点と、行けない頂点は -1。
+
 ## 問題に合わせるとき
 
 - 頂点にも重みがある（頂点 v を通ると A_v かかる）。辺 a → b の重みを `c + A[b]` にして張り、最後に始点のぶん `A[s]` を足す（[ABC362 D Shortest Path 3](https://atcoder.jp/contests/abc362/tasks/abc362_d)）。
 - 辺の重みが出発する時刻で変わる（K の倍数の時刻にしか発車しない、など）。関数のままでは使えないので、ループを自分で書く。雛形は [辺のコストが着いた時刻で変わる](../../pattern/dijkstra_custom.md)。
+- 残り回数・持ち物・向きなどで、次に行ける所や費用が変わる → [状態を頂点にする](../../pattern/state_graph.md)
+- 始点や終点の候補がたくさんある → [始点をまとめる](../../pattern/multi_source.md)
+- 「s から t へ、頂点 v（辺 e）を必ず通って行く」ときの最短 → [両端から距離を出す](../../pattern/two_ends.md)
+- 最短経路が何通りあるか → [最短経路を数える](../../pattern/shortest_count.md)
 
 検証: [test/graph/shortest_test.cpp](../../test/graph/shortest_test.cpp)（愚直と突き合わせ。経路は、辺をたどれて長さが最短距離に一致することを確認）

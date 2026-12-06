@@ -128,7 +128,7 @@ K が大きくて1回ずつ追えないとき。操作の形で分ける。
 | 最短経路は何通りあるか | [最短経路を数える](pattern/shortest_count.md) |
 | 全部をつなぐための最小のコスト。連結のまま辺を取り除いて、得を最大にする | [軽い辺から順につなぐ（最小全域木）](pattern/mst.md) |
 | 同じグループ、つながっている、行き来できる | [Union-Find](src/graph/uf.md)。向きのあるグラフで「互いに行き来できる」なら [強連結成分分解](src/graph/scc.md) |
-| 「A_x と A_y の差は d」のような、2つの差の情報がたくさん | [重み付き Union-Find](src/graph/wuf.md) |
+| 「A_x と A_y の差は d」「A_x xor A_y は w」「x と y は同じ／違う」のような、2つの間の情報がたくさん | [重み付き Union-Find](src/graph/wuf.md) |
 | 「A は B より先に」「A_x < A_y のような大小の情報がたくさん」「〜を先にしないと〜できない」 | [トポロジカルソート](src/graph/topo.md) |
 | 2つのグループに分ける、隣どうしは違う | [二部グラフ判定](src/graph/bipartite.md) |
 | 辺や頂点が1つずつ消えていき、そのたびに答える | [削除は逆から読んで追加にする](pattern/uf_reverse.md) |

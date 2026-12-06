@@ -16,6 +16,7 @@ words: [木, N-1本の辺, 親, 深さ, 部分木, 共通の祖先, LCA, 2頂点
 
 - N 頂点で辺が N − 1 本、全体がつながっている（木）。
 - 2頂点間の距離、道の途中の頂点、部分木についての問い。
+- 一番遠い2頂点は [木の直径](diameter.md)、「全部の頂点について、そこを根にしたときの答え」は [全方位木 DP](reroot.md)。
 
 ## 使い方
 
@@ -159,7 +160,6 @@ for (ll i = (ll)t.ord.size() - 1; i >= 1; i--)
 ## 例題
 
 - [ABC202 E Count Descendants](https://atcoder.jp/contests/abc202/tasks/abc202_e)：上の表の4行目。深さごとに `t.in[u]` を集める
-
 - [ABC014 D 閉路](https://atcoder.jp/contests/abc014/tasks/abc014_4)：`t.dist(a, b) + 1`
 - [ABC209 D Collision](https://atcoder.jp/contests/abc209/tasks/abc209_d)：`t.dist(c, d)` の偶奇
 

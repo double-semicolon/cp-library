@@ -40,11 +40,12 @@ auto [r, l] = crt(r1, m1, r2, m2);
 - `crt` は、m1 と m2 の最小公倍数が 9 × 10^18 以下のときに使える。
 - `crt` の答えは「r、r + l、r + 2l、…」の全部。条件が3つ以上あるときは、返ってきた {r, l} を次の `crt` の {r1, m1} に入れて、1つずつ足していく。
 - a × x + b × y = c の解は、c が g で割り切れるときだけある。そのとき `ext_gcd` の x と y を c / g 倍したものが1組の解。掛けた結果が ll に収まるかを確かめる。
+- a × x + b × y = c で、x を 0 以上で最小にしたいときは `lin_cong(a, c, abs(b))` が x（-1 なら解なし）。y は (c − a × x) / b。b は 0 以外。
 
 ## 例題
 
 - [ABC186 E Throne](https://atcoder.jp/contests/abc186/tasks/abc186_e)：`lin_cong(k, -s, n)`
 - [ABC193 E Oversleeping](https://atcoder.jp/contests/abc193/tasks/abc193_e)：電車が止まっている時刻の余りと、起きている時刻の余りの組を全部試し、`crt` の r の最小を取る
-- [ABC340 F S = 1](https://atcoder.jp/contests/abc340/tasks/abc340_f)：`ext_gcd(x, y)` で作った解を 2 / g 倍する。2 が g で割り切れなければ解なし
+- [ABC340 F S = 1](https://atcoder.jp/contests/abc340/tasks/abc340_f)：面積が 1 になるのは X × B − Y × A = 2 のとき（−2 でもよい）。`ext_gcd(X, Y)` の {g, x, y} から B = x × 2 / g、A = −y × 2 / g。2 が g で割り切れなければ解なし
 
 検証: [test/math/extgcd_test.cpp](../../test/math/extgcd_test.cpp)（小さい範囲は全部試す愚直と突き合わせ、大きい数は答えを式に入れて確認）

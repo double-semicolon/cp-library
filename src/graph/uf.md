@@ -16,6 +16,8 @@ words: [連結, つながっている, 同じグループ, 連結成分の個数
 - 辺を足しながら、途中で何度も「つながっているか」を聞かれる。
 - 連結成分の個数、各成分の大きさ。
 - グラフでなくても、「同じ扱いにしてよいもの」をまとめていく（同じ値にそろえる位置どうし、など）。
+- 辺を重みの小さい順に足していく（全体をつなぐ最小の費用、「重み x 以下の辺だけで行けるか」をたくさん聞かれる） → [軽い辺から順につなぐ（最小全域木）](../../pattern/mst.md)、[クエリ先読み](../../pattern/offline_query.md)
+- 区間をまとめて処理し、済んだ所を飛ばして次の未処理の位置へ進む → [処理済みを飛ばして次へ](../../pattern/uf_skip.md)
 
 ## 使えないとき
 
@@ -84,6 +86,6 @@ if (a != b)
 
 - つないだあと、a と b のどちらが代表に残るかは決まっていない（頂点の多いほうが残る）。だから `root` を取り直し、残ったほう r に、消えたほう o の値を足す。
 - v のいるグループの値は `val[uf.root(v)]`。
-- 値が `map` や `vector` のときも同じ形で、o の中身を r へ移す。頂点の多いほうが残るので、移す回数は全部合わせても O(N log N) で済む（[ABC183 F Confluence](https://atcoder.jp/contests/abc183/tasks/abc183_f)、[ABC372 E K-th Largest Connected Components](https://atcoder.jp/contests/abc372/tasks/abc372_e)）。
+- 値が `map` や `vector` のときも同じ形で、o の中身を r へ移す。頂点の多いほうが残るので、移す回数は全部合わせても O(N log N) で済む（[ABC183 F Confluence](https://atcoder.jp/contests/abc183/tasks/abc183_f)、[ABC372 E K-th Largest Connected Components](https://atcoder.jp/contests/abc372/tasks/abc372_e)）。考え方は [小さいほうを大きいほうに移す](../../pattern/merge_small.md)。
 
 検証: [test/graph/uf_test.cpp](../../test/graph/uf_test.cpp)（愚直と突き合わせ）

@@ -49,7 +49,8 @@ vll d = bfs(g, {s});
 ```
 
 - `d[v]`：s から v までの最小の移動回数。行けない頂点は -1。
-- 始点が複数のときは `bfs(g, {s1, s2})` のように並べるか、`vll` を渡す。`d[v]` は一番近い始点からの回数になる。
+- 始点が複数のときは `bfs(g, {s1, s2})` のように並べるか、`vll` を渡す。`d[v]` は一番近い始点からの回数になる。使いどころは [始点をまとめる](../../pattern/multi_source.md)。
 - 経路を出したいとき。無向グラフなら、v の隣のうち `d` が 1 小さい頂点が、最短経路での1つ前の頂点（[ABC168 D .. (Double Dots)](https://atcoder.jp/contests/abc168/tasks/abc168_d)）。有向グラフなら、重みを全部 1 にして [ダイクストラ法](dijkstra.md) の `dijkstra_prev` を使う。
+- 最短経路が何通りあるかは [最短経路を数える](../../pattern/shortest_count.md)。
 
 検証: [test/graph/shortest_test.cpp](../../test/graph/shortest_test.cpp)（愚直と突き合わせ）

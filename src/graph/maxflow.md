@@ -2,7 +2,7 @@
 title: 最大流（最小カット・二部マッチング）
 status: 検証済み
 level: G
-words: [最大流, 最小カット, 二部マッチング, できるだけ多くのペアを作る, 切り離すのに必要な最小, 同時に通れる道の本数, 割り当て, フロー, maxflow, 最大マッチング, Dinic]
+words: [最大流, 最小カット, 二部マッチング, できるだけ多くのペアを作る, 切り離すのに必要な最小, 同時に通れる道の本数, 割り当て, フロー, maxflow, 最大マッチング, Dinic, 頂点に容量, 頂点を取り除いて切り離す, 頂点を入口と出口に分ける]
 ---
 
 # 最大流（最小カット・二部マッチング）
@@ -63,9 +63,25 @@ for (auto [id, i, j] : es)
 - `pairs`：そのときの組 {左の番号, 右の番号} の一覧。
 - 「1つの頂点を k 回まで使える」なら、s からの辺（または t への辺）の容量を k にする。
 
+## 頂点に上限があるとき
+
+頂点 v を通れる量に上限 `cap[v]` があるとき、または頂点を取り除いて s と t を切り離すときは、頂点 v を「入口 v」と「出口 v + n」の2つに分け、その間に容量 `cap[v]` の辺を張る。
+
+```cpp
+MaxFlow mf(2 * n);
+rep(v, n) mf.add_edge(v, v + n, cap[v]);
+rep(i, m) mf.add_edge(a[i] + n, b[i], c[i]);
+ll f = mf.flow(s, t + n);
+```
+
+- 元の辺 a → b は、a の出口から b の入口へ張る。向きの無い辺なら `mf.add_edge(b[i] + n, a[i], c[i]);` も足す。
+- 上限の無い頂点（取り除けない頂点）は `cap[v]` を `INF` にする。s と t もふつうは `INF`。
+- 「取り除く頂点のコストの合計の最小」は、`cap[v]` を v のコスト、辺の容量 `c[i]` を `INF` にしたときの `f`。取り除く頂点は、`mf.cut(s)` で入口が 1、出口が 0 のもの。
+
 ## 例題
 
 - [ABC091 C 2D Plane 2N Points](https://atcoder.jp/contests/abc091/tasks/arc092_a)：赤い点を左、青い点を右にして、二部マッチングの雛形そのまま
 - [ACL Practice D Maxflow](https://atcoder.jp/contests/practice2/tasks/practice2_d)：マス目を市松模様に塗り分けて左右にし、隣り合う空きマスを組める相手にする
+- [ABC239 G Builder Takahashi](https://atcoder.jp/contests/abc239/tasks/abc239_g)：「頂点に上限があるとき」の形。`cap[v]` を c_v（頂点 1 と N は `INF`）、辺の容量を `INF` にする
 
 検証: [test/graph/maxflow_test.cpp](../../test/graph/maxflow_test.cpp)（全部の切り分け方を試す愚直、マッチングは bit DP の愚直と突き合わせ）

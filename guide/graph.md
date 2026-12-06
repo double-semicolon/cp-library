@@ -24,7 +24,7 @@ words: [グラフ, 頂点と辺, 最短経路, 連結, 閉路, 二部グラフ, 
 | 「同じにしなければならない」「同じグループ」がたくさん | 同じにする2つを辺で結ぶ。つながっているもの全部が同じになる | [Union-Find](../src/graph/uf.md) |
 | 「A は B より先」「A_x < A_y」のような、先と後・大小の情報がたくさん | 先（小さいほう）から後（大きいほう）へ、向きのある辺 | [トポロジカルソート](../src/graph/topo.md) |
 | 「隣どうしは違う」「2組に分ける」 | 違う組にする2つを辺で結び、2色で塗る | [二部グラフ判定](../src/graph/bipartite.md) |
-| 「A_y − A_x = d」のような、2つの差の情報がたくさん | 差つきの辺で結ぶ | [重み付き Union-Find](../src/graph/wuf.md) |
+| 「A_y − A_x = d」「A_x xor A_y = w」「x と y は同じ／違う」のような、2つの間の情報がたくさん | 差つきの辺で結ぶ | [重み付き Union-Find](../src/graph/wuf.md) |
 | 「区間 [l, r] の和が分かっている」という情報がたくさん | 累積和の添字 0 から N を頂点にして、l − 1 と r を結ぶ（累積和の2か所の差が分かる、という情報）。つながっている2か所の差は決まる | 決まるかどうかだけなら [Union-Find](../src/graph/uf.md)、値も要るなら [重み付き Union-Find](../src/graph/wuf.md)。[ABC238 E Range Sums](https://atcoder.jp/contests/abc238/tasks/abc238_e) |
 | 操作で状態が移っていく。最小の回数 | 状態を頂点、1回の操作を辺 | [状態を頂点にする](../pattern/state_graph.md) |
 | 2つのものが同時に動く（2つの駒、回文の左端と右端） | (1つ目の場所, 2つ目の場所) の組を頂点。N が 1000 から 2000 まで | [状態を頂点にする](../pattern/state_graph.md)、[ABC197 F Construct a Palindrome](https://atcoder.jp/contests/abc197/tasks/abc197_f) |
