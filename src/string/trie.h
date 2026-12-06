@@ -2,18 +2,19 @@
 #pragma once
 #include "../base.h"
 
-struct Trie
+template <int K>
+struct TrieK
 {
     char base;
-    vector<array<int, 26>> nx;
+    vector<array<int, K>> nx;
     vll cnt, fin;
-    explicit Trie(char base_ = 'a') : base(base_)
+    explicit TrieK(char base_ = 'a') : base(base_)
     {
         make();
     }
     ll make()
     {
-        array<int, 26> a;
+        array<int, K> a;
         a.fill(-1);
         nx.push_back(a);
         cnt.push_back(0);
@@ -38,6 +39,17 @@ struct Trie
         fin[v]++;
         return v;
     }
+    void erase(const string &s)
+    {
+        ll v = 0;
+        cnt[0]--;
+        for (char ch : s)
+        {
+            v = nx[v][ch - base];
+            cnt[v]--;
+        }
+        fin[v]--;
+    }
     ll find(const string &s) const
     {
         ll v = 0;
@@ -54,3 +66,4 @@ struct Trie
         return nx.size();
     }
 };
+using Trie = TrieK<26>;

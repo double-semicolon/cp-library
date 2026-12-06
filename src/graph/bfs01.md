@@ -36,4 +36,8 @@ vll d = bfs01(g, s);
 - `d[v]`：s から v までの重みの合計の最小。行けない頂点は INF（-1 ではない）。
 - `g[a].pub({b, w});` が、a から b へ重み w（0 か 1）の辺。両方向に通れるなら `g[b].pub({a, w});` も書く。
 
+## 例題
+
+- [ABC277 E Crystal Switches](https://atcoder.jp/contests/abc277/tasks/abc277_e)：頂点 v と v + n の2層にする。a = 1 の辺は層 0 に、a = 0 の辺は層 n に、重み 1 で張る。スイッチのある頂点 s は、s と s + n を重み 0 でつなぐ。答えは `d[n - 1]` と `d[2 * n - 1]` の小さいほう
+
 検証: [test/graph/shortest_test.cpp](../../test/graph/shortest_test.cpp)（愚直と突き合わせ）

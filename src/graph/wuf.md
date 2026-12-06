@@ -85,6 +85,6 @@ rep(r, n)
 ## 例題
 
 - [ABC087 D People on a Line](https://atcoder.jp/contests/abc087/tasks/arc090_b)：`uf.unite(l, r, d)` が1回でも false なら No
-- [ABC328 F Good Set Query](https://atcoder.jp/contests/abc328/tasks/abc328_f)：`unite` が true を返した番号だけを出力する
+- [ABC328 F Good Set Query](https://atcoder.jp/contests/abc328/tasks/abc328_f)：X_a − X_b = d なので `uf.unite(b, a, d)`。true を返した番号だけを出力する
 
 検証: [test/graph/uf_test.cpp](../../test/graph/uf_test.cpp)（愚直と突き合わせ。`XUF` は、値の決め方を全部試す愚直と）

@@ -2,7 +2,7 @@
 title: 軽い辺から順につなぐ（最小全域木）
 level: E
 area: graph
-words: [全部をつなぐ最小コスト, 最小全域木, 連結を保ったまま辺を取り除く, クラスカル法, Kruskal, MST, 連結のまま取り除く, 道の上の最大の辺, 最大全域木]
+words: [全部をつなぐ最小コスト, 最小全域木, 連結を保ったまま辺を取り除く, クラスカル法, Kruskal, MST, 連結のまま取り除く, 道の上の最大の辺, 最大全域木, 完全グラフ]
 ---
 
 # 軽い辺から順につなぐ（最小全域木）
@@ -49,7 +49,7 @@ for (auto [c, a, b] : es)
 
 - 捨てた辺に意味がある。[ABC218 E Destruction](https://atcoder.jp/contests/abc218/tasks/abc218_e) は取り除く辺の合計を最大にする問題で、雛形で `unite` が false だった辺のうち、重みが正のものの合計が答え。
 - 「この辺を足したら、最小全域木に入るか」をたくさん聞かれる。[ABC235 E MST + 1](https://atcoder.jp/contests/abc235/tasks/abc235_e) は、質問の辺も元の辺と一緒に重み順に並べ、質問の辺は `same` を見るだけでつながない。
-- 辺が多すぎる。[ABC065 D Built?](https://atcoder.jp/contests/abc065/tasks/arc076_b) は、x の順で隣り合う2点と、y の順で隣り合う2点の辺だけを候補にすれば足りる。
+- 辺が多すぎる。[ABC065 D Built?](https://atcoder.jp/contests/abc065/tasks/arc076_b) は、x の順で隣り合う2点と、y の順で隣り合う2点の辺だけを候補にすれば足りる。 重みが gcd(A_i, A_j) で合計を最大にするなら、d を大きい順に見て、A が d の倍数である頂点を1本の鎖につなぐ（`unite` が true になった回数 × d を足す。gcd が d より大きい組は、もう先につながっている。[倍数をまとめて回す](harmonic.md)、[ABC469 F GCD Maximum Spanning Tree](https://atcoder.jp/contests/abc469/tasks/abc469_f)）。
 - 木の全部の2頂点について、道の上の辺の重みの最大を合計する。辺を軽い順に Union-Find でつなぐと、重み w の辺をつなぐ瞬間に初めてつながる組は、どれも最大が w。つなぐ直前の `uf.size(u) * uf.size(v) * w` を足していく（[ABC214 D Sum of Maximum Weights](https://atcoder.jp/contests/abc214/tasks/abc214_d)）。
 
 ## 例題

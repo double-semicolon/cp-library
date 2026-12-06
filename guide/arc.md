@@ -104,4 +104,4 @@ while (!que.empty())
 入力で条件が与えられて、それに合うものを1つ作るときは、形が違う。
 
 1. 条件の種類に合う道具があれば、それを使う。順番の条件は [トポロジカルソート](../src/graph/topo.md)、2色の塗り分けは [二部グラフ判定](../src/graph/bipartite.md)、差や xor の条件は [重み付き Union-Find](../src/graph/wuf.md)、2択の条件は [2-SAT](../src/graph/twosat.md)、最大や最小を取る選び方は [DP の答えを1つ復元する](../pattern/dp_restore.md)。
-2. 道具が無ければ、「〜してはいけない」という条件だけを先に全部当てはめ、残りはいちばん欲ばった形（残りを全部選ぶ、全部塗る）にする。それが「〜が1つ以上要る」という残りの条件を満たさなければ、答えは無い（[ABC299 E Nearest Black Vertex](https://atcoder.jp/contests/abc299/tasks/abc299_e)）。
+2. 道具が無ければ、「〜してはいけない」という条件だけを先に全部当てはめ、残りはいちばん欲ばった形（残りを全部選ぶ、全部塗る。数を決めるなら、得になるものは上限、損になるものは下限）にする。それが「〜が1つ以上要る」という残りの条件を満たさなければ、答えは無い（[ABC299 E Nearest Black Vertex](https://atcoder.jp/contests/abc299/tasks/abc299_e)、[ABC474 D Outweigh](https://atcoder.jp/contests/abc474/tasks/abc474_d)）。

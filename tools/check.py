@@ -179,6 +179,24 @@ def main():
             warns.append(c.path + ":1 " + str(len(c.lines)) + " 行ある（" + str(CARD_MAX) + " 行を超えたら、分けることを考える）")
     for name in index.stale():
         warns.append(name + ":1 カードの変更が入っていない（python tools/index.py で作り直す）")
+    fc = os.path.join(lib.HERE, "find_cases.txt")
+    ncase = 0
+    if os.path.exists(fc):
+        every = lib.cards(with_start=True)
+        syn = find.synonyms()
+        for k, line in enumerate(open(fc, encoding="utf-8").read().splitlines()):
+            line = line.split("#")[0].strip()
+            if not line:
+                continue
+            if "=>" not in line:
+                errs.append("tools/find_cases.txt:" + str(k + 1) + " 「言葉 => カード」の形になっていない")
+                continue
+            q, want = [x.strip() for x in line.split("=>", 1)]
+            ncase += 1
+            got = [c.path for s, c, ls in find.search(q, every, syn)]
+            if want not in got[:3]:
+                at = str(got.index(want) + 1) + " 番目" if want in got else "出てこない"
+                errs.append("tools/find_cases.txt:" + str(k + 1) + " 「" + q + "」で探しても " + want + " が上位3件に入らない（今は" + at + "）")
     for x in errs:
         print("NG    " + x)
     for x in warns:
@@ -193,6 +211,7 @@ def main():
             per.append(name + " " + str(k))
     print("分野ごと: " + "、".join(per))
     print("START.md " + str(len(start.lines)) + " 行（目安 " + str(START_MAX) + " 行まで）")
+    print("検索の確認 " + str(ncase) + " 個（tools/find_cases.txt）")
     print("NG " + str(len(errs)) + " 件、注意 " + str(len(warns)) + " 件")
     if errs:
         sys.exit(1)

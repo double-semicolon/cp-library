@@ -102,4 +102,9 @@ struct L_AddSum
 
 - `seg(n)` で作ると全要素が `e()` になる。和を取る種類は長さが 0 になるので、加算しても和が増えない。最小を取る種類は INF になり、加算しても INF のまま。0 から始めたいときも、`{0, 1}` や `0` を並べた vector を渡して作る。
 
+## 例題
+
+- [ACL Practice K Range Affine Range Sum](https://atcoder.jp/contests/practice2/tasks/practice2_k)：`L_AffineSum<998244353>`。`seg.apply(l, r, {b, c})` と `seg.prod(l, r).s`
+- [典型90 029 Long Bricks](https://atcoder.jp/contests/typical90/tasks/typical90_ac)：`L_UpdMax`。`ll h = seg.prod(l, r) + 1;` を出力して `seg.apply(l, r, h);`
+
 検証: [test/ds/lazy_segtree_test.cpp](../../test/ds/lazy_segtree_test.cpp)（一覧の全部を愚直と突き合わせ）

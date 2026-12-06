@@ -45,4 +45,10 @@ Comb cb(mx);
 - 累乗は [mpow](mpow.md) の `mpow(a, e, mod)`。`#include "math/comb.h"` だけで一緒に使える。
 - 式の立て方（配り方、隣り合わない選び方、道の数など）は [数え上げ](../../guide/counting.md) の「よく使う言い換え」。
 
+## 例題
+
+- [ABC145 D Knight](https://atcoder.jp/contests/abc145/tasks/abc145_d)：(+1, +2) を a 回、(+2, +1) を b 回とすると a = (2Y − X) ÷ 3、b = (2X − Y) ÷ 3。X + Y が 3 の倍数で、どちらも 0 以上のとき `cb.C(a + b, a)`
+- [ABC156 D Bouquet](https://atcoder.jp/contests/abc156/tasks/abc156_d)：n が 10^9 なので `cb.Cbig`。`mpow(2, n, mod) - 1 - cb.Cbig(n, a) - cb.Cbig(n, b)`
+- [ABC132 D Blue and Red Balls](https://atcoder.jp/contests/abc132/tasks/abc132_d)：`cb.C(n - k + 1, i) * cb.C(k - 1, i - 1)`
+
 検証: [test/math/comb_test.cpp](../../test/math/comb_test.cpp)（パスカルの三角形と突き合わせ）

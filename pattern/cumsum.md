@@ -52,4 +52,5 @@ rep(r, n + 1)
 - [ABC233 D Count Interval](https://atcoder.jp/contests/abc233/tasks/abc233_d) はこの形そのまま。
 - 「和が M の倍数」の区間の個数は、`cnt` の添字を2か所とも「`s[r]` を M で割った余り」にする（負の値があるなら `((s[r] % M) + M) % M`）。[ABC105 D Candy Distribution](https://atcoder.jp/contests/abc105/tasks/abc105_d)
 - xor も同じ形でできる（引き算の代わりに xor）。最小・最大はできない。
+- 掛ける数が、位置 j と問いの L・R の式になっているとき（Σ (j − L + 1) × (R − j + 1) × A_j など）。j について展開し、A_j、j × A_j、j^2 × A_j の累積和を1本ずつ持つ。L と R だけの部分は和の外に出る。この例は −S2 + (L + R) × S1 − (L − 1) × (R + 1) × S0（S0・S1・S2 は、それぞれの列の L から R までの和。j・L・R は 1 始まり）。[ABC423 E Sum of Subarrays](https://atcoder.jp/contests/abc423/tasks/abc423_e)
 - 区間に足す操作がまとめて来るなら [いもす法](imos.md)。条件を満たす区間の個数や最長なら [しゃくとり法](two_pointers.md)。途中で値が書き換わるなら [BIT](../src/ds/bit.md)。

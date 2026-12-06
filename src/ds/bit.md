@@ -82,4 +82,9 @@ ll v = a[p] + bit.pre(p + 1);
 
 `add` と `prod` も O(log N)。
 
+## 例題
+
+- [ACL Practice B Fenwick Tree](https://atcoder.jp/contests/practice2/tasks/practice2_b)：使い方1 そのまま
+- [ABC340 E Mancala 2](https://atcoder.jp/contests/abc340/tasks/abc340_e)：使い方2。箱 b の今の個数 x を1点の値として読み、箱 b を 0 に戻す。全部の箱に x ÷ N、残り x % N 個は b + 1 から円形に（端をまたぐなら2つの区間に分けて）1 ずつ足す
+
 検証: [test/ds/bit_test.cpp](../../test/ds/bit_test.cpp)（愚直と突き合わせ）

@@ -125,4 +125,10 @@ S に何を入れるかの考え方は [セグ木に載せるものを決める]
 
 - `max_right` と `min_left` の f は、`f(e())` が true でなければならない（false だと assert で止まる）。たとえば `M_Sum` で「l から足していって和が初めて k 以上になる位置」が欲しいとき、f を `s >= k` と書くと f(0) が false になる。`s < k` と書き、返ってきた r がその位置（r == n なら最後まで足しても届かない）。
 
+## 例題
+
+- [ABC185 F Range Xor Query](https://atcoder.jp/contests/abc185/tasks/abc185_f)：`SegTree<M_Xor>`。書き換えは `seg.set(x, seg.get(x) ^ y)`
+- [ABC157 E Simple String Queries](https://atcoder.jp/contests/abc157/tasks/abc157_e)：`SegTree<M_Or>` に `1LL << (c - 'a')` を載せる。種類数は `prod` の立っているビットの数
+- [ACL Practice J Segment Tree](https://atcoder.jp/contests/practice2/tasks/practice2_j)：`SegTree<M_Max>`。x 以降で最初に v 以上になる位置は `seg.max_right(x, [&](ll m) { return m < v; })`
+
 検証: [test/ds/segtree_test.cpp](../../test/ds/segtree_test.cpp)（一覧の全部を愚直と突き合わせ）
