@@ -90,3 +90,5 @@ popcount => pattern/bit_search.md
 テストケース => guide/constraints.md
 二進表記 => pattern/base_conv.md
 壁 破壊 => pattern/grid_bfs.md
+同じ種類 連続 => pattern/bit_dp.md
+順列 K回 操作 => pattern/perm_cycle.md
