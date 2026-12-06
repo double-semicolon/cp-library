@@ -2,7 +2,7 @@
 title: 答えで二分探索
 level: D
 area: idea
-words: [最大値を最小に, 最小値を最大に, 〜できる最小の, 〜できる最大の, K番目に小さい, 決め打ち, めぐる式, にぶたん, 二分法, binary search, 平均を最大, 中央値を最大]
+words: [最大値を最小に, 最小値を最大に, 〜できる最小の, 〜できる最大の, K番目に小さい, 決め打ち, めぐる式, にぶたん, 二分法, binary search, 平均を最大, 中央値を最大, 積の K 番目, 負の数が混ざる積]
 ---
 
 # 答えで二分探索
@@ -73,8 +73,33 @@ while (abs(ok - ng) > 1)
 ```
 
 - 終わったときの `ok` が答え。
-- 負の数が混ざると、「積が x 以下」になる相手の範囲が、符号によって逆向きになる。正・0・負に分けて数える。
+- 負の数が混ざると、「積が x 以下」になる相手の範囲が、符号によって逆向きになる。すぐ下の形を使う。
 - K が 10^5 くらいまでなら、[小さい順に K 個だけ取り出す](kth_enum.md) でもよい。
+
+同じ列 a の中の2つ（i < j）の積で、負の数や 0 が混ざるとき。a は小さい順に並べてある。`f(x)` は「積が x 以下の組が k 個以上あるか」。[割り算の切り捨て・切り上げ](../src/math/divs.md) の `floor_div` と `ceil_div` を使う。
+
+```cpp
+auto f = [&](ll x)
+{
+    ll c = 0;
+    for (ll v : a)
+    {
+        if (v > 0)
+            c += upper_bound(all(a), floor_div(x, v)) - a.begin();
+        else if (v < 0)
+            c += a.end() - lower_bound(all(a), ceil_div(x, v));
+        else if (x >= 0)
+            c += n;
+        if (v * v <= x)
+            c--;
+    }
+    return c / 2 >= k;
+};
+```
+
+- v が正なら相手は「x ÷ v の切り捨て」以下、v が負なら不等号が逆になって「x ÷ v の切り上げ」以上、v が 0 なら積は 0。
+- `v * v <= x` のときは自分自身との組も数えているので引く。(i, j) と (j, i) を両方数えているので、最後に 2 で割る。
+- `ok` と `ng` は、積がありえる範囲のすぐ外側にする（値の絶対値が 10^9 までなら `ok = 1000000000000000000`、`ng = -1000000000000000001`）。
 
 ## 答えが小数のとき
 
@@ -104,4 +129,4 @@ rep(t, 100)
 - [ABC236 E Average and Median](https://atcoder.jp/contests/abc236/tasks/abc236_e)：「平均・中央値を最大にするとき」の2つをそのまま使う。置き換えたあとは「隣り合う2つのどちらかは必ず選ぶ」DP
 - [ABC324 F Beautiful Path](https://atcoder.jp/contests/abc324/tasks/abc324_f)：比の最大。辺を b − x × c に置き換えて、合計が最大の道を DP で求める
 - [ARC037 C 億マス計算](https://atcoder.jp/contests/arc037/tasks/arc037_c)：「K 番目に小さい値を求めるとき」の雛形そのまま
-- [ABC155 D Pairs](https://atcoder.jp/contests/abc155/tasks/abc155_d)：同じ形で、負の数と 0 が混ざる。符号で分けて数える
+- [ABC155 D Pairs](https://atcoder.jp/contests/abc155/tasks/abc155_d)：「負の数や 0 が混ざるとき」の `f` そのまま

@@ -89,3 +89,6 @@ bitset, ビットセット
 最小公倍数, lcm
 小数, 誤差, double, 浮動小数
 オーバーフロー, overflow, あふれる, __int128
+Grundy, グランディ, グランディ数
+Nim, ニム
+幾何, geometry

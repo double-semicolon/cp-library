@@ -100,7 +100,7 @@ int main()
         ld c = rnd(1, 1000000000);
         auto f = [&](ld x)
         { return x * x <= c; };
-#include "pattern/answer_bsearch_2.inc"
+#include "pattern/answer_bsearch_3.inc"
         if (fabsl(ok - sqrtl(c)) > 1e-9)
             fail("real bsearch");
     }

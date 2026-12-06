@@ -2,7 +2,7 @@
 title: 累積和
 level: C
 area: seq
-words: [区間の和, 連続する部分列の和, 和がK, 長方形の和]
+words: [区間の和, 連続する部分列の和, 和がK, 長方形の和, 区間和, 和が M の倍数, 和がちょうど K になる区間の個数]
 ---
 
 # 累積和
@@ -37,5 +37,19 @@ ll x = s[r] - s[l];
 
 ## よくある変形
 
-- 和がちょうど K になる区間の個数：`s[r] - s[l] = K` なので、r を左から動かしながら「今までに出た `s[l]` の値ごとの回数」を map に持ち、`s[r] - K` の回数を足す。[ABC233 D Count Interval](https://atcoder.jp/contests/abc233/tasks/abc233_d)
+和がちょうど k になる区間の個数。`s` は上の累積和。`s[r] - s[l] = k` なので、r を左から動かしながら、今までに出た `s[l]` の値ごとの回数を持つ。
+
+```cpp
+map<ll, ll> cnt;
+ll ans = 0;
+rep(r, n + 1)
+{
+    ans += cnt[s[r] - k];
+    cnt[s[r]]++;
+}
+```
+
+- [ABC233 D Count Interval](https://atcoder.jp/contests/abc233/tasks/abc233_d) はこの形そのまま。
+- 「和が M の倍数」の区間の個数は、`cnt` の添字を2か所とも「`s[r]` を M で割った余り」にする（負の値があるなら `((s[r] % M) + M) % M`）。[ABC105 D Candy Distribution](https://atcoder.jp/contests/abc105/tasks/abc105_d)
 - xor も同じ形でできる（引き算の代わりに xor）。最小・最大はできない。
+- 区間に足す操作がまとめて来るなら [いもす法](imos.md)。条件を満たす区間の個数や最長なら [しゃくとり法](two_pointers.md)。途中で値が書き換わるなら [BIT](../src/ds/bit.md)。
