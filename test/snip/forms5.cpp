@@ -496,6 +496,52 @@ void t_math()
             if (X * B - Y * A != 2)
                 fail("area one");
         }
+    for (ll n = 1; n <= 300; n++)
+    {
+        ll s = 0, ex = 0, md = 0;
+        for (ll l = 1, r; l <= n; l = r + 1)
+        {
+            ll q = n / l;
+            r = n / q;
+            s += q * ((l + r) * (r - l + 1) / 2);
+        }
+        for (ll i = 1; i <= n; i++) ex += i * (n / i), md += n % i;
+        if (s != ex || n * n - s != md)
+            fail("sum of i * (n / i)");
+    }
+    rep(it, 12)
+    {
+        const ll P = 998244353;
+        ll n = it < 6 ? rnd(1, 3000000) : rnd(3000000000000LL, 3000000300000LL), s = 0;
+        for (ll l = 1, r; l <= n; l = r + 1)
+        {
+            ll q = n / l;
+            r = n / q;
+            s = (s + q % P * (ll)((__int128)(l + r) * (r - l + 1) / 2 % P)) % P;
+        }
+        if (it < 6)
+        {
+            ll ex = 0;
+            for (ll i = 1; i <= n; i++) ex = (ex + i % P * ((n / i) % P)) % P;
+            if (s != ex)
+                fail("sum of i * (n / i) mod");
+        }
+        else
+        {
+            ll ex = 0, lim = 2000000;
+            for (ll i = 1; i <= lim; i++) ex = (ex + i % P * ((n / i) % P)) % P;
+            for (ll q = 1; q <= n / (lim + 1); q++)
+            {
+                ll lo = max(lim + 1, n / (q + 1) + 1), hi = n / q;
+                if (lo > hi)
+                    continue;
+                ll cnt = (hi - lo + 1) % P, sm = ((lo + hi) % P) * cnt % P * ((P + 1) / 2) % P;
+                ex = (ex + q % P * sm) % P;
+            }
+            if (s != ex)
+                fail("sum of i * (n / i) mod big");
+        }
+    }
     Comb cb(60);
     for (ll i = 1; i <= 60; i++)
         if (cb.fact[i - 1] * cb.ifact[i] % cb.mod * i % cb.mod != 1)
