@@ -53,4 +53,8 @@ vll d = bfs(g, {s});
 - 経路を出したいとき。無向グラフなら、v の隣のうち `d` が 1 小さい頂点が、最短経路での1つ前の頂点（[ABC168 D .. (Double Dots)](https://atcoder.jp/contests/abc168/tasks/abc168_d)）。有向グラフなら、重みを全部 1 にして [ダイクストラ法](dijkstra.md) の `dijkstra_prev` を使う。
 - 最短経路が何通りあるかは [最短経路を数える](../../pattern/shortest_count.md)。
 
+## 例題
+
+- [ABC204 C Tour](https://atcoder.jp/contests/abc204/tasks/abc204_c)：始点を変えて N 回 `bfs` を呼び、`d[v] != -1` の個数を足す。N も M も 2000 以下なので、N × (N + M) 回で間に合う
+
 検証: [test/graph/shortest_test.cpp](../../test/graph/shortest_test.cpp)（愚直と突き合わせ）

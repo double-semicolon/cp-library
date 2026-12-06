@@ -31,5 +31,6 @@ ll s = geom_sum(a, n, mod);
 ## 例題
 
 - [ABC293 E Geometric Progression](https://atcoder.jp/contests/abc293/tasks/abc293_e)：`geom_sum(a, x, m)`
+- [ABC178 C Ubiquity](https://atcoder.jp/contests/abc178/tasks/abc178_c)：全体から「0 が無い」「9 が無い」を引き、「どちらも無い」を足す。`mpow(10, n, P) - 2 * mpow(9, n, P) + mpow(8, n, P)`。引き算のあとは、P を足してから余りを取る
 
 検証: [test/math/mpow_test.cpp](../../test/math/mpow_test.cpp)（1回ずつ掛けて足す愚直と突き合わせ）

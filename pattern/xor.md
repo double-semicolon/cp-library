@@ -2,7 +2,7 @@
 title: xor の性質を使う
 level: E
 area: math
-words: [xor, 排他的論理和, ⊕, 区間の xor, パス上の xor, 2回やると元に戻る, ビットごとの排他的論理和, XOR, 累積 xor, 0 から N までの xor, AND, OR, ビットごとに独立, ビット演算をまとめてかける, A_x xor A_y = w]
+words: [xor, 排他的論理和, ⊕, 区間の xor, パス上の xor, 2回やると元に戻る, ビットごとの排他的論理和, XOR, 累積 xor, 0 から N までの xor, AND, OR, ビットごとに独立, ビット演算をまとめてかける, A_x xor A_y = w, 論理積, ビット単位]
 ---
 
 # xor の性質を使う

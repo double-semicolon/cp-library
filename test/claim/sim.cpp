@@ -351,6 +351,157 @@ void t_automaton()
         fail("AAB naive automaton should miss AAAB");
 }
 
+void t_perm_rank()
+{
+    rep(n, 1, 8)
+    {
+        set<vll> seen;
+        vll r(n, 0);
+        while (true)
+        {
+            vll p;
+            rep(k, n)
+            {
+                for (ll &x : p)
+                    if (x >= r[k])
+                        x++;
+                p.pub(r[k]);
+            }
+            vll q = p;
+            sort(all(q));
+            rep(i, n) if (q[i] != i) fail("perm rank not permutation");
+            if (!seen.insert(p).second)
+                fail("perm rank duplicate");
+            ll i = n - 1;
+            while (i >= 0 && r[i] == i) r[i--] = 0;
+            if (i < 0)
+                break;
+            r[i]++;
+        }
+        ll fc = 1;
+        rep(i, 1, n + 1) fc *= i;
+        if ((ll)seen.size() != fc)
+            fail("perm rank count");
+    }
+}
+
+void t_adjacent()
+{
+    ll alpha_bad = 0;
+    rep(it, 4000)
+    {
+        ll n = rnd(1, 8);
+        string s(n, 'a');
+        rep(i, n) s[i] = 'a' + rnd(0, 2);
+        sort(all(s));
+        bool ex = false;
+        string t = s;
+        do
+        {
+            bool ok = true;
+            rep(i, n - 1) if (t[i] == t[i + 1]) ok = false;
+            if (ok)
+                ex = true;
+        } while (!ex && next_permutation(all(t)));
+        vll cnt(26);
+        for (char c : s) cnt[c - 'a']++;
+        ll mx = *max_element(all(cnt));
+        if (ex != (mx <= (n + 1) / 2))
+            fail("adjacent distinct condition");
+        rep(ty, 2)
+        {
+            vll ord(26);
+            iota(all(ord), 0);
+            if (ty == 0)
+                stable_sort(all(ord), [&](ll x, ll y) { return cnt[x] > cnt[y]; });
+            string res(n, '?');
+            ll pos = 0;
+            for (ll c : ord) rep(j, cnt[c])
+            {
+                res[pos] = 'a' + c;
+                pos += 2;
+                if (pos >= n)
+                    pos = 1;
+            }
+            bool ok = true;
+            rep(i, n - 1) if (res[i] == res[i + 1]) ok = false;
+            if (ty == 0 && ok != ex)
+                fail("adjacent distinct build");
+            if (ty == 1 && ex && !ok)
+                alpha_bad++;
+        }
+    }
+    if (alpha_bad == 0)
+        fail("alphabet order should break");
+}
+
+void t_rowcol()
+{
+    rep(it, 3000)
+    {
+        ll n = rnd(1, 5), q = rnd(1, 12);
+        vvll g(n, vll(n, 0));
+        vll tr(n, 0), tc(n, 0);
+        ll ans = 0;
+        rep(t, 1, q + 1)
+        {
+            ll x = rnd(0, n - 1);
+            if (rnd(0, 1))
+            {
+                rep(j, n) if (tc[j] >= tr[x]) ans++;
+                tr[x] = t;
+                rep(j, n) g[x][j] = 1;
+            }
+            else
+            {
+                rep(i, n) if (tr[i] > tc[x]) ans--;
+                tc[x] = t;
+                rep(i, n) g[i][x] = 0;
+            }
+            ll ex = 0;
+            rep(i, n) rep(j, n)
+            {
+                ex += g[i][j];
+                if (g[i][j] != (tr[i] > tc[j]))
+                    fail("row col later one wins");
+            }
+            if (ans != ex)
+                fail("row col count by time");
+        }
+    }
+}
+
+void t_adjsum()
+{
+    rep(it, 20000)
+    {
+        ll n = rnd(2, 6), m = rnd(3, 9);
+        vll a(n), b(n - 1);
+        rep(i, n) a[i] = rnd(0, m - 1);
+        rep(i, n - 1) b[i] = rnd(0, m - 1);
+        ll best = 1e18, cand = 1e18;
+        rep(x, m)
+        {
+            ll t = x, cost = 0;
+            bool zero = false;
+            rep(i, n)
+            {
+                ll c = ((t - a[i]) % m + m) % m;
+                cost += c;
+                if (c == 0)
+                    zero = true;
+                if (i + 1 < n)
+                    t = ((b[i] - t) % m + m) % m;
+            }
+            best = min(best, cost);
+            if (zero)
+                cand = min(cand, cost);
+        }
+        if (best != cand)
+            fail("adjacent sums candidates");
+    }
+}
+
 int main()
 {
     t_rect();
@@ -361,6 +512,10 @@ int main()
     t_tree_count();
     t_wheel();
     t_automaton();
+    t_perm_rank();
+    t_adjacent();
+    t_rowcol();
+    t_adjsum();
     cout << "ok sim" << lf;
     return 0;
 }

@@ -2,7 +2,7 @@
 title: Union-Find
 status: 検証済み
 level: C
-words: [連結, つながっている, 同じグループ, 連結成分の個数, 辺を追加, 併合, 素集合, DSU, UnionFind, ユニオンファインド, Union Find, UF, 閉路ができるか]
+words: [連結, つながっている, 同じグループ, 連結成分の個数, 辺を追加, 併合, 素集合, DSU, UnionFind, ユニオンファインド, Union Find, UF, 閉路ができるか, 連結成分, 連結かどうか]
 ---
 
 # Union-Find

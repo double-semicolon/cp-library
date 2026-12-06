@@ -70,3 +70,4 @@ rep(i, 1, n)
 ## 例題
 
 - [ABC352 D Permutation Subsequence](https://atcoder.jp/contests/abc352/tasks/abc352_d)：値 v がある位置を pos[v] とする。pos の連続する K 個について、最大値 − 最小値の最小を求める
+- [典型90 037 Don't Leave the Spice](https://atcoder.jp/contests/typical90/tasks/typical90_ak)：料理ごとに、`dp[w - R]` から `dp[w - L]` までの最大に V を足す。1つ目の雛形を最大にして（`<=`）、窓が k 個に満たない先頭の所でも `a[dq.front()]` を読む

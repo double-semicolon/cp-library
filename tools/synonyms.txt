@@ -28,7 +28,7 @@ DFS, 深さ優先探索
 橋, 関節点, lowlink
 最大流, maxflow, フロー, 最小カット, 二部マッチング
 最小費用流, mincostflow, min cost flow, mcf
-最小全域木, MST, クラスカル, kruskal
+最小全域木, MST, クラスカル, kruskal, プリム
 ダブリング, doubling
 LCA, 最小共通祖先, 最近共通祖先, 共通の祖先
 全方位木DP, 全方位木dp, rerooting, reroot
@@ -92,3 +92,11 @@ bitset, ビットセット
 Grundy, グランディ, グランディ数
 Nim, ニム
 幾何, geometry
+popcount, popcnt, 立っているビット, ビットの個数
+偶奇, パリティ, parity
+ワープ, テレポート, 瞬間移動
+deque, デック, 両端キュー
+塗り分け, 彩色
+差分, 階差
+完全順列, 攪乱順列, モンモール数
+マンハッタン距離, チェビシェフ距離, 45度回転

@@ -18,7 +18,7 @@ words: [区間クエリ, 区間の和, 区間の最小, 更新, セグ木, セ�
 
 | 更新 | 答えるもの | 道具 |
 |---|---|---|
-| なし | 区間の和 | [累積和](../pattern/cumsum.md)。長方形の和は [CumSum2D](../src/ds/cumsum2d.md) |
+| なし | 区間の和 | [累積和](../pattern/cumsum.md)。長方形の和は [CumSum2D](../src/ds/cumsum2d.md)。範囲の条件が3つ以上（3次元、桁ごとに範囲がある）なら 累積和 の「範囲の条件が3つ以上あるとき」 |
 | なし | 区間の最小・最大・GCD | [SegTree](../src/ds/segtree.md) |
 | 区間に加算。全部終わってから値を見る | 各位置の値 | [いもす法](../pattern/imos.md) |
 | 1点 | 区間の和 | [BIT](../src/ds/bit.md) |

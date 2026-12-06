@@ -43,4 +43,8 @@ rep(i, n) a[i] = cp.id(a[i]);
 - 番号の差は元の差ではない。長さや距離が要るときは `cp.val(i + 1) - cp.val(i)` のように元の値に戻して計算する（[ABC188 D](https://atcoder.jp/contests/abc188/tasks/abc188_d) を圧縮で解く場合など）。
 - 値が lo 以上 hi 以下のものの番号の範囲は `[cp.id(lo), cp.id(hi + 1))`。lo や hi そのものが入っていなくてもよい。
 
+## 例題
+
+- [ABC213 C Reorder Cards](https://atcoder.jp/contests/abc213/tasks/abc213_c)：行の番号と列の番号を別々に `Compress` にかけ、`id` に 1 を足して出力する
+
 検証: [test/misc/compress_test.cpp](../../test/misc/compress_test.cpp)（愚直と突き合わせ）
