@@ -62,7 +62,8 @@ for (ll i : od)
 ```
 
 - 書き換えるのは、`add` と `del` の中身と `cur`。同じ値の組の数なら、`add` を `cur += f[a[i]]++;`、`del` を `cur -= --f[a[i]];` にする。
-- 答えが `cur` 1つで済まないとき（質問ごとに X が違う、など）は、`ans[i] = cur;` の所で集計する（考える手順の 4）。
+- 答えが `cur` 1つで済まないとき（質問ごとに X が違う、など）は、`ans[i] = cur;` の所で集計する（考える手順の 4）。かたまりの幅を `const ll W = 512;`（√N くらいの 2 のべき）、値 v のかたまりを `v / W` とすると、`add`・`del` では `f[v]` と一緒にかたまり `v / W` の集計も直し、x 未満の値の集計は `rep(k, x / W)` でかたまり k をまるごと、`rep(v, x / W * W, x)` で値 v を1つずつ足す。
+- 定数倍が重い。`add`・`del` は 10^8 回以上呼ばれるので、中で累乗や逆元の計算をしない（逆元は先に表で作る）。`W` を `sqrt` で求めた変数にすると、`v / W` の割り算が遅くて 2 倍近く時間がかかる。定数で書く。
 - 4 つの `while` の順（広げてから縮める）は変えない。先に縮めると l > r になることがある。
 - 問題文の「l 番目から r 番目」（1 始まり）は `qs[i] = {l - 1, r}`。
 
@@ -70,7 +71,7 @@ for (ll i : od)
 
 - [ABC293 G Triple Index](https://atcoder.jp/contests/abc293/tasks/abc293_g)：区間の中で同じ値の3つ組の数。`add` は `cur += f[a[i]] * (f[a[i]] - 1) / 2; f[a[i]]++;`、`del` はその逆
 - [ABC242 G Range Pairing Query](https://atcoder.jp/contests/abc242/tasks/abc242_g)：同じ値どうしで作れる組の最大数（f[v] ÷ 2 の切り捨ての和）。`add` は、足したあと `f[a[i]]` が偶数なら `cur++`
-- [ABC405 G Range Shuffle Query](https://atcoder.jp/contests/abc405/tasks/abc405_g)：答えは (X 未満の f[v] の合計)! ÷ (X 未満の f[v]! の積)。X が質問ごとに違うので、値を √N 個ずつに分け、かたまりごとに「個数の合計」と「1 ÷ f[v]! の積」を持つ（考える手順の 4）
+- [ABC405 G Range Shuffle Query](https://atcoder.jp/contests/abc405/tasks/abc405_g)：答えは (X 未満の f[v] の合計)! ÷ (X 未満の f[v]! の積)。X が質問ごとに違うので、値を √N 個ずつに分け、かたまりごとに「個数の合計」と「1 ÷ f[v]! の積」を持つ（考える手順の 4）。`add` は `f[v]` を増やしてから積に `f[v]` の逆元を掛け、`del` は積に `f[v]` を掛けてから減らす。時間制限が厳しい（2 秒）
 
 ## 関連
 

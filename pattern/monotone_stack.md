@@ -154,5 +154,5 @@ for (ll t = n - 1; t >= 0; t--)
 - [ABC189 C Mandarin Orange](https://atcoder.jp/contests/abc189/tasks/abc189_c)：`a[i] * (R[i] - L[i] - 1)` の最大
 - [ABC372 D Buildings](https://atcoder.jp/contests/abc372/tasks/abc372_d)：「大きい要素」のほうで左を求める。j が数えられるのは、i が `L[j]` 以上 j 未満のとき（`L[j]` が -1 なら 0 から）。その範囲に [いもす法](imos.md) で 1 を足す
 - [ABC407 F Sums of Sliding Window Maximum](https://atcoder.jp/contests/abc407/tasks/abc407_f)：k = 1, …, N のそれぞれで、長さ k の連続部分列の最大値の合計。1つ目の雛形を `<=` にして、2つ目の雛形の `d[1]` 〜 `d[n]` を出力
-- [ABC420 F kirinuki](https://atcoder.jp/contests/abc420/tasks/abc420_f)：全部 `.` で面積 K 以下の長方形の個数。3つ目の雛形の `cnt` の行を、幅 d ごとの「台形の個数 × min(a[j], K ÷ d)」の合計に変える。幅ごとに回すと遅いので、K ÷ d の累積和を前もって作る
+- [ABC420 F kirinuki](https://atcoder.jp/contests/abc420/tasks/abc420_f)：全部 `.` で面積 K 以下の長方形の個数。3つ目の雛形の `cnt` の行を、幅 d ごとの「台形の個数 × min(a[j], K ÷ d)」の合計に変える。幅ごとに回すと遅いので、d が K ÷ a[j] 以下の所（min が a[j]）と、その先（min が K ÷ d）に分けて、台形の3つの部分をそれぞれ O(1) で足す。先のほうのために、K ÷ d の累積和と d × (K ÷ d) の累積和を前もって作る（台形の斜めの部分は、個数に d が入るので2本要る）。a[j] が 0 の列は飛ばす（0 で割ってしまう）
 - [ABC435 F Cat exercise](https://atcoder.jp/contests/abc435/tasks/abc435_f)：猫は、今いるタワーが最大になる範囲の中で、左側の最大か右側の最大へ移る。4つ目の雛形そのままで、答えは `dp[rt]`（猫は最初、一番高いタワーにいる）

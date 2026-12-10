@@ -57,12 +57,13 @@ rep(i, m) ans = (ans + x[i] % P * cb.fact[i] % P * h[i]) % P;
 
 - `f` が「j だけの項」、`g` が「i − j だけの項」、最後に掛ける `x[i] * fact[i]` が「i だけの項」。
 - 式が Σ_i C(i + k, i) × a_i × b_k を全部の和 s = i + k について求める形なら、`f[i] = a[i] * ifact[i]`、`g[k] = b[k] * ifact[k]` にして、`h[s] * fact[s]` が答え。
+- 答えを j ごとに出す形（全部の j についての Σ_i C(i, j) × x_i）は、差で足す形になる。`u[m - 1 - i] = x[i] * fact[i]`（逆順に入れる）と `g[d] = ifact[d]` を畳み込むと、`h[m - 1 - j] * ifact[j]` が j の答え。Σ_i C(i + k, i) × a_i × c_(i+k) を k ごとに出す形も同じで、`u[m - 1 - s] = c[s] * fact[s]`（m は c の長さ）、`g[i] = a[i] * ifact[i]`、答えは `h[m - 1 - k] * ifact[k]`。
 
 ### 箱ごとに個数の条件がある配り方
 
 - 区別しないボール N 個を箱に分ける: 箱ごとに「入れてよい個数 k なら 1、だめなら 0」の列を作り、箱の数だけ畳み込んだ N 番目。
 - 区別するボール N 個を箱に分ける: 個数が (a, b, c) の分け方は N! ÷ (a! × b! × c!) 通りなので、上の列の k 番目に `cb.ifact[k]` を掛けてから畳み込み、N 番目に `cb.fact[N]` を掛ける。
-- 畳み込むたびに、長さを N + 1 に切り詰める（`h.resize(N + 1)`）。
+- 書き方: `vll h = {1};` から始め、箱ごとに長さ N + 1 の列 `u` を作って `h = atcoder::convolution<998244353>(h, u); h.resize(N + 1);`。答えは `h[N]`。切り詰めないと、長さが箱の数だけ伸びていく。
 
 ### 選んだ個数を次数にした多項式
 
@@ -77,6 +78,6 @@ rep(i, m) ans = (ans + x[i] % P * cb.fact[i] % P * h[i]) % P;
 - [ACL Practice F Convolution](https://atcoder.jp/contests/practice2/tasks/practice2_f)：雛形そのまま
 - [ABC196 F Substring 2](https://atcoder.jp/contests/abc196/tasks/abc196_f)：差で足す形。「S が 1 で T が 0 の位置の数」と「S が 0 で T が 1 の位置の数」を、ずらし方ごとにまとめて求める
 - [ABC432 G Sum of Binom(A, B)](https://atcoder.jp/contests/abc432/tasks/abc432_g)：「二項係数が入った合計」の雛形そのまま
-- [ABC409 G Accumulation of Wealth](https://atcoder.jp/contests/abc409/tasks/abc409_g)：全部の k についての Σ_i C(i + k − 2, k − 2) × (i だけの項) × (N − k − i だけの項)。階乗にばらすと、添字の和が N − k の畳み込み
+- [ABC409 G Accumulation of Wealth](https://atcoder.jp/contests/abc409/tasks/abc409_g)：全部の k についての Σ_i C(i + k − 2, k − 2) × (i だけの項) × (N − k − i だけの項)。階乗にばらすと、添字の和が N − k の畳み込み（「二項係数が入った合計」の、答えを k ごとに出す形）
 - [ABC422 G Balls and Boxes](https://atcoder.jp/contests/abc422/tasks/abc422_g)：「箱ごとに個数の条件がある配り方」の2つ。個数が A・B・C の倍数の所だけ 1 にした列を3本畳み込む
 - [ABC390 G Permutation Concatenation](https://atcoder.jp/contests/abc390/tasks/abc390_g)：「選んだ個数を次数にした多項式」。桁数 k のグループが (1 + 10^k x)^(個数)。自分のぶんを1次式で割って除く

@@ -158,7 +158,9 @@ bool can = p <= q;
 ```
 
 - i 番目に置ける値の範囲を `[p, q]`（両端を含む）で持つ。次の位置に置けるのは、`[p - x, q + x]` と `[lo[i], hi[i]]` の重なり。空になったら列は無い。
-- これを `f` の中に書く。決め打つ数によって `lo` と `hi` が変わる形（下の ABC395 F）と、差の上限 x を決め打つ形がある。
+- これを `f` の中に書く。形は2つある。
+  - 差の上限 x を決め打つ形：`f` の引数が、そのまま雛形の `x`。`lo` と `hi` は `f` の外で1回作る。
+  - 決め打つ数によって `lo` と `hi` が変わる形（下の ABC395 F）：`f` の引数は `h` など別の名前にして、`lo` と `hi` を `f` の中で作る。雛形の `x` は問題文で決まっている数（引数と取り違えない）。
 
 全員を 1 対 1 に割り当てて、かかる時間の最大を最小にする形。x を決めて、時間が x 以下の組だけを辺にした二部グラフを作り、全員ぶんの組ができるかを判定にする（[最大流](../src/graph/maxflow.md)の二部マッチングの雛形で、`ok[i][j]` を「i と j の組の時間が x 以下か」にして、`cnt` が人数と同じか）。計算量は、マッチング1回 × log。
 
@@ -176,4 +178,4 @@ bool can = p <= q;
 - [ARC037 C 億マス計算](https://atcoder.jp/contests/arc037/tasks/arc037_c)：「K 番目に小さい値を求めるとき」の雛形そのまま
 - [ABC155 D Pairs](https://atcoder.jp/contests/abc155/tasks/abc155_d)：「負の数や 0 が混ざるとき」の `f` そのまま
 - [ABC395 F Smooth Occlusion](https://atcoder.jp/contests/abc395/tasks/abc395_f)：払う額は Σ(U + D) − N × H で、そろえる H だけで決まる。できる最大の H を二分探索（`ok = 0`、`ng` は U_i + D_i の最小 + 1）。判定は「判定でよく出る形」の1つ目で、`lo[i] = max(0, H - D[i])`、`hi[i] = min(U[i], H)`（上の歯の長さの範囲）、x は X
-- [ABC401 G Push Simultaneously](https://atcoder.jp/contests/abc401/tasks/abc401_g)：人とボタンを 1 対 1 に割り当て、着く時間の最大を最小に。時間 t 以下で着ける組だけを辺にして、N 組できるかを二部マッチングで判定。座標が 10^18 まであるので、距離は `hypotl` で `long double`（「答えが小数のとき」の回し方）
+- [ABC401 G Push Simultaneously](https://atcoder.jp/contests/abc401/tasks/abc401_g)：人とボタンを 1 対 1 に割り当て、着く時間の最大を最小に。時間 t 以下で着ける組だけを辺にして、N 組できるかを二部マッチングで判定。座標が 10^18 まであるので、距離は `hypotl` で `long double`（「答えが小数のとき」の回し方。最小を探すので `ok = 3e18`、`ng = 0`）

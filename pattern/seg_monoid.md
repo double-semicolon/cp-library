@@ -70,6 +70,7 @@ SegTree<M_Mat> seg(v);
 - 書き換えは、位置 p の表 m を作り直して `seg.set(p, m)`。
 - 答えは `seg.all_prod()[a][b]`（a は初めの状態、b は終わりの状態）。終わりがどれでもよいなら b について足す。
 - 1回の `op` が K^3 なので、全体で O(K^3 (N + Q log N))。
+- 1歩ぶんではなく「区切りから次の区切りまで」を1つの表にするとき（値が決まっている位置で区切る、など）は、表を区切りの右端の位置に置き、ほかの位置は `M_Mat::e()` にする。区切りが増えたり減ったりしたら、その位置と、すぐ右の区切りの2か所を `seg.set` し直す。前後の区切りは `set<ll>` で探す。
 
 最短（最小の費用）を聞かれるなら、足し算を min に、掛け算を + に変える。`v[i][a][b]` は「a から入って b に着く最小の費用」（行けないなら `INF`）。`K` は上と同じく自分で決める。使い方は同じで、終わりがどれでもよいなら b について最小を取る。
 
@@ -96,6 +97,8 @@ struct M_MinPlus
 };
 SegTree<M_MinPlus> seg(v);
 ```
+
+- 費用が 0 以上なら、行けないときの答えはちょうど `INF` になる（`op` の中で `INF` を上限にしているので、あふれない）。`seg.all_prod()[a][b] >= INF` なら行けない。
 
 小さい順に並べたときの「奇数番目の和」。値を添字にしたセグ木（長さ `m` は値の種類の数。値が大きいなら先に [座標圧縮](../src/misc/compress.md)）に、{個数, 奇数番目の和, 偶数番目の和} を載せる。左の個数が奇数なら、右の奇数番目と偶数番目が入れ替わる。
 
@@ -126,7 +129,7 @@ SegTree<M_Alt> seg(m);
 - [ABC322 F Vacation Query](https://atcoder.jp/contests/abc322/tasks/abc322_f)：区間反転つき。0 と 1 の両方について、左端から・右端から・全体の連続長を持つ
 - [ABC357 F Two Sequence Queries](https://atcoder.jp/contests/abc357/tasks/abc357_f)：区間加算つき。{A の和, B の和, A×B の和, 長さ}
 - [ABC403 G Odd Position Sum Query](https://atcoder.jp/contests/abc403/tasks/abc403_g)：`M_Alt` の形。ただし、次の入力が前の答えで決まるので先に全部読んで座標圧縮することができず、値は 10^9 まである。触った所だけ節を作るセグ木（動的セグメント木。このライブラリには無い）が要る
-- [ABC418 F We're teapots](https://atcoder.jp/contests/abc418/tasks/abc418_f)：値を決める・外すたびに何通りかを答える。`M_Mat` で K = 2。決まっている位置で列を区切り、区切り1つを「左端の直前に入れたか → 右端に入れたか」の 2×2 の表にして載せる
+- [ABC418 F We're teapots](https://atcoder.jp/contests/abc418/tasks/abc418_f)：値を決める・外すたびに何通りかを答える。`M_Mat` で K = 2。決まっている位置で列を区切り、区切り1つを「左端の直前に入れたか → 右端に入れたか」の 2×2 の表にして載せる（中身は、隣り合わないように n 個から r 個選ぶ C(n − r + 1, r)）。最後の区切りより右は個数が自由なので、表にせず別に掛ける
 - [ABC429 F Shortest Path Query](https://atcoder.jp/contests/abc429/tasks/abc429_f)：3 行 N 列で、壁が変わるたびに左上から右下への最短。`M_MinPlus` で K = 3。列 j の表は「左の列から a 行目に入り（1 歩）、縦に b 行目まで動く歩数」（途中に壁があれば `INF`）。答えは `seg.all_prod()[0][2] - 1`
 
 ## 落とし穴

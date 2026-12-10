@@ -86,6 +86,6 @@ ll f = mf.flow(s, t + n);
 - [ABC091 C 2D Plane 2N Points](https://atcoder.jp/contests/abc091/tasks/arc092_a)：赤い点を左、青い点を右にして、二部マッチングの雛形そのまま
 - [ACL Practice D Maxflow](https://atcoder.jp/contests/practice2/tasks/practice2_d)：マス目を市松模様に塗り分けて左右にし、隣り合う空きマスを組める相手にする
 - [ABC239 G Builder Takahashi](https://atcoder.jp/contests/abc239/tasks/abc239_g)：「頂点に上限があるとき」の形。`cap[v]` を c_v（頂点 1 と N は `INF`）、辺の容量を `INF` にする
-- [ABC401 G Push Simultaneously](https://atcoder.jp/contests/abc401/tasks/abc401_g)：人とボタンを 1 対 1 に割り当て、着く時間の最大を最小に。答えで二分探索し、判定に二部マッチングの雛形を使う（[答えで二分探索](../../pattern/answer_bsearch.md) の「判定でよく出る形」）
+- [ABC401 G Push Simultaneously](https://atcoder.jp/contests/abc401/tasks/abc401_g)：人とボタンを 1 対 1 に割り当て、着く時間の最大を最小に。答えで二分探索し、判定に二部マッチングの雛形を使う（[答えで二分探索](../../pattern/answer_bsearch.md) の「判定でよく出る形」）。雛形の `ok[i][j]` の所を「距離が t 以下か」に変え、判定は `cnt == N`。最小を探すので、二分探索は `ok = 3e18`、`ng = 0` から始める
 
 検証: [test/graph/maxflow_test.cpp](../../test/graph/maxflow_test.cpp)（全部の切り分け方を試す愚直、マッチングは bit DP の愚直と突き合わせ）

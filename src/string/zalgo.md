@@ -64,7 +64,6 @@ string t = s + r.substr(n - k);
 
 - [ABC141 E Who Says a Pun?](https://atcoder.jp/contests/abc141/tasks/abc141_e)：s の i 文字目以降を取り出して `z_algo` に渡すのを、全部の i でやる（N が 5000 なので N 回呼べる）。`min(z[j], j)` の最大が答え
 - [ABC257 G Prefix Concatenation](https://atcoder.jp/contests/abc257/tasks/abc257_g)：雛形と同じく `S + "$" + T` を渡して、T の各位置から S の先頭と何文字一致するかを出す（区切りを入れないと、S の長さを超えた値が出る）
-
 - [ABC398 F ABCBA](https://atcoder.jp/contests/abc398/tasks/abc398_f)：S で始まる最短の回文。最短の回文の雛形そのまま（`t` が答え）
 
 検証: [test/math/matrix_test.cpp](../../test/math/matrix_test.cpp)（1文字ずつ比べる愚直と突き合わせ）
