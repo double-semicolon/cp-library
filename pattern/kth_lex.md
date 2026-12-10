@@ -57,6 +57,34 @@ while (a + b > 0)
 - 個数を掛け算で求めるときも上限で切る。掛ける前に `x > LIM / y` なら LIM にする。
 - K 番目の「数」を求める問題で、x 以下の個数を数えられるなら [答えで二分探索](answer_bsearch.md)。使える数字が決まっているだけなら [b 進法に直す](base_conv.md)。
 
+クエリがたくさんある形（手順 5 と 6）。l < r で `a[l] > a[r]` となる組 (l, r) を、(l, a[r]) の小さい順に並べたときの `k[q]` 番目（1 番目から数える）を、Q 個のクエリ全部について。`a` の値は 0 以上 n 未満（大きければ先に [座標圧縮](../src/misc/compress.md)）。`bit` は [BIT](../src/ds/bit.md)。O((N + Q) log N)。
+
+```cpp
+vll s(n + 1);
+{
+    BIT bit(n);
+    for (ll l = n - 1; l >= 0; l--) s[l + 1] = bit.pre(a[l]), bit.add(a[l], 1);
+}
+rep(l, n) s[l + 1] += s[l];
+vvll qs(n);
+rep(q, Q) if (k[q] <= s[n]) qs[lower_bound(all(s), k[q]) - s.begin() - 1].pub(q);
+vll al(Q, -1), av(Q, -1);
+BIT bit(n);
+for (ll l = n - 1; l >= 0; l--)
+{
+    for (ll q : qs[l]) al[q] = l, av[q] = bit.lower_bound(k[q] - s[l]);
+    bit.add(a[l], 1);
+}
+```
+
+- 1つ目のループ：先頭が l のものの個数（l より右にある、`a[l]` より小さい値の個数）を `s[l + 1]` に入れる。次の行で累積和にする。個数の式が違う問題は、`bit.pre(a[l])` を変える。
+- `lower_bound(all(s), k[q]) - s.begin() - 1`：k[q] 番目のものの先頭 l。`k[q] - s[l]` が、先頭が l のものの中で何番目か。クエリを先頭ごとに `qs[l]` へ振り分けている。
+- 2つ目のループ：l を右から左へ進める。クエリに答える時点で、BIT には l より右の値だけが入っている。`bit.lower_bound(j)` はその中で小さいほうから j 番目の値。
+- `al[q]`、`av[q]`：答えの l と `a[r]`。k[q] が全体の個数 `s[n]` より大きいクエリは −1 のまま。
+- 先頭が同じものを `a[r]` の大きい順に並べるなら、`bit.lower_bound(s[l + 1] - k[q] + 1)`。
+- r が要るときは、値ごとの位置の列 `pos[v]`（小さい順）を作っておく。同じ値が無ければ `pos[av[q]][0]`。同じ値があるなら、(l, a[r]) が同じものの中で何番目か `t = k[q] - s[l] - bit.pre(av[q])` をその場で出す。l より右にあるのは `pos[v]` の後ろ側なので、r の大きい順の t 番目は `pos[v][pos[v].size() - t]`。
+- `a[l] < a[r]` の組を数える側なら、個数は `bit.prod(a[l] + 1, n)`、中の j 番目の値は `bit.lower_bound(j + bit.pre(a[l] + 1))`。
+
 ## 例題
 
 - [ABC202 D aab aba baa](https://atcoder.jp/contests/abc202/tasks/abc202_d)：雛形そのまま

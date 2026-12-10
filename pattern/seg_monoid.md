@@ -70,7 +70,7 @@ SegTree<M_Mat> seg(v);
 - 書き換えは、位置 p の表 m を作り直して `seg.set(p, m)`。
 - 答えは `seg.all_prod()[a][b]`（a は初めの状態、b は終わりの状態）。終わりがどれでもよいなら b について足す。
 - 1回の `op` が K^3 なので、全体で O(K^3 (N + Q log N))。
-- 1歩ぶんではなく「区切りから次の区切りまで」を1つの表にするとき（値が決まっている位置で区切る、など）は、表を区切りの右端の位置に置き、ほかの位置は `M_Mat::e()` にする。区切りが増えたり減ったりしたら、その位置と、すぐ右の区切りの2か所を `seg.set` し直す。前後の区切りは `set<ll>` で探す。
+- 1歩ぶんではなく「区切りから次の区切りまで」を1つの表にするとき（値が決まっている位置で区切る、など）は、表を区切りの右端の位置に置き、ほかの位置は `M_Mat::e()` にする。区切りが増えたり減ったりしたら、その位置と、すぐ右の区切りの2か所を `seg.set` し直す。前後の区切りは `set<ll>` で探す。雛形は下の「区切りごとに表を載せる」。
 
 最短（最小の費用）を聞かれるなら、足し算を min に、掛け算を + に変える。`v[i][a][b]` は「a から入って b に着く最小の費用」（行けないなら `INF`）。`K` は上と同じく自分で決める。使い方は同じで、終わりがどれでもよいなら b について最小を取る。
 
@@ -100,7 +100,7 @@ SegTree<M_MinPlus> seg(v);
 
 - 費用が 0 以上なら、行けないときの答えはちょうど `INF` になる（`op` の中で `INF` を上限にしているので、あふれない）。`seg.all_prod()[a][b] >= INF` なら行けない。
 
-小さい順に並べたときの「奇数番目の和」。値を添字にしたセグ木（長さ `m` は値の種類の数。値が大きいなら先に [座標圧縮](../src/misc/compress.md)）に、{個数, 奇数番目の和, 偶数番目の和} を載せる。左の個数が奇数なら、右の奇数番目と偶数番目が入れ替わる。
+小さい順に並べたときの「奇数番目の和」。値を添字にしたセグ木（長さ `m` は値の種類の数。値が大きいなら先に [座標圧縮](../src/misc/compress.md)。先に全部読めないなら [動的セグメント木](dyn_segtree.md)）に、{個数, 奇数番目の和, 偶数番目の和} を載せる。左の個数が奇数なら、右の奇数番目と偶数番目が入れ替わる。
 
 ```cpp
 struct M_Alt
@@ -120,6 +120,35 @@ SegTree<M_Alt> seg(m);
 - 値 x が c 個あるとき、`seg.set(x, {c, x * ((c + 1) / 2), x * (c / 2)})`（圧縮したなら、掛ける x は元の値）。
 - `seg.all_prod()[1]` が奇数番目（1 番目、3 番目、…）の和、`[2]` が偶数番目の和。
 
+区切りごとに表を載せる（「DP を載せる」で、1歩ぶんではなく区切りから次の区切りまでを1つの表にするとき）。`ks` は区切りの位置の集まりで、左端の番兵として位置 0 を入れておく。`mk(l, r)` は「区切り l の直後から、次の区切り r まで」の表を返す関数で、自分で書く。`seg` は全部の位置を `M_Mat::e()` にして作っておく。
+
+```cpp
+set<ll> ks = {0};
+auto fix = [&](ll p)
+{
+    auto it = ks.find(p);
+    if (it == ks.end() || it == ks.begin())
+        seg.set(p, M_Mat::e());
+    else
+        seg.set(p, mk(*prev(it), p));
+};
+auto chg = [&](ll p, bool on)
+{
+    if (on)
+        ks.insert(p);
+    else
+        ks.erase(p);
+    fix(p);
+    auto it = ks.upper_bound(p);
+    if (it != ks.end())
+        fix(*it);
+};
+```
+
+- 位置 p を区切りにするなら `chg(p, true)`、区切りでなくするなら `chg(p, false)`。区切りのまま、そこの値だけ変わったときも `chg(p, true)`。
+- `fix(p)` は位置 p の表を作り直す（区切りでない位置と番兵は `e()`）。`chg` は p と、p のすぐ右の区切りの 2 か所を作り直す。
+- 答えは `seg.all_prod()[a][b]`。最後の区切り `*ks.rbegin()` より右は表に入っていないので、別に数えて掛ける。
+
 ## 例題
 
 - [ABC223 F Parenthesis Checking](https://atcoder.jp/contests/abc223/tasks/abc223_f)：雛形の形
@@ -128,8 +157,8 @@ SegTree<M_Alt> seg(m);
 - [ABC331 F Palindrome Query](https://atcoder.jp/contests/abc331/tasks/abc331_f)：前から読んだハッシュと、後ろから読んだハッシュ。つなげるときに「基数の（長さ）乗」を掛けるので、それも S に持つ
 - [ABC322 F Vacation Query](https://atcoder.jp/contests/abc322/tasks/abc322_f)：区間反転つき。0 と 1 の両方について、左端から・右端から・全体の連続長を持つ
 - [ABC357 F Two Sequence Queries](https://atcoder.jp/contests/abc357/tasks/abc357_f)：区間加算つき。{A の和, B の和, A×B の和, 長さ}
-- [ABC403 G Odd Position Sum Query](https://atcoder.jp/contests/abc403/tasks/abc403_g)：`M_Alt` の形。ただし、次の入力が前の答えで決まるので先に全部読んで座標圧縮することができず、値は 10^9 まである。触った所だけ節を作るセグ木（動的セグメント木。このライブラリには無い）が要る
-- [ABC418 F We're teapots](https://atcoder.jp/contests/abc418/tasks/abc418_f)：値を決める・外すたびに何通りかを答える。`M_Mat` で K = 2。決まっている位置で列を区切り、区切り1つを「左端の直前に入れたか → 右端に入れたか」の 2×2 の表にして載せる（中身は、隣り合わないように n 個から r 個選ぶ C(n − r + 1, r)）。最後の区切りより右は個数が自由なので、表にせず別に掛ける
+- [ABC403 G Odd Position Sum Query](https://atcoder.jp/contests/abc403/tasks/abc403_g)：`M_Alt` の形。ただし、次の入力が前の答えで決まるので先に全部読んで座標圧縮することができず、値は 10^9 まである。触った所だけ節を作るセグ木が要る → [動的セグメント木](dyn_segtree.md) の雛形の 1 行目を `M_Alt` にする
+- [ABC418 F We're teapots](https://atcoder.jp/contests/abc418/tasks/abc418_f)：値を決める・外すたびに何通りかを答える。`M_Mat` で K = 2。決まっている位置で列を区切り、区切り1つを「左端の直前に入れたか → 右端に入れたか」の 2×2 の表にして載せる（中身は、隣り合わないように n 個から r 個選ぶ C(n − r + 1, r)）。最後の区切りより右は個数が自由なので、表にせず別に掛ける。「区切りごとに表を載せる」の雛形で、`mk(l, r)` にこの表を書き（番兵の位置 0 は a = 0 として扱う）、クエリごとに `a[x] = y; chg(x, y != -1);`
 - [ABC429 F Shortest Path Query](https://atcoder.jp/contests/abc429/tasks/abc429_f)：3 行 N 列で、壁が変わるたびに左上から右下への最短。`M_MinPlus` で K = 3。列 j の表は「左の列から a 行目に入り（1 歩）、縦に b 行目まで動く歩数」（途中に壁があれば `INF`）。答えは `seg.all_prod()[0][2] - 1`
 
 ## 落とし穴
