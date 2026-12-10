@@ -2,7 +2,7 @@
 title: 遅延セグメント木
 status: 検証済み
 level: F
-words: [区間更新, 区間加算, 区間代入, 区間反転, 区間取得, 遅延評価, 遅延セグ木, 遅延セグメントツリー, 区間 chmin, 区間 chmax, 区間アフィン]
+words: [区間更新, 区間加算, 区間代入, 区間反転, 区間取得, 遅延評価, 遅延セグ木, 遅延セグメントツリー, 区間 chmin, 区間 chmax, 区間アフィン, 0 未満にならない, あるだけ全部, k 個未満ならあるだけ, 在庫, 区間から k ずつ引く, 最大値とその個数]
 ---
 
 # 遅延セグメント木
@@ -69,6 +69,8 @@ ll s = seg.prod(l, r).s;
 | `L_FlipSum` | `true` | 0 と 1 を入れ替える | 1 の個数（`.s`） | {a[i], 1}。a[i] は 0 か 1 |
 | `L_AddMinCnt` | 足す数 | 全部に足す | `pll` の {最小, 最小の個数} | `vpll` で {a[i], 1} |
 
+- {最大, 最大の個数} が要るときは、符号を反転して `L_AddMinCnt` を使う（入れる値と足す数に −1 を掛け、取れた最小にも −1 を掛ける）。
+
 ## 自分で作るとき
 
 一覧に無い種類は、いちばん近いものを lazy_segtree.h から解答に写して書き換える。本体は触らない。`L_AddSum` の中身は次のとおり。写すときは名前を変える（同じ名前のままだとコンパイルエラーになる）。
@@ -98,6 +100,37 @@ struct L_AddSum
 
 何を S と F にするかの考え方は [セグ木に載せるものを決める](../../pattern/seg_monoid.md)。
 
+## 越えた要素だけ1つずつ処理する
+
+区間にまとめて足し引きするが、しきい値を越えた要素だけ別の扱いになるとき（「k 個ずつ取る。k 個未満ならあるだけ全部」「0 未満にはならない」）。ふつうに区間へ足し、越えた要素を `max_right` で1つずつ探して直す。直した要素は、二度と引っかからない値（`INF`）にする。1つの要素が引っかかるのは1回だけなので、探す回数は全部で N + Q 回、O((N + Q) log N)。
+
+例は「[l, r) の各商品から k 個ずつ取る。在庫が k 個未満の商品からは、あるだけ全部取る。取った個数の合計を答える」。`a` は在庫の `vll`。[BIT](bit.md) には、在庫が残っている商品に 1 を入れる。
+
+```cpp
+LazySegTree<L_AddMin> seg(a);
+BIT bit(n);
+rep(i, n) bit.add(i, 1);
+auto take = [&](ll l, ll r, ll k)
+{
+    ll res = bit.prod(l, r) * k;
+    seg.apply(l, r, -k);
+    while (true)
+    {
+        ll j = seg.max_right(l, [&](ll x) { return x > 0; });
+        if (j >= r)
+            break;
+        res += seg.get(j);
+        seg.set(j, INF);
+        bit.add(j, -1);
+    }
+    return res;
+};
+```
+
+- `res` は、まず「在庫が残っている商品の数 × k」。在庫が 0 以下になった商品 j を見つけるたびに、取りすぎた分（`seg.get(j)` は 0 以下）を戻す。
+- 上限を越えたものを探すなら `L_AddMax` にして、`x > 0` を `x <= 上限`、`INF` を `-INF` に変える。
+- 越えた要素が消えずに何度も引っかかる形では、回数を抑えられないので使えない。
+
 ## 落とし穴
 
 - `seg(n)` で作ると全要素が `e()` になる。和を取る種類は長さが 0 になるので、加算しても和が増えない。最小を取る種類は INF になり、加算しても INF のまま。0 から始めたいときも、`{0, 1}` や `0` を並べた vector を渡して作る。
@@ -106,5 +139,6 @@ struct L_AddSum
 
 - [ACL Practice K Range Affine Range Sum](https://atcoder.jp/contests/practice2/tasks/practice2_k)：`L_AffineSum<998244353>`。`seg.apply(l, r, {b, c})` と `seg.prod(l, r).s`
 - [典型90 029 Long Bricks](https://atcoder.jp/contests/typical90/tasks/typical90_ac)：`L_UpdMax`。`ll h = seg.prod(l, r) + 1;` を出力して `seg.apply(l, r, h);`
+- [ABC426 F Clearance](https://atcoder.jp/contests/abc426/tasks/abc426_f)：「越えた要素だけ1つずつ処理する」の雛形そのまま。クエリごとに `take(l - 1, r, k)` を出力
 
 検証: [test/ds/lazy_segtree_test.cpp](../../test/ds/lazy_segtree_test.cpp)（一覧の全部を愚直と突き合わせ）

@@ -26,6 +26,8 @@ words: [グラフ, 頂点と辺, 最短経路, 連結, 閉路, 二部グラフ, 
 | 「隣どうしは違う」「2組に分ける」 | 違う組にする2つを辺で結び、2色で塗る | [二部グラフ判定](../src/graph/bipartite.md) |
 | 「A_y − A_x = d」「A_x xor A_y = w」「x と y は同じ／違う」のような、2つの間の情報がたくさん | 差つきの辺で結ぶ | [重み付き Union-Find](../src/graph/wuf.md) |
 | 「区間 [l, r] の和が分かっている」という情報がたくさん | 累積和の添字 0 から N を頂点にして、l − 1 と r を結ぶ（累積和の2か所の差が分かる、という情報）。つながっている2か所の差は決まる | 決まるかどうかだけなら [Union-Find](../src/graph/uf.md)、値も要るなら [重み付き Union-Find](../src/graph/wuf.md)。[ABC238 E Range Sums](https://atcoder.jp/contests/abc238/tasks/abc238_e) |
+| 「x_v − x_u は c 以下」の形の条件がたくさん。区間の和の条件に「各要素が 1 以上」のような不等式が混ざる | 変数を頂点にして、条件ごとに u から v へ重み c の辺。最短距離が解になり、負の閉路があれば解なし | [差が c 以下という条件がたくさん（牛ゲー）](../pattern/diff_constraint.md) |
+| 「l 以上 r 以下の全部の頂点から（へ）辺がある」。素直に張ると辺が多すぎる | セグメント木の形の中継頂点を足して、区間1つを O(log N) 本の辺にする | [区間の全部の頂点へまとめて辺を張る](../pattern/range_edge.md) |
 | 操作で状態が移っていく。最小の回数 | 状態を頂点、1回の操作を辺 | [状態を頂点にする](../pattern/state_graph.md) |
 | 2つのものが同時に動く（2つの駒、回文の左端と右端） | (1つ目の場所, 2つ目の場所) の組を頂点。N が 1000 から 2000 まで | [状態を頂点にする](../pattern/state_graph.md)、[ABC197 F Construct a Palindrome](https://atcoder.jp/contests/abc197/tasks/abc197_f) |
 | マス (i, j) や点 (x, y) がたくさんあり、同じ行・同じ列のものどうしが関係する | 行と列を頂点にして、マス (i, j) を「行 i と列 j を結ぶ辺」とみなす | [Union-Find](../src/graph/uf.md)、[ABC131 F Must Be Rectangular!](https://atcoder.jp/contests/abc131/tasks/abc131_f) |

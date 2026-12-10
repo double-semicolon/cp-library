@@ -2,7 +2,7 @@
 title: 最長増加部分列
 status: 検証済み
 level: E
-words: [増加部分列, だんだん大きくなるように選ぶ, 取り除く個数の最小, LIS, 単調増加, 狭義, 広義, 最長減少部分列, LIS に必ず含まれる, LIS の復元, a[i] を必ず使う, 広義単調増加, 狭義単調増加]
+words: [増加部分列, だんだん大きくなるように選ぶ, 取り除く個数の最小, LIS, 単調増加, 狭義, 広義, 最長減少部分列, LIS に必ず含まれる, LIS の復元, a[i] を必ず使う, 広義単調増加, 狭義単調増加, 先頭 R 個, X 以下の要素だけで選ぶ, 部分列の長さの最大値, 増加部分列のクエリ]
 ---
 
 # 最長増加部分列
@@ -66,9 +66,38 @@ reverse(all(idx));
 - `idx`：選ぶ位置を前から順に並べたもの。
 - `lis(a, false)` のときは、`a[i] < a[idx.back()]` を `a[i] <= a[idx.back()]` にする。
 
+## 先頭 R 個・X 以下だけで選ぶ最長を、クエリで何度も聞かれるとき
+
+`lis(a)` は途中の表を返さないので、表を自分で持つ。`tb[j]` は「j + 1 個選ぶ選び方の、最後の値の最小」（小さい順に並ぶ）。クエリを R の小さい順に並べ、a を先頭から R 個入れた時点の表で、X 以下のものを数える。`qr[j]` と `qx[j]` が j 番目のクエリの R と X、`q` がクエリの数。
+
+```cpp
+vll od(q), ans(q), tb;
+iota(all(od), 0);
+sort(all(od), [&](ll x, ll y) { return qr[x] < qr[y]; });
+ll k = 0;
+for (ll j : od)
+{
+    for (; k < qr[j]; k++)
+    {
+        auto it = lower_bound(all(tb), a[k]);
+        if (it == tb.end())
+            tb.pub(a[k]);
+        else
+            *it = a[k];
+    }
+    ans[j] = upper_bound(all(tb), qx[j]) - tb.begin();
+}
+```
+
+- `ans[j]`：先頭 R 個のうち X 以下の値だけで選ぶ、部分列の長さの最大値。X 以下が1つも無ければ 0。
+- 同じ値を続けて選んでもよいときは、`lower_bound(all(tb), a[k])` を `upper_bound` に変える。
+- X の条件が無く、先頭 R 個の最長だけなら `ans[j] = tb.size();`。R が全部のクエリで n なら、並べ替えは要らない。
+- 「X 以上だけ」は、この表では答えられない。a を後ろから入れてよい形（末尾 R 個）なら、列を逆順にして符号を反転する。
+
 ## 例題
 
 - [ABC038 D プレゼント](https://atcoder.jp/contests/abc038/tasks/abc038_d)：幅の小さい順（同じ幅は高さの大きい順）に並べ、高さの列で `lis`
 - [ABC354 F Useless for LIS](https://atcoder.jp/contests/abc354/tasks/abc354_f)：上の「a[i] を必ず使うとき」
+- [ABC393 F Prefix LIS Query](https://atcoder.jp/contests/abc393/tasks/abc393_f)：先頭 R 個のうち X 以下だけで選ぶ最長を Q 回。上の「クエリで何度も聞かれるとき」そのまま
 
 検証: [test/dp/lis_test.cpp](../../test/dp/lis_test.cpp)（O(N^2) の愚直と突き合わせ）
